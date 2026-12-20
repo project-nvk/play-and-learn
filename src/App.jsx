@@ -11,7 +11,9 @@ import AddCourseView from './components/AddCourseView.jsx'
 import ProgressView from './components/ProgressView.jsx'
 import LibraryView from './components/LibraryView.jsx'
 import LessonModal from './components/LessonModal.jsx'
-import { PlusIcon } from './components/Icons.jsx'
+import CoursePathView from './components/learning-path/CoursePathView.jsx'
+import { pythonCoursePath } from './data/pythonPath.js'
+import { PlusIcon, RouteIcon } from './components/Icons.jsx'
 import {
   db,
   getCourseProgress,
@@ -20,6 +22,7 @@ import {
 
 const navLabels = {
   overview: 'Overview',
+  path: 'Learning Path',
   courses: 'My Courses',
   'add-course': 'Add Course',
   progress: 'Progress',
@@ -289,32 +292,49 @@ function App() {
           )}
 
           {/* Greeting row with live date, logged-in user name, and + Add Course CTA */}
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
-                {liveDateText}
-              </p>
-              <h1 className="mt-1.5 text-[30px] leading-[1.15] font-bold tracking-[-0.025em] text-white sm:text-[36px]">
-                {greetingText}
-              </h1>
-              <p className="mt-2 text-[14px] text-[#6F7382]">
-                Small coding sprints, repeated daily, build extraordinary engineering skill.
-              </p>
-            </div>
+          {activeNav !== 'path' && (
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+                  {liveDateText}
+                </p>
+                <h1 className="mt-1.5 text-[30px] leading-[1.15] font-bold tracking-[-0.025em] text-white sm:text-[36px]">
+                  {greetingText}
+                </h1>
+                <p className="mt-2 text-[14px] text-[#6F7382]">
+                  Small coding sprints, repeated daily, build extraordinary engineering skill.
+                </p>
+              </div>
 
-            {activeNav !== 'add-course' && (
-              <button
-                type="button"
-                onClick={() => setActiveNav('add-course')}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#A473FF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_0_24px_rgba(164,115,255,0.28)] transition hover:bg-[#9560FA]"
-              >
-                <PlusIcon className="h-4 w-4" />
-                <span>Add Course</span>
-              </button>
-            )}
-          </div>
+              {activeNav !== 'add-course' && (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setActiveNav('path')}
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#2D2A42] bg-[#161522] px-4 py-2.5 text-[13.5px] font-semibold text-[#DDD6FE] transition hover:border-[#8E51FF]/60 hover:bg-[#1E1A30] hover:text-white"
+                  >
+                    <RouteIcon className="h-4 w-4 text-[#A473FF]" />
+                    <span>Learning Path</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveNav('add-course')}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#A473FF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_0_24px_rgba(164,115,255,0.28)] transition hover:bg-[#9560FA]"
+                  >
+                    <PlusIcon className="h-4 w-4" />
+                    <span>Add Course</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* View Switcher */}
+          {activeNav === 'path' && (
+            <CoursePathView course={pythonCoursePath} />
+          )}
+
           {activeNav === 'overview' && (
             <>
               <StatsRow

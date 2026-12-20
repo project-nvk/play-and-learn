@@ -9,12 +9,14 @@ import {
   LibraryIcon,
   LogoutIcon,
   PlusCircleIcon,
+  RouteIcon,
   StarIcon,
 } from './Icons.jsx'
 import { getInitials } from '../services/db.ts'
 
 const navItems = [
   { id: 'overview', label: 'Overview', icon: GridIcon },
+  { id: 'path', label: 'Learning Path', icon: RouteIcon },
   { id: 'courses', label: 'My Courses', icon: CodeIcon },
   { id: 'add-course', label: 'Add Course', icon: PlusCircleIcon },
   { id: 'progress', label: 'Progress', icon: ChartIcon },
