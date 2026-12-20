@@ -1,198 +1,282 @@
-import { useState } from 'react'
-import { ArrowRightIcon, LibraryIcon, PlayIcon, StarIcon } from './Icons.jsx'
+import {
+  CheckIcon,
+  LockIcon,
+  PlayIcon,
+  PlusIcon,
+} from './Icons.jsx'
+import LessonWorkspace from './LessonWorkspace.jsx'
+import { getCourseProgress, getLessonState } from '../services/db.ts'
 
-const tracks = [
-  {
-    id: 'web-dev',
-    label: 'Web Development',
-    duration: '2:08',
-    quizTitle: 'React fundamentals',
-    quizSummary: '8 questions covering Components, JSX, State.',
-    tags: ['Components', 'JSX', 'State'],
-  },
-  {
-    id: 'ui-design',
-    label: 'UI Design',
-    duration: '3:42',
-    quizTitle: 'Visual hierarchy basics',
-    quizSummary: '6 questions covering Contrast, Spacing, Typography.',
-    tags: ['Contrast', 'Spacing', 'Type'],
-  },
-  {
-    id: 'data-science',
-    label: 'Data Science',
-    duration: '4:15',
-    quizTitle: 'Python data essentials',
-    quizSummary: '10 questions covering Pandas, Lists, Charts.',
-    tags: ['Pandas', 'Lists', 'Charts'],
-  },
-]
+// Home personalized coding learning path preserving the Figma 2-step card layout
+// while upgrading pills to coding language tracks (C, C++, Python, JavaScript, + custom) and Duolingo unit progression.
+function LearningPath({
+  enrolledCourses,
+  activeCourseId,
+  activeLessonId,
+  watchedLessonIds,
+  completedLessonIds,
+  searchQuery,
+  onSelectCourse,
+  onSelectLesson,
+  onMarkWatched,
+  onCompleteQuiz,
+  onNavigateCourses,
+  onNavigateAddCourse,
+}) {
+  const query = searchQuery.trim().toLowerCase()
 
-// Bottom personalized learning path card matching the Figma prototype.
-function LearningPath() {
-  const [activeTrackId, setActiveTrackId] = useState('web-dev')
-  const activeTrack =
-    tracks.find((track) => track.id === activeTrackId) || tracks[0]
+  const visibleCourses = enrolledCourses.filter((course) => {
+    if (!query) return true
+    return (
+      course.language.toLowerCase().includes(query) ||
+      course.title.toLowerCase().includes(query) ||
+      course.lessons.some(
+        (l) =>
+          l.title.toLowerCase().includes(query) ||
+          l.summary.toLowerCase().includes(query) ||
+          l.tags.some((t) => t.toLowerCase().includes(query)),
+      )
+    )
+  })
+
+  if (enrolledCourses.length === 0) {
+    return (
+      <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-7 text-center">
+        <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+          Coding Skill Paths
+        </p>
+        <h2 className="mt-2 text-[22px] font-bold text-white">
+          Enroll in a coding language to start learning
+        </h2>
+        <p className="mx-auto mt-1.5 max-w-[460px] text-[13.5px] text-[#7E8290]">
+          Choose from C, C++, Python, or JavaScript in the Library—or build your
+          own custom track.
+        </p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={onNavigateCourses}
+            className="rounded-xl bg-[#A473FF] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#9560FA]"
+          >
+            Browse Coding Tracks
+          </button>
+          <button
+            type="button"
+            onClick={onNavigateAddCourse}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#2B2D3A] bg-[#171920] px-4 py-2.5 text-[13px] font-semibold text-[#D4D6E2] hover:text-white"
+          >
+            <PlusIcon className="h-3.5 w-3.5" />
+            <span>Add Course</span>
+          </button>
+        </div>
+      </section>
+    )
+  }
+
+  if (query && visibleCourses.length === 0) {
+    return (
+      <section
+        id="home-learning-path"
+        className="rounded-2xl border border-[#24252A] bg-[#111218] p-7 text-center"
+      >
+        <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+          Real-Time Course Search
+        </p>
+        <h2 className="mt-2 text-[20px] font-bold text-white">
+          No enrolled courses or lessons match &ldquo;{searchQuery}&rdquo;
+        </h2>
+        <p className="mt-1.5 text-[13px] text-[#7E8290]">
+          Try another keyword (like C++, Pointers, Python, Promises) or browse the Library.
+        </p>
+      </section>
+    )
+  }
+
+  const activeCourse =
+    visibleCourses.find((c) => c.id === activeCourseId) ||
+    visibleCourses[0] ||
+    enrolledCourses[0]
+
+  const courseProgress = getCourseProgress(activeCourse, completedLessonIds)
+
+  // If search query matches an unlocked/completed lesson in activeCourse, surface it directly
+  const searchMatchedLesson = query
+    ? activeCourse.lessons.find((l, idx) => {
+        const unlocked =
+          getLessonState(activeCourse, idx, completedLessonIds, true) !==
+          'locked'
+        if (!unlocked) return false
+        return (
+          l.title.toLowerCase().includes(query) ||
+          l.summary.toLowerCase().includes(query) ||
+          l.tags.some((t) => t.toLowerCase().includes(query))
+        )
+      })
+    : null
+
+  // Default directly to the user's next unlocked lesson unless they explicitly clicked another unlocked/completed unit
+  const explicitLessonIndex = activeCourse.lessons.findIndex(
+    (l) => l.id === activeLessonId,
+  )
+  const canUseExplicitLesson =
+    explicitLessonIndex >= 0 &&
+    getLessonState(
+      activeCourse,
+      explicitLessonIndex,
+      completedLessonIds,
+      true,
+    ) !== 'locked'
+
+  const activeLesson =
+    searchMatchedLesson ||
+    (canUseExplicitLesson
+      ? activeCourse.lessons[explicitLessonIndex]
+      : courseProgress.nextLesson || activeCourse.lessons[0])
+
+  const activeLessonIndex = activeCourse.lessons.findIndex(
+    (l) => l.id === activeLesson?.id,
+  )
+  const nextLesson =
+    activeLessonIndex >= 0
+      ? activeCourse.lessons[activeLessonIndex + 1] || null
+      : null
 
   return (
-    <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-7">
-      {/* Header row with category switcher pills */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1D1E25] pb-6">
+    <section
+      id="home-learning-path"
+      className="rounded-2xl border border-[#24252A] bg-[#111218] p-6 sm:p-7"
+    >
+      {/* Header row with coding language track pills */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1D1E25] pb-5">
         <div>
           <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
             <PlayIcon className="h-3.5 w-3.5" />
-            <span>Recommended For You</span>
+            <span>Interactive Skill Path</span>
           </div>
           <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-white">
-            Your personalized learning path
+            Your personalized coding path
           </h2>
           <p className="mt-1 text-[13px] text-[#7E8290]">
-            Learn from the best video, then check your understanding with a quick quiz.
+            Pick up at your next unlocked unit: watch the walkthrough, pass the quiz, and level up.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {tracks.map((track) => {
-            const isSelected = track.id === activeTrack.id
+          {(visibleCourses.length > 0 ? visibleCourses : enrolledCourses).map(
+            (course) => {
+              const isSelected = course.id === activeCourse.id
+              const prog = getCourseProgress(course, completedLessonIds)
+
+              return (
+                <button
+                  key={course.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectCourse(course.id)
+                    if (prog.nextLesson) {
+                      onSelectLesson(course.id, prog.nextLesson.id)
+                    }
+                  }}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
+                    isSelected
+                      ? 'bg-[#8E51FF] text-white shadow-[0_0_20px_rgba(142,81,255,0.3)]'
+                      : 'border border-[#262832] bg-[#18191F] text-[#8E92A0] hover:border-[#3A3D4C] hover:text-white'
+                  }`}
+                >
+                  <span>{course.language}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 text-[10.5px] ${
+                      isSelected
+                        ? 'bg-white/20 text-white'
+                        : 'bg-white/[0.05] text-[#6F7382]'
+                    }`}
+                  >
+                    {prog.percentage}%
+                  </span>
+                </button>
+              )
+            },
+          )}
+        </div>
+      </div>
+
+      {/* Duolingo-style horizontal unit progression strip */}
+      <div className="border-b border-[#1D1E25] py-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[12px]">
+          <span className="font-semibold text-[#D4D6E2]">
+            {activeCourse.title} · {courseProgress.completedCount}/
+            {courseProgress.totalCount} units complete
+          </span>
+          <button
+            type="button"
+            onClick={onNavigateCourses}
+            className="font-semibold text-[#A473FF] transition hover:text-[#C4B5FD]"
+          >
+            Open full {activeCourse.language} path →
+          </button>
+        </div>
+
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          {activeCourse.lessons.map((lesson, idx) => {
+            const state = getLessonState(
+              activeCourse,
+              idx,
+              completedLessonIds,
+              true,
+            )
+            const isCurrent = lesson.id === activeLesson?.id
+            const isLocked = state === 'locked'
+            const isDone = state === 'completed'
 
             return (
               <button
-                key={track.id}
+                key={lesson.id}
                 type="button"
-                onClick={() => setActiveTrackId(track.id)}
-                className={`rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
-                  isSelected
-                    ? 'bg-[#8E51FF] text-white shadow-[0_0_20px_rgba(142,81,255,0.3)]'
-                    : 'border border-[#262832] bg-[#18191F] text-[#8E92A0] hover:border-[#3A3D4C] hover:text-white'
+                disabled={isLocked}
+                onClick={() => onSelectLesson(activeCourse.id, lesson.id)}
+                className={`flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-[12px] font-semibold transition ${
+                  isCurrent
+                    ? 'border-[#8E51FF] bg-[#21193A] text-white shadow-[0_0_16px_rgba(142,81,255,0.22)]'
+                    : isDone
+                      ? 'border-[#1B3F37] bg-[#101F1D] text-[#57D8A9] hover:border-[#57D8A9]/50'
+                      : isLocked
+                        ? 'cursor-not-allowed border-[#1D1F28] bg-[#13141B] text-[#666A78] opacity-65'
+                        : 'border-[#2A2C38] bg-[#171920] text-[#D4D6E2] hover:border-[#8E51FF]/50'
                 }`}
               >
-                {track.label}
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/[0.07] text-[10.5px]">
+                  {isDone ? (
+                    <CheckIcon className="h-3 w-3" />
+                  ) : isLocked ? (
+                    <LockIcon className="h-3 w-3" />
+                  ) : (
+                    idx + 1
+                  )}
+                </span>
+                <span className="max-w-[140px] truncate">{lesson.title}</span>
+                <span className="text-[10.5px] opacity-75">
+                  +{lesson.xpReward}
+                </span>
               </button>
             )
           })}
         </div>
       </div>
 
-      {/* 2-step layout: Video -> Arrow divider -> Quiz */}
-      <div className="grid gap-6 pt-6 lg:grid-cols-[1.28fr_auto_1fr] lg:items-stretch lg:gap-0">
-        {/* Step 1: Watch the video */}
-        <div className="flex flex-col lg:pr-7">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8E51FF] text-[12px] font-bold text-white">
-                1
-              </span>
-              <div>
-                <p className="text-[12px] font-bold tracking-[0.06em] text-white uppercase">
-                  Watch the Video
-                </p>
-                <p className="text-[12px] text-[#6F7382]">
-                  Start with the expert lesson
-                </p>
-              </div>
-            </div>
-
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#54401B] bg-[#1B1810] px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.04em] text-[#F5C542]">
-              <StarIcon className="h-3 w-3" />
-              <span>BEST CHOICE</span>
-            </span>
-          </div>
-
-          {/* Video preview card */}
-          <div
-            className="group relative mt-4 flex aspect-[16/9] w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl"
-            style={{
-              background:
-                'linear-gradient(135deg, #905FFF 0%, #6D52FF 55%, #4B38D8 100%)',
-            }}
-          >
-            {/* Subtle dot pattern overlay matching Figma thumbnail */}
-            <div
-              className="pointer-events-none absolute inset-0 opacity-35"
-              style={{
-                backgroundImage:
-                  'radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px)',
-                backgroundSize: '20px 20px',
-              }}
-            />
-
-            {/* Centered play button */}
-            <button
-              type="button"
-              aria-label={`Play ${activeTrack.label} lesson video`}
-              className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-sm transition group-hover:scale-105 group-hover:bg-white/25"
-            >
-              <PlayIcon className="ml-0.5 h-5 w-5" />
-            </button>
-
-            {/* Duration badge */}
-            <span className="absolute bottom-3 right-3 rounded-md bg-[#0E1018]/85 px-2 py-0.5 text-[11.5px] font-semibold text-white">
-              {activeTrack.duration}
-            </span>
-          </div>
-        </div>
-
-        {/* Center vertical divider with arrow button */}
-        <div className="relative hidden w-px items-center justify-center bg-[#262238] lg:flex">
-          <span className="absolute flex h-8 w-8 items-center justify-center rounded-full border border-[#322B4A] bg-[#14141D] text-[#A78BFA]">
-            <ArrowRightIcon className="h-3.5 w-3.5" />
-          </span>
-        </div>
-
-        {/* Step 2: Take the quiz */}
-        <div className="flex flex-col lg:pl-7">
-          <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#44376A] bg-[#241D3B] text-[12px] font-bold text-[#C4B5FD]">
-              2
-            </span>
-            <div>
-              <p className="text-[12px] font-bold tracking-[0.06em] text-white uppercase">
-                Take the Quiz
-              </p>
-              <p className="text-[12px] text-[#6F7382]">
-                Unlocks after watching the video
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-1 flex-col justify-between rounded-2xl border border-[#23242C] bg-[#15161C] p-6">
-            <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1E535D] bg-[#0F252E] text-[#4DC4D6]">
-                <LibraryIcon className="h-[18px] w-[18px]" />
-              </div>
-
-              <p className="mt-5 text-[10.5px] font-semibold tracking-[0.08em] text-[#35B6C9] uppercase">
-                Knowledge Check
-              </p>
-              <h3 className="mt-1.5 text-[20px] font-bold tracking-[-0.01em] text-white">
-                {activeTrack.quizTitle}
-              </h3>
-              <p className="mt-1.5 text-[12.5px] text-[#7E8290]">
-                {activeTrack.quizSummary}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {activeTrack.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-[#272933] bg-[#1B1D24] px-2.5 py-1 text-[11.5px] text-[#9A9EB0]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-[#292B36] bg-[#1B1D25] py-2.5 text-[13px] font-semibold text-[#D4D6E2] transition hover:border-[#3A3D4C] hover:bg-[#222530] hover:text-white"
-            >
-              <span>Preview quiz</span>
-              <ArrowRightIcon className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
+      {/* 2-step Interactive Video -> Quiz Workspace */}
+      {activeLesson && (
+        <LessonWorkspace
+          course={activeCourse}
+          lesson={activeLesson}
+          unitNumber={activeLessonIndex + 1}
+          isWatched={watchedLessonIds.includes(activeLesson.id)}
+          isCompleted={completedLessonIds.includes(activeLesson.id)}
+          nextLesson={nextLesson}
+          onMarkWatched={onMarkWatched}
+          onCompleteQuiz={onCompleteQuiz}
+          onSelectLesson={onSelectLesson}
+        />
+      )}
     </section>
   )
 }

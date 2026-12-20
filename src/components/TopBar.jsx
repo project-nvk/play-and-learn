@@ -1,9 +1,23 @@
-import { BellIcon, MenuIcon, SearchIcon } from './Icons.jsx'
+import {
+  CloseIcon,
+  FlameIcon,
+  LogoutIcon,
+  MenuIcon,
+  SearchIcon,
+  StarIcon,
+} from './Icons.jsx'
 
-// Responsive 75px top bar with mobile menu toggle, breadcrumb, search input, and notifications.
-function TopBar({ activeLabel, searchQuery, onSearchChange, onOpenMenu }) {
+// Responsive 75px top bar with mobile menu toggle, breadcrumb, real-time search, gamification badges, and logout.
+function TopBar({
+  activeLabel,
+  searchQuery,
+  onSearchChange,
+  onOpenMenu,
+  user,
+  onLogout,
+}) {
   return (
-    <header className="sticky top-0 z-20 flex h-[75px] shrink-0 items-center justify-between gap-4 border-b border-[#18191D] bg-[#090B0F]/95 px-5 backdrop-blur-sm sm:px-8 lg:px-10">
+    <header className="sticky top-0 z-20 flex h-[75px] shrink-0 items-center justify-between gap-3 border-b border-[#18191D] bg-[#090B0F]/95 px-5 backdrop-blur-sm sm:px-8 lg:px-10">
       {/* Mobile menu button + Breadcrumb */}
       <div className="flex items-center gap-3">
         <button
@@ -22,26 +36,56 @@ function TopBar({ activeLabel, searchQuery, onSearchChange, onOpenMenu }) {
         </div>
       </div>
 
-      {/* Search + Bell */}
+      {/* Real-time Search + Streak/XP Badges + Logout */}
       <div className="flex items-center gap-2.5 sm:gap-3">
-        <label className="flex h-[38px] w-[170px] items-center gap-2.5 rounded-[10px] border border-[#20222A] bg-[#15171B] px-3 text-[#666A78] focus-within:border-[#8E51FF]/60 sm:w-[228px] sm:px-3.5">
+        <label className="flex h-[38px] w-[165px] items-center gap-2 rounded-[10px] border border-[#20222A] bg-[#15171B] px-3 text-[#666A78] focus-within:border-[#8E51FF]/60 sm:w-[250px] sm:px-3.5">
           <SearchIcon className="h-4 w-4 shrink-0" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search anything..."
+            aria-label="Search enrolled courses and lessons"
             className="w-full bg-transparent text-[13px] text-white placeholder-[#6B7080] outline-none"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchChange('')}
+              aria-label="Clear search"
+              className="text-[#6F7382] transition hover:text-white"
+            >
+              <CloseIcon className="h-3.5 w-3.5" />
+            </button>
+          )}
         </label>
+
+        {/* Live streak badge */}
+        <div
+          title="Daily coding streak"
+          className="hidden h-[38px] items-center gap-1.5 rounded-[10px] border border-[#2A2440] bg-[#161324] px-3 text-[12px] font-semibold text-[#DDD6FE] md:flex"
+        >
+          <FlameIcon className="h-3.5 w-3.5 text-[#F59E0B]" />
+          <span>{user?.streakDays || 0}</span>
+        </div>
+
+        {/* Live XP badge */}
+        <div
+          title="Total XP"
+          className="hidden h-[38px] items-center gap-1.5 rounded-[10px] border border-[#2E2918] bg-[#1A1710] px-3 text-[12px] font-semibold text-[#FACC15] sm:flex"
+        >
+          <StarIcon className="h-3.5 w-3.5" />
+          <span>{user?.xp?.toLocaleString() || 0} XP</span>
+        </div>
 
         <button
           type="button"
-          aria-label="Notifications"
-          className="relative flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[10px] border border-[#20222A] bg-[#121418] text-[#B4B8C5] transition hover:border-[#2E313D] hover:text-white"
+          onClick={onLogout}
+          title={`Sign out (${user?.name || 'User'})`}
+          className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-[10px] border border-[#20222A] bg-[#121418] px-3 text-[12.5px] font-medium text-[#B4B8C5] transition hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-300"
         >
-          <BellIcon className="h-[17px] w-[17px]" />
-          <span className="absolute right-[9px] top-[9px] h-1.5 w-1.5 rounded-full bg-[#A473FF]" />
+          <LogoutIcon className="h-4 w-4" />
+          <span className="hidden sm:inline">Log out</span>
         </button>
       </div>
     </header>
