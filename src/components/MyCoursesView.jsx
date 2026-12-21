@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   ArrowRightIcon,
+  BookOpenIcon,
   CheckIcon,
   CodeIcon,
   LockIcon,
@@ -33,6 +34,7 @@ function MyCoursesView({
   onUnenroll,
   onDeleteCustomCourse,
   onNavigateAddCourse,
+  onOpenBasics,
 }) {
   const [confirmUnenrollId, setConfirmUnenrollId] = useState(null)
 
@@ -141,11 +143,18 @@ function MyCoursesView({
                 const isSelected = activeCourse?.id === course.id
 
                 return (
-                  <button
+                  <div
                     key={course.id}
-                    type="button"
+                    role="button"
+                    tabIndex={0}
                     onClick={() => onSelectCourse(course.id)}
-                    className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        onSelectCourse(course.id)
+                      }
+                    }}
+                    className={`flex cursor-pointer flex-col justify-between rounded-2xl border p-4 text-left transition ${
                       isSelected
                         ? 'border-[#8E51FF] bg-[#19152B] shadow-[0_0_24px_rgba(142,81,255,0.18)]'
                         : 'border-[#23242C] bg-[#15161C] hover:border-[#373949]'
@@ -195,8 +204,23 @@ function MyCoursesView({
                           }}
                         />
                       </div>
+
+                      {onOpenBasics && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onOpenBasics(course.language)
+                          }}
+                          className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#A896F8] transition hover:text-white"
+                        >
+                          <BookOpenIcon className="h-3.5 w-3.5" />
+                          <span>Start with Basics</span>
+                          <ArrowRightIcon className="h-3 w-3" />
+                        </button>
+                      )}
                     </div>
-                  </button>
+                  </div>
                 )
               })}
             </div>
@@ -278,6 +302,17 @@ function MyCoursesView({
             </div>
 
             <div className="mt-6 space-y-3">
+              {onOpenBasics && (
+                <button
+                  type="button"
+                  onClick={() => onOpenBasics(activeCourse.language)}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#322B4A] bg-[#191529] px-4 py-2.5 text-[12.5px] font-semibold text-[#DDD6FE] transition hover:border-[#8E51FF]/60 hover:bg-[#221B38] hover:text-white"
+                >
+                  <BookOpenIcon className="h-3.5 w-3.5 text-[#A473FF]" />
+                  <span>Start with Basics ({activeCourse.language} Syntax Guide)</span>
+                </button>
+              )}
+
               {activeProgress.nextLesson && (
                 <button
                   type="button"
@@ -529,21 +564,34 @@ function MyCoursesView({
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onEnroll(course.id)
-                      onSelectCourse(course.id)
-                    }}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#8E51FF] py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#7C4DFF]"
-                  >
-                    <PlusIcon className="h-3.5 w-3.5" />
-                    <span>
-                      {progress.completedCount > 0
-                        ? `Re-enroll (${progress.percentage}% saved)`
-                        : `Enroll in ${course.language}`}
-                    </span>
-                  </button>
+                  <div className="mt-4 space-y-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onEnroll(course.id)
+                        onSelectCourse(course.id)
+                      }}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#8E51FF] py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#7C4DFF]"
+                    >
+                      <PlusIcon className="h-3.5 w-3.5" />
+                      <span>
+                        {progress.completedCount > 0
+                          ? `Re-enroll (${progress.percentage}% saved)`
+                          : `Enroll in ${course.language}`}
+                      </span>
+                    </button>
+
+                    {onOpenBasics && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenBasics(course.language)}
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#262834] bg-[#111218] py-2 text-[12px] font-semibold text-[#A896F8] transition hover:border-[#8E51FF]/50 hover:text-white"
+                      >
+                        <BookOpenIcon className="h-3.5 w-3.5" />
+                        <span>Start with Basics</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               )
             })}

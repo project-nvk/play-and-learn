@@ -11,7 +11,9 @@ import AddCourseView from './components/AddCourseView.jsx'
 import ProgressView from './components/ProgressView.jsx'
 import LibraryView from './components/LibraryView.jsx'
 import LessonModal from './components/LessonModal.jsx'
+import Basics from './pages/Basics.tsx'
 import { PlusIcon } from './components/Icons.jsx'
+import { resolveBasicsLanguageId } from './data/languageBasics.ts'
 import {
   db,
   getCourseProgress,
@@ -21,6 +23,7 @@ import {
 const navLabels = {
   overview: 'Overview',
   courses: 'My Courses',
+  basics: 'Basics',
   'add-course': 'Add Course',
   progress: 'Progress',
   library: 'Library',
@@ -50,6 +53,7 @@ function App() {
   // Selected course & lesson state for Home Learning Path and My Courses
   const [selectedCourseId, setSelectedCourseId] = useState('c-lang')
   const [selectedHomeLessonId, setSelectedHomeLessonId] = useState(null)
+  const [basicsLanguageId, setBasicsLanguageId] = useState('c')
 
   // Modal lesson player when launching a unit from My Courses / Library / Analytics
   const [modalTarget, setModalTarget] = useState(null) // { courseId, lessonId } | null
@@ -228,6 +232,12 @@ function App() {
     setActiveNav('courses')
   }
 
+  const handleOpenBasics = (courseOrLang) => {
+    setBasicsLanguageId(resolveBasicsLanguageId(courseOrLang))
+    setActiveNav('basics')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   if (!user) {
     return (
       <AuthScreen
@@ -376,7 +386,26 @@ function App() {
               onUnenroll={handleUnenroll}
               onDeleteCustomCourse={handleDeleteCustomCourse}
               onNavigateAddCourse={() => setActiveNav('add-course')}
+              onOpenBasics={handleOpenBasics}
             />
+          )}
+
+          {activeNav === 'basics' && (
+            <>
+              {searchQuery.trim() && (
+                <DailyTasks
+                  enrolledCourses={enrolledCourses}
+                  completedLessonIds={user.completedLessonIds}
+                  searchQuery={searchQuery}
+                  onStartLesson={handleOpenLessonModal}
+                  onNavigateCourses={() => setActiveNav('courses')}
+                />
+              )}
+              <Basics
+                initialLanguageId={basicsLanguageId}
+                onOpenCoursePath={handleOpenCoursePath}
+              />
+            </>
           )}
 
           {activeNav === 'add-course' && (

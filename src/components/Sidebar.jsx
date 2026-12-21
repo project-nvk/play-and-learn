@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   BoltIcon,
+  BookOpenIcon,
   ChartIcon,
   CloseIcon,
   CodeIcon,
@@ -16,6 +17,7 @@ import { getInitials } from '../services/db.ts'
 const navItems = [
   { id: 'overview', label: 'Overview', icon: GridIcon },
   { id: 'courses', label: 'My Courses', icon: CodeIcon },
+  { id: 'basics', label: 'Basics', icon: BookOpenIcon },
   { id: 'add-course', label: 'Add Course', icon: PlusCircleIcon },
   { id: 'progress', label: 'Progress', icon: ChartIcon },
   { id: 'library', label: 'Library', icon: LibraryIcon },
