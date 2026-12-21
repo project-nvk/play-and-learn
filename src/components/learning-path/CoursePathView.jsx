@@ -20,7 +20,7 @@ function getNodeXPercent(lessonIndex, chapterIndex) {
 }
 
 // Reusable vertical, winding learning path view driven by pure course data.
-function CoursePathView({ course }) {
+function CoursePathView({ course, onBackToCourses }) {
   const allEntries = useMemo(
     () =>
       course.chapters.flatMap((chapter) =>
@@ -60,6 +60,17 @@ function CoursePathView({ course }) {
     <div className="space-y-6">
       {/* Header summary card matching existing dashboard cards */}
       <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-6 sm:p-7">
+        {onBackToCourses && (
+          <button
+            type="button"
+            onClick={onBackToCourses}
+            className="mb-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#262832] bg-[#171820] px-3 py-1.5 text-[12px] font-semibold text-[#C4C7D4] transition hover:border-[#3E4152] hover:bg-[#1E202B] hover:text-white"
+          >
+            <span aria-hidden="true">←</span>
+            <span>All Courses</span>
+          </button>
+        )}
+
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">

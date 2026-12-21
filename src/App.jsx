@@ -12,7 +12,8 @@ import ProgressView from './components/ProgressView.jsx'
 import LibraryView from './components/LibraryView.jsx'
 import LessonModal from './components/LessonModal.jsx'
 import CoursePathView from './components/learning-path/CoursePathView.jsx'
-import { pythonCoursePath } from './data/pythonPath.js'
+import CourseSelectionView from './components/learning-path/CourseSelectionView.jsx'
+import { learningPathCourses } from './data/pathCourses.js'
 import { PlusIcon, RouteIcon } from './components/Icons.jsx'
 import {
   db,
@@ -53,6 +54,7 @@ function App() {
   // Selected course & lesson state for Home Learning Path and My Courses
   const [selectedCourseId, setSelectedCourseId] = useState('c-lang')
   const [selectedHomeLessonId, setSelectedHomeLessonId] = useState(null)
+  const [selectedPathCourseId, setSelectedPathCourseId] = useState(null)
 
   // Modal lesson player when launching a unit from My Courses / Library / Analytics
   const [modalTarget, setModalTarget] = useState(null) // { courseId, lessonId } | null
@@ -248,6 +250,9 @@ function App() {
   const modalCourse = modalTarget
     ? allCourses.find((c) => c.id === modalTarget.courseId) || null
     : null
+  const activePathCourse = selectedPathCourseId
+    ? learningPathCourses.find((c) => c.id === selectedPathCourseId) || null
+    : null
   const modalLesson =
     modalCourse && modalTarget
       ? modalCourse.lessons.find((l) => l.id === modalTarget.lessonId) || null
@@ -332,7 +337,18 @@ function App() {
 
           {/* View Switcher */}
           {activeNav === 'path' && (
-            <CoursePathView course={pythonCoursePath} />
+            activePathCourse ? (
+              <CoursePathView
+                key={activePathCourse.id}
+                course={activePathCourse}
+                onBackToCourses={() => setSelectedPathCourseId(null)}
+              />
+            ) : (
+              <CourseSelectionView
+                courses={learningPathCourses}
+                onSelectCourse={setSelectedPathCourseId}
+              />
+            )
           )}
 
           {activeNav === 'overview' && (
