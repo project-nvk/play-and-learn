@@ -269,7 +269,7 @@ function App() {
       : null
 
   return (
-    <div className="flex min-h-screen bg-[#0A0B0F] text-white">
+    <div className="flex min-h-screen bg-app text-slate-50">
       <Sidebar
         activeNav={activeNav}
         onSelectNav={setActiveNav}
@@ -294,12 +294,12 @@ function App() {
         <main className="mx-auto w-full max-w-[1240px] flex-1 space-y-6 px-5 pb-12 pt-7 sm:px-8 lg:px-10 lg:pt-8">
           {/* Subtle toast banner */}
           {toastMessage && (
-            <div className="flex items-center justify-between rounded-xl border border-[#8E51FF]/40 bg-[#1B1530] px-4 py-2.5 text-[13px] font-medium text-[#EDE9FE] shadow-[0_8px_30px_rgba(142,81,255,0.2)]">
+            <div className="flex items-center justify-between rounded-xl border border-primary/40 bg-surface px-4 py-2.5 text-[13px] font-medium text-emerald-100 shadow-[0_8px_30px_rgba(34,197,94,0.16)]">
               <span>{toastMessage}</span>
               <button
                 type="button"
                 onClick={() => setToastMessage('')}
-                className="ml-4 text-[12px] text-[#A89CC8] hover:text-white"
+                className="ml-4 text-[12px] text-slate-400 hover:text-white"
               >
                 Dismiss
               </button>
@@ -310,13 +310,13 @@ function App() {
           {activeNav !== 'path' && (
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.09em] text-secondary uppercase">
                   {liveDateText}
                 </p>
-                <h1 className="mt-1.5 text-[30px] leading-[1.15] font-bold tracking-[-0.025em] text-white sm:text-[36px]">
+                <h1 className="mt-1.5 text-[30px] leading-[1.15] font-bold tracking-[-0.025em] text-slate-50 sm:text-[36px]">
                   {greetingText}
                 </h1>
-                <p className="mt-2 text-[14px] text-[#6F7382]">
+                <p className="mt-2 text-[14px] text-slate-400">
                   Small coding sprints, repeated daily, build extraordinary engineering skill.
                 </p>
               </div>
@@ -326,16 +326,16 @@ function App() {
                   <button
                     type="button"
                     onClick={() => setActiveNav('path')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#2D2A42] bg-[#161522] px-4 py-2.5 text-[13.5px] font-semibold text-[#DDD6FE] transition hover:border-[#8E51FF]/60 hover:bg-[#1E1A30] hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-[13.5px] font-semibold text-slate-200 transition hover:border-border-strong hover:bg-elevated hover:text-white"
                   >
-                    <RouteIcon className="h-4 w-4 text-[#A473FF]" />
+                    <RouteIcon className="h-4 w-4 text-secondary" />
                     <span>Learning Path</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setActiveNav('add-course')}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#A473FF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_0_24px_rgba(164,115,255,0.28)] transition hover:bg-[#9560FA]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-[13.5px] font-bold text-[#052E16] shadow-[0_4px_0_#15803D,0_8px_24px_rgba(34,197,94,0.22)] transition hover:bg-primary-hover active:translate-y-0.5"
                   >
                     <PlusIcon className="h-4 w-4" />
                     <span>Add Course</span>

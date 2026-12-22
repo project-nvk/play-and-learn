@@ -152,22 +152,22 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
   return (
     <div className="space-y-6">
       {/* Top W3Schools-Style Header: Language Selector Tabs + Quick Search */}
-      <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1D1E25] pb-5">
+      <section className="rounded-2xl border border-[#1E293B] bg-[#131A2A] p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1E293B] pb-5">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-[#35B6C9] uppercase">
+            <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-[#38BDF8] uppercase">
               <LibraryIcon className="h-3.5 w-3.5" />
               <span>Interactive Coding Reference Library</span>
             </div>
             <h2 className="mt-1.5 text-[22px] font-bold tracking-[-0.015em] text-white sm:text-[24px]">
               {activeCollection.name} Language Reference
             </h2>
-            <p className="mt-1 text-[13px] text-[#7E8290]">
+            <p className="mt-1 text-[13px] text-[#94A3B8]">
               {activeCollection.tagline}
             </p>
           </div>
 
-          <span className="rounded-full border border-[#2B2742] bg-[#191529] px-3 py-1 text-[12px] font-semibold text-[#DDD6FE]">
+          <span className="rounded-full border border-[#1E293B] bg-[#1B253B] px-3 py-1 text-[12px] font-semibold text-[#E2E8F0]">
             {activeCollection.entries.length} reference entries
           </span>
         </div>
@@ -184,8 +184,8 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                   onClick={() => handleSelectLanguage(lang.id)}
                   className={`inline-flex items-center gap-2.5 rounded-xl border px-4 py-2.5 text-[13px] font-semibold transition ${
                     isSelected
-                      ? 'border-[#8E51FF] bg-[#1F1837] text-white shadow-[0_0_20px_rgba(142,81,255,0.25)]'
-                      : 'border-[#252732] bg-[#161820] text-[#8E92A0] hover:border-[#393C4D] hover:text-white'
+                      ? 'border-[#22C55E] bg-[#1B253B] text-white shadow-[0_0_20px_rgba(34,197,94,0.25)]'
+                      : 'border-[#1E293B] bg-[#131A2A] text-[#94A3B8] hover:border-[#334155] hover:text-white'
                   }`}
                 >
                   <span
@@ -199,7 +199,7 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                     {lang.badge}
                   </span>
                   <span>{lang.name}</span>
-                  <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10.5px] text-[#9A9EB0]">
+                  <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10.5px] text-[#94A3B8]">
                     {lang.entries.length}
                   </span>
                 </button>
@@ -209,7 +209,7 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
 
           {/* Quick Search Bar */}
           <div className="w-full lg:max-w-[380px]">
-            <label className="flex h-[40px] w-full items-center gap-2.5 rounded-xl border border-[#252732] bg-[#15171D] px-3.5 text-[#6F7382] focus-within:border-[#8E51FF]">
+            <label className="flex h-[40px] w-full items-center gap-2.5 rounded-xl border border-[#1E293B] bg-[#131A2A] px-3.5 text-[#94A3B8] focus-within:border-[#22C55E]">
               <SearchIcon className="h-4 w-4 shrink-0" />
               <input
                 type="text"
@@ -219,14 +219,14 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                   .slice(0, 4)
                   .join(', ')})...`}
                 aria-label="Search coding reference entries"
-                className="w-full bg-transparent text-[13px] text-white placeholder-[#6B7080] outline-none"
+                className="w-full bg-transparent text-[13px] text-white placeholder-[#64748B] outline-none"
               />
               {localQuery && (
                 <button
                   type="button"
                   onClick={() => setLocalQuery('')}
                   aria-label="Clear reference search"
-                  className="text-[#7E8290] transition hover:text-white"
+                  className="text-[#94A3B8] transition hover:text-white"
                 >
                   <CloseIcon className="h-3.5 w-3.5" />
                 </button>
@@ -237,7 +237,7 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
 
         {/* Quick lookup chips */}
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-semibold tracking-[0.06em] text-[#666A78] uppercase">
+          <span className="text-[11px] font-semibold tracking-[0.06em] text-[#64748B] uppercase">
             Quick Jump:
           </span>
           {activeCollection.quickSuggestions.map((kw) => {
@@ -249,8 +249,8 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                 onClick={() => setLocalQuery(isChipActive ? '' : kw)}
                 className={`rounded-lg border px-2.5 py-1 font-mono text-[11.5px] transition ${
                   isChipActive
-                    ? 'border-[#8E51FF] bg-[#8E51FF]/20 text-[#EDE9FE]'
-                    : 'border-[#252733] bg-[#15171F] text-[#9A9EB0] hover:border-[#3A3D4C] hover:text-white'
+                    ? 'border-[#22C55E] bg-[#22C55E]/20 text-[#F8FAFC]'
+                    : 'border-[#1E293B] bg-[#131A2A] text-[#94A3B8] hover:border-[#334155] hover:text-white'
                 }`}
               >
                 {kw}
@@ -263,8 +263,8 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
         {combinedQuery &&
           filteredEntries.length === 0 &&
           alternateLangMatches.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#322B4A] bg-[#181428] px-4 py-3 text-[12.5px]">
-              <span className="text-[#C4B5FD]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1E293B] bg-[#1B253B] px-4 py-3 text-[12.5px]">
+              <span className="text-[#38BDF8]">
                 No matches for{' '}
                 <strong className="text-white">
                   &ldquo;{localQuery || globalSearchQuery}&rdquo;
@@ -277,7 +277,7 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                     key={alt.id}
                     type="button"
                     onClick={() => handleSelectLanguage(alt.id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#8E51FF] px-3 py-1.5 text-[12px] font-semibold text-white transition hover:bg-[#7C4DFF]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#22C55E] px-3 py-1.5 text-[12px] font-bold text-[#052E16] transition hover:bg-[#16A34A]"
                   >
                     <span>Switch to {alt.name}</span>
                     <ArrowRightIcon className="h-3 w-3" />
@@ -293,19 +293,19 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
         <button
           type="button"
           onClick={() => setMobileTocOpen((prev) => !prev)}
-          className="flex w-full items-center justify-between rounded-2xl border border-[#24252A] bg-[#111218] px-4 py-3.5 text-left"
+          className="flex w-full items-center justify-between rounded-2xl border border-[#1E293B] bg-[#131A2A] px-4 py-3.5 text-left"
         >
           <span className="flex items-center gap-2.5 text-[13.5px] font-semibold text-white">
-            <MenuIcon className="h-4 w-4 text-[#A473FF]" />
+            <MenuIcon className="h-4 w-4 text-[#22C55E]" />
             <span>
               Topics Menu:{' '}
-              <span className="text-[#C4B5FD]">
+              <span className="text-[#38BDF8]">
                 {activeEntry ? activeEntry.title : 'Browse Reference'}
               </span>
             </span>
           </span>
           <ChevronDownIcon
-            className={`h-4 w-4 text-[#8E92A0] transition-transform ${
+            className={`h-4 w-4 text-[#94A3B8] transition-transform ${
               mobileTocOpen ? 'rotate-180' : ''
             }`}
           />
@@ -318,19 +318,19 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
         <aside
           className={`${
             mobileTocOpen ? 'block' : 'hidden'
-          } rounded-2xl border border-[#24252A] bg-[#111218] p-4 lg:sticky lg:top-[95px] lg:block lg:max-h-[calc(100vh-120px)] lg:overflow-y-auto`}
+          } rounded-2xl border border-[#1E293B] bg-[#131A2A] p-4 lg:sticky lg:top-[95px] lg:block lg:max-h-[calc(100vh-120px)] lg:overflow-y-auto`}
         >
-          <div className="mb-3 flex items-center justify-between border-b border-[#1D1E25] pb-3">
-            <span className="text-[11px] font-bold tracking-[0.08em] text-[#9F7EF6] uppercase">
+          <div className="mb-3 flex items-center justify-between border-b border-[#1E293B] pb-3">
+            <span className="text-[11px] font-bold tracking-[0.08em] text-[#38BDF8] uppercase">
               {activeCollection.name} Topics
             </span>
-            <span className="text-[11px] text-[#6F7382]">
+            <span className="text-[11px] text-[#94A3B8]">
               {filteredEntries.length} shown
             </span>
           </div>
 
           {groupedCategories.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-[#262834] px-3 py-5 text-center text-[12.5px] text-[#7E8290]">
+            <p className="rounded-xl border border-dashed border-[#1E293B] px-3 py-5 text-center text-[12.5px] text-[#94A3B8]">
               No matching topics.
             </p>
           ) : (
@@ -344,24 +344,24 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                 return (
                   <div
                     key={category}
-                    className="rounded-xl border border-[#1E2029] bg-[#0D0E14]"
+                    className="rounded-xl border border-[#1B253B] bg-[#0E1422]"
                   >
                     <button
                       type="button"
                       onClick={() => toggleCategory(category)}
                       aria-expanded={!isCollapsed}
-                      className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-[12px] font-bold text-[#D4D6E2] transition hover:text-white"
+                      className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-[12px] font-bold text-[#E2E8F0] transition hover:text-white"
                     >
                       <span className="truncate">{category}</span>
                       <ChevronDownIcon
-                        className={`h-3.5 w-3.5 shrink-0 text-[#6F7382] transition-transform ${
+                        className={`h-3.5 w-3.5 shrink-0 text-[#94A3B8] transition-transform ${
                           isCollapsed ? '-rotate-90' : ''
                         }`}
                       />
                     </button>
 
                     {!isCollapsed && (
-                      <ul className="space-y-1 border-t border-[#1A1C25] p-1.5">
+                      <ul className="space-y-1 border-t border-[#1B253B] p-1.5">
                         {items.map((entry) => {
                           const isCurrent = activeEntry?.id === entry.id
                           return (
@@ -371,13 +371,13 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                                 onClick={() => handleSelectEntry(entry.id)}
                                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[12.5px] font-medium transition ${
                                   isCurrent
-                                    ? 'border border-[#8E51FF]/40 bg-[#1E1734] text-white shadow-[0_0_12px_rgba(142,81,255,0.18)]'
-                                    : 'border border-transparent text-[#8E92A0] hover:bg-white/[0.04] hover:text-[#E2E4EC]'
+                                    ? 'border border-[#22C55E]/40 bg-[#1B253B] text-white shadow-[0_0_12px_rgba(34,197,94,0.18)]'
+                                    : 'border border-transparent text-[#94A3B8] hover:bg-white/[0.04] hover:text-[#F1F5F9]'
                                 }`}
                               >
                                 <span className="truncate">{entry.title}</span>
                                 {isCurrent && (
-                                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A473FF]" />
+                                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#22C55E]" />
                                 )}
                               </button>
                             </li>
@@ -395,10 +395,10 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
         {/* Main Reading Pane */}
         <article
           id="library-reading-pane"
-          className="min-w-0 rounded-2xl border border-[#24252A] bg-[#111218] p-6 sm:p-8"
+          className="min-w-0 rounded-2xl border border-[#1E293B] bg-[#131A2A] p-6 sm:p-8"
         >
           {!activeEntry ? (
-            <div className="rounded-2xl border border-dashed border-[#272935] p-10 text-center">
+            <div className="rounded-2xl border border-dashed border-[#1E293B] p-10 text-center">
               <p className="text-[16px] font-semibold text-white">
                 No reference entries match &ldquo;
                 {localQuery || globalSearchQuery}&rdquo;
@@ -406,7 +406,7 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
               <button
                 type="button"
                 onClick={() => setLocalQuery('')}
-                className="mt-3 text-[13px] font-semibold text-[#A473FF] hover:text-[#C4B5FD]"
+                className="mt-3 text-[13px] font-semibold text-[#22C55E] hover:text-[#38BDF8]"
               >
                 Clear search filter
               </button>
@@ -414,7 +414,7 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
           ) : (
             <div className="space-y-6">
               {/* 1. Title & Category Badge */}
-              <div className="border-b border-[#1D1E25] pb-5">
+              <div className="border-b border-[#1E293B] pb-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
@@ -427,12 +427,12 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                     >
                       {activeEntry.badge}
                     </span>
-                    <span className="rounded-lg border border-[#262834] bg-[#161820] px-2.5 py-1 text-[11.5px] font-semibold text-[#9A9EB0]">
+                    <span className="rounded-lg border border-[#1E293B] bg-[#131A2A] px-2.5 py-1 text-[11.5px] font-semibold text-[#94A3B8]">
                       {activeEntry.category}
                     </span>
                   </div>
 
-                  <span className="text-[12px] text-[#6F7382]">
+                  <span className="text-[12px] text-[#94A3B8]">
                     Entry {activeIndex + 1} of {filteredEntries.length}
                   </span>
                 </div>
@@ -442,54 +442,54 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                 </h3>
 
                 {/* 2. One-Line Summary */}
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[#C7CBD8]">
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#CBD5E1]">
                   {activeEntry.summary}
                 </p>
               </div>
 
               {/* 2b. Syntax Box */}
               <div>
-                <div className="mb-2 flex items-center gap-2 text-[11.5px] font-bold tracking-[0.08em] text-[#9F7EF6] uppercase">
+                <div className="mb-2 flex items-center gap-2 text-[11.5px] font-bold tracking-[0.08em] text-[#38BDF8] uppercase">
                   <CodeIcon className="h-3.5 w-3.5" />
                   <span>Syntax</span>
                 </div>
-                <pre className="overflow-x-auto rounded-xl border border-[#2F284A] bg-[#161324] px-4 py-3.5 font-mono text-[13px] leading-relaxed text-[#EDE9FE]">
+                <pre className="overflow-x-auto rounded-xl border border-[#1E293B] bg-[#161324] px-4 py-3.5 font-mono text-[13px] leading-relaxed text-[#F8FAFC]">
                   <code>{activeEntry.syntax}</code>
                 </pre>
               </div>
 
               {/* 3. Parameter / Property Breakdown Table */}
               <div>
-                <div className="mb-2.5 flex items-center gap-2 text-[11.5px] font-bold tracking-[0.08em] text-[#35B6C9] uppercase">
+                <div className="mb-2.5 flex items-center gap-2 text-[11.5px] font-bold tracking-[0.08em] text-[#38BDF8] uppercase">
                   <BookOpenIcon className="h-3.5 w-3.5" />
                   <span>Parameter / Property Breakdown</span>
                 </div>
 
-                <div className="overflow-x-auto rounded-xl border border-[#232532] bg-[#0D0E14]">
+                <div className="overflow-x-auto rounded-xl border border-[#1E293B] bg-[#0E1422]">
                   <table className="w-full min-w-[480px] border-collapse text-left text-[13px]">
                     <thead>
-                      <tr className="border-b border-[#1D1F2B] bg-[#13151E]">
-                        <th className="px-4 py-2.5 font-bold text-[#9A9EB0]">
+                      <tr className="border-b border-[#1B253B] bg-[#0E1422]">
+                        <th className="px-4 py-2.5 font-bold text-[#94A3B8]">
                           Parameter / Part
                         </th>
-                        <th className="px-4 py-2.5 font-bold text-[#9A9EB0]">
+                        <th className="px-4 py-2.5 font-bold text-[#94A3B8]">
                           Type / Role
                         </th>
-                        <th className="px-4 py-2.5 font-bold text-[#9A9EB0]">
+                        <th className="px-4 py-2.5 font-bold text-[#94A3B8]">
                           Description
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#191B25]">
+                    <tbody className="divide-y divide-[#1B253B]">
                       {activeEntry.parameters.map((param) => (
                         <tr key={param.name}>
-                          <td className="px-4 py-2.5 font-mono text-[12.5px] font-semibold text-[#C4B5FD]">
+                          <td className="px-4 py-2.5 font-mono text-[12.5px] font-semibold text-[#38BDF8]">
                             {param.name}
                           </td>
-                          <td className="px-4 py-2.5 text-[12px] font-semibold text-[#57D8A9]">
+                          <td className="px-4 py-2.5 text-[12px] font-semibold text-[#22C55E]">
                             {param.role}
                           </td>
-                          <td className="px-4 py-2.5 text-[#D4D6E2]">
+                          <td className="px-4 py-2.5 text-[#E2E8F0]">
                             {param.description}
                           </td>
                         </tr>
@@ -502,34 +502,34 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
               {/* Optional Side-by-Side Comparison Table (e.g., struct vs union, const pointers) */}
               {activeEntry.comparisonTable && (
                 <div>
-                  <p className="mb-2.5 text-[11.5px] font-bold tracking-[0.08em] text-[#F5C542] uppercase">
+                  <p className="mb-2.5 text-[11.5px] font-bold tracking-[0.08em] text-[#F59E0B] uppercase">
                     Side-by-Side Comparison
                   </p>
-                  <div className="overflow-x-auto rounded-xl border border-[#272936] bg-[#0D0E14]">
+                  <div className="overflow-x-auto rounded-xl border border-[#1E293B] bg-[#0E1422]">
                     <table className="w-full min-w-[500px] border-collapse text-left text-[12.5px]">
                       <thead>
-                        <tr className="border-b border-[#1D1F2B] bg-[#13151E]">
-                          <th className="px-4 py-2.5 font-bold text-[#9A9EB0]">
+                        <tr className="border-b border-[#1B253B] bg-[#0E1422]">
+                          <th className="px-4 py-2.5 font-bold text-[#94A3B8]">
                             {activeEntry.comparisonTable.headers[0]}
                           </th>
-                          <th className="px-4 py-2.5 font-bold text-[#57D8A9]">
+                          <th className="px-4 py-2.5 font-bold text-[#22C55E]">
                             {activeEntry.comparisonTable.headers[1]}
                           </th>
-                          <th className="px-4 py-2.5 font-bold text-[#F5C542]">
+                          <th className="px-4 py-2.5 font-bold text-[#F59E0B]">
                             {activeEntry.comparisonTable.headers[2]}
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#191B25]">
+                      <tbody className="divide-y divide-[#1B253B]">
                         {activeEntry.comparisonTable.rows.map((row) => (
                           <tr key={row[0]}>
                             <td className="px-4 py-2.5 font-semibold text-white">
                               {row[0]}
                             </td>
-                            <td className="px-4 py-2.5 text-[#D4D6E2]">
+                            <td className="px-4 py-2.5 text-[#E2E8F0]">
                               {row[1]}
                             </td>
-                            <td className="px-4 py-2.5 text-[#D4D6E2]">
+                            <td className="px-4 py-2.5 text-[#E2E8F0]">
                               {row[2]}
                             </td>
                           </tr>
@@ -542,9 +542,9 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
 
               {/* 4. Runnable Sample Code + Copy Button + Separate Output Box */}
               <div className="space-y-3">
-                <div className="overflow-hidden rounded-xl border border-[#242634] bg-[#0B0C11]">
-                  <div className="flex items-center justify-between border-b border-[#191B25] bg-[#101219] px-4 py-2.5">
-                    <span className="font-mono text-[11.5px] font-semibold text-[#9A9EB0]">
+                <div className="overflow-hidden rounded-xl border border-[#1E293B] bg-[#0E1422]">
+                  <div className="flex items-center justify-between border-b border-[#1B253B] bg-[#0E1422] px-4 py-2.5">
+                    <span className="font-mono text-[11.5px] font-semibold text-[#94A3B8]">
                       Runnable {activeCollection.name} Example
                     </span>
                     <button
@@ -552,8 +552,8 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                       onClick={() => handleCopyCode(activeEntry)}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-[11.5px] font-semibold transition ${
                         copiedId === activeEntry.id
-                          ? 'border-[#57D8A9]/50 bg-[#0F2724] text-[#57D8A9]'
-                          : 'border-[#2C2F3E] bg-[#171923] text-[#D4D6E2] hover:border-[#8E51FF] hover:text-white'
+                          ? 'border-[#22C55E]/50 bg-[#0D261C] text-[#22C55E]'
+                          : 'border-[#1E293B] bg-[#131A2A] text-[#E2E8F0] hover:border-[#22C55E] hover:text-white'
                       }`}
                     >
                       {copiedId === activeEntry.id ? (
@@ -567,27 +567,27 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                     </button>
                   </div>
 
-                  <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed text-[#C4B5FD]">
+                  <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed text-[#38BDF8]">
                     <code>{activeEntry.sampleCode}</code>
                   </pre>
                 </div>
 
                 {/* Separate Expected Output Box */}
-                <div className="rounded-xl border border-[#1B3A33] bg-[#0C1816] px-4 py-3.5">
-                  <p className="text-[10.5px] font-bold tracking-[0.08em] text-[#57D8A9] uppercase">
+                <div className="rounded-xl border border-[#166534] bg-[#0D261C] px-4 py-3.5">
+                  <p className="text-[10.5px] font-bold tracking-[0.08em] text-[#22C55E] uppercase">
                     Expected Output
                   </p>
-                  <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap font-mono text-[12.5px] leading-relaxed text-[#D1FAE5]">
+                  <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap font-mono text-[12.5px] leading-relaxed text-[#DCFCE7]">
                     {activeEntry.expectedOutput}
                   </pre>
                 </div>
               </div>
 
               {/* 5. Quick Note / Common Mistake Tip */}
-              <div className="flex items-start gap-3 rounded-xl border border-[#493A19] bg-[#19160F] p-4">
-                <AlertTriangleIcon className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#F5C542]" />
-                <p className="text-[13px] leading-relaxed text-[#E7D8B1]">
-                  <strong className="font-semibold text-[#F5C542]">
+              <div className="flex items-start gap-3 rounded-xl border border-[#78350F] bg-[#231A0B] p-4">
+                <AlertTriangleIcon className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#F59E0B]" />
+                <p className="text-[13px] leading-relaxed text-[#FDE68A]">
+                  <strong className="font-semibold text-[#F59E0B]">
                     Quick Note / Common Mistake:{' '}
                   </strong>
                   {activeEntry.tip}
@@ -595,18 +595,18 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
               </div>
 
               {/* 6. Prev / Next Sequential Navigation Buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1D1E25] pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1E293B] pt-5">
                 {prevEntry ? (
                   <button
                     type="button"
                     onClick={() => handleSelectEntry(prevEntry.id)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#282A36] bg-[#161820] px-4 py-2.5 text-[13px] font-semibold text-[#D4D6E2] transition hover:border-[#8E51FF]/60 hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#1E293B] bg-[#131A2A] px-4 py-2.5 text-[13px] font-semibold text-[#E2E8F0] transition hover:border-[#22C55E]/60 hover:text-white"
                   >
                     <span aria-hidden="true">←</span>
                     <span>Previous: {prevEntry.title}</span>
                   </button>
                 ) : (
-                  <span className="text-[12px] text-[#5B5F70]">
+                  <span className="text-[12px] text-[#64748B]">
                     Start of {activeCollection.name} reference
                   </span>
                 )}
@@ -615,13 +615,13 @@ function Library({ globalSearchQuery = '' }: LibraryProps) {
                   <button
                     type="button"
                     onClick={() => handleSelectEntry(nextEntry.id)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#A473FF] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_0_20px_rgba(164,115,255,0.25)] transition hover:bg-[#9560FA]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#22C55E] px-4 py-2.5 text-[13px] font-bold text-[#052E16] shadow-[0_0_20px_rgba(34,197,94,0.25)] transition hover:bg-[#16A34A]"
                   >
                     <span>Next: {nextEntry.title}</span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
                   </button>
                 ) : (
-                  <span className="text-[12px] font-semibold text-[#57D8A9]">
+                  <span className="text-[12px] font-semibold text-[#22C55E]">
                     End of {activeCollection.name} reference ✓
                   </span>
                 )}

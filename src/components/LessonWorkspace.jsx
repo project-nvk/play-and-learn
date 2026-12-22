@@ -150,29 +150,31 @@ function LessonWorkspace({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-bold text-white ${
-                  quizUnlocked ? 'bg-[#10B981]' : 'bg-[#8E51FF]'
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-bold ${
+                  quizUnlocked
+                    ? 'bg-primary text-[#052E16]'
+                    : 'bg-secondary text-[#082F49]'
                 }`}
               >
                 {quizUnlocked ? <CheckIcon className="h-3.5 w-3.5" /> : '1'}
               </span>
               <div>
-                <p className="text-[12px] font-bold tracking-[0.06em] text-white uppercase">
+                <p className="text-[12px] font-bold tracking-[0.06em] text-slate-50 uppercase">
                   Watch the Video
                 </p>
-                <p className="text-[12px] text-[#6F7382]">
+                <p className="text-[12px] text-slate-400">
                   Unit {unitNumber}: {lesson.title}
                 </p>
               </div>
             </div>
 
             {quizUnlocked ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#173B3A] bg-[#0F2525] px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.04em] text-[#57D8A9]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.04em] text-primary">
                 <CheckIcon className="h-3 w-3" />
                 <span>LESSON WATCHED</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#54401B] bg-[#1B1810] px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.04em] text-[#F5C542]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber/30 bg-amber/10 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.04em] text-amber">
                 <StarIcon className="h-3 w-3" />
                 <span>+{lesson.xpReward} XP UNIT</span>
               </span>
@@ -191,10 +193,10 @@ function LessonWorkspace({
                   handlePlayAndUnlock()
                 }
               }}
-              className="group relative mt-4 flex aspect-[16/9] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl p-5"
+              className="group relative mt-4 flex aspect-[16/9] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-primary/30 p-5"
               style={{
                 background:
-                  'linear-gradient(135deg, #905FFF 0%, #6D52FF 55%, #3B2CB8 100%)',
+                  'linear-gradient(135deg, #16A34A 0%, #0D9488 52%, #0284C7 100%)',
               }}
             >
               {/* Subtle dot pattern overlay matching Figma thumbnail */}
@@ -261,24 +263,24 @@ function LessonWorkspace({
             </div>
           ) : (
             /* Interactive Code Lesson Walkthrough screen */
-            <div className="mt-4 flex min-h-[240px] flex-col justify-between rounded-2xl border border-[#332A52] bg-[#141220] p-5">
+            <div className="mt-4 flex min-h-[240px] flex-col justify-between rounded-2xl border border-border-subtle bg-inset p-5">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.07em] text-[#A88BFA] uppercase">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.07em] text-secondary uppercase">
                     <CodeIcon className="h-3.5 w-3.5" />
                     <span>Interactive Walkthrough · {course.language}</span>
                   </span>
-                  <span className="text-[11.5px] text-[#57D8A9]">
+                  <span className="text-[11.5px] font-semibold text-primary">
                     Quiz Unlocked ✓
                   </span>
                 </div>
 
-                <p className="mt-2.5 text-[13px] leading-relaxed text-[#D4D6E2]">
+                <p className="mt-2.5 text-[13px] leading-relaxed text-slate-300">
                   {lesson.summary}
                 </p>
 
                 {lesson.codeSample && (
-                  <pre className="mt-3.5 overflow-x-auto rounded-xl border border-[#242634] bg-[#0B0C11] p-3.5 font-mono text-[12px] leading-relaxed text-[#C4B5FD]">
+                  <pre className="mt-3.5 overflow-x-auto rounded-xl border border-border-subtle bg-app p-3.5 font-mono text-[12px] leading-relaxed text-sky-300">
                     <code>{lesson.codeSample}</code>
                   </pre>
                 )}
@@ -288,7 +290,7 @@ function LessonWorkspace({
                     href={lesson.videoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#35B6C9] underline hover:text-[#67D5E5]"
+                    className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-secondary underline hover:text-sky-300"
                   >
                     <span>Open external video resource</span>
                     <ArrowRightIcon className="h-3 w-3" />
@@ -305,7 +307,7 @@ function LessonWorkspace({
             {lesson.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-md border border-[#262832] bg-[#171920] px-2.5 py-1 text-[11px] text-[#9A9EB0]"
+                className="rounded-md border border-border-subtle bg-inset px-2.5 py-1 text-[11px] text-secondary"
               >
                 {tag}
               </span>
@@ -315,10 +317,10 @@ function LessonWorkspace({
           <button
             type="button"
             onClick={handleMarkCompleteClick}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[12px] font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[12px] font-bold transition ${
               quizUnlocked
-                ? 'border border-[#173B3A] bg-[#0F2525] text-[#57D8A9] hover:bg-[#143333]'
-                : 'bg-[#8E51FF] text-white shadow-[0_0_16px_rgba(142,81,255,0.3)] hover:bg-[#7C4DFF]'
+                ? 'border border-primary/35 bg-primary/12 text-primary hover:bg-primary/20'
+                : 'bg-primary text-[#052E16] shadow-[0_3px_0_#15803D] hover:bg-primary-hover'
             }`}
           >
             <CheckIcon className="h-3.5 w-3.5" />
@@ -334,12 +336,12 @@ function LessonWorkspace({
       </div>
 
       {/* Center vertical divider with arrow button */}
-      <div className="relative hidden w-px items-center justify-center bg-[#262238] lg:flex">
+      <div className="relative hidden w-px items-center justify-center bg-border-subtle lg:flex">
         <span
           className={`absolute flex h-8 w-8 items-center justify-center rounded-full border transition ${
             quizUnlocked
-              ? 'border-[#57D8A9]/50 bg-[#0F2525] text-[#57D8A9]'
-              : 'border-[#322B4A] bg-[#14141D] text-[#A78BFA]'
+              ? 'border-primary/45 bg-surface text-primary'
+              : 'border-border-subtle bg-surface text-slate-400'
           }`}
         >
           <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -353,19 +355,19 @@ function LessonWorkspace({
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full border text-[12px] font-bold ${
                 isCompleted
-                  ? 'border-[#57D8A9] bg-[#0F2525] text-[#57D8A9]'
+                  ? 'border-primary bg-primary/15 text-primary'
                   : quizUnlocked
-                    ? 'border-[#8E51FF] bg-[#8E51FF] text-white'
-                    : 'border-[#44376A] bg-[#241D3B] text-[#C4B5FD]'
+                    ? 'border-primary bg-primary text-[#052E16]'
+                    : 'border-border-subtle bg-elevated text-slate-400'
               }`}
             >
               {isCompleted ? <CheckIcon className="h-3.5 w-3.5" /> : '2'}
             </span>
             <div>
-              <p className="text-[12px] font-bold tracking-[0.06em] text-white uppercase">
+              <p className="text-[12px] font-bold tracking-[0.06em] text-slate-50 uppercase">
                 Take the Quiz
               </p>
-              <p className="text-[12px] text-[#6F7382]">
+              <p className="text-[12px] text-slate-400">
                 {isCompleted
                   ? 'Completed — retake anytime for +10 practice XP'
                   : quizUnlocked
@@ -379,45 +381,45 @@ function LessonWorkspace({
         </div>
 
         {/* Quiz Content Area */}
-        <div className="mt-4 flex flex-1 flex-col justify-between rounded-2xl border border-[#23242C] bg-[#15161C] p-6">
+        <div className="mt-4 flex flex-1 flex-col justify-between rounded-2xl border border-border-subtle bg-inset p-6">
           {completionSummary ? (
             /* Subtle Gamified Completion State */
             <div className="flex flex-1 flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#57D8A9]/40 bg-[#0F2525] text-[#57D8A9]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-primary/40 bg-primary/15 text-primary">
                     <TrophyIcon className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full border border-[#173B3A] bg-[#0F2525] px-3 py-1 text-[12px] font-bold text-[#57D8A9]">
+                  <span className="rounded-full border border-primary/35 bg-primary/15 px-3 py-1 text-[12px] font-bold text-primary">
                     +{completionSummary.xpAwarded} XP Earned
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-[20px] font-bold text-white">
+                <h3 className="mt-4 text-[20px] font-bold text-slate-50">
                   Unit {unitNumber} Complete!
                 </h3>
-                <p className="mt-1 text-[13px] text-[#8B8F9E]">
-                  Great job mastering <span className="text-white">{lesson.title}</span>.
+                <p className="mt-1 text-[13px] text-slate-400">
+                  Great job mastering <span className="text-slate-100">{lesson.title}</span>.
                   Your progress has been saved.
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {completionSummary.leveledUp && (
-                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#54401B] bg-[#292112] px-3 py-1.5 text-[12px] font-bold text-[#FACC15]">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber/40 bg-amber/15 px-3 py-1.5 text-[12px] font-bold text-amber">
                       <StarIcon className="h-3.5 w-3.5" />
                       <span>Level Up! Reached Level {completionSummary.newLevel}</span>
                     </span>
                   )}
 
                   {completionSummary.streakIncremented && (
-                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#4A2D18] bg-[#261810] px-3 py-1.5 text-[12px] font-bold text-[#F59E0B]">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber/40 bg-amber/15 px-3 py-1.5 text-[12px] font-bold text-amber">
                       <FlameIcon className="h-3.5 w-3.5" />
                       <span>{completionSummary.newStreak} Day Streak!</span>
                     </span>
                   )}
 
                   {nextLesson && (
-                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#332951] bg-[#1D1732] px-3 py-1.5 text-[12px] font-semibold text-[#C4B5FD]">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-secondary/35 bg-secondary/10 px-3 py-1.5 text-[12px] font-semibold text-secondary">
                       <CheckIcon className="h-3.5 w-3.5" />
                       <span>Next unit unlocked</span>
                     </span>
@@ -430,7 +432,7 @@ function LessonWorkspace({
                   <button
                     type="button"
                     onClick={() => onSelectLesson(course.id, nextLesson.id)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#A473FF] py-2.5 text-[13px] font-semibold text-white shadow-[0_0_20px_rgba(164,115,255,0.28)] transition hover:bg-[#9560FA]"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-[13px] font-bold text-[#052E16] shadow-[0_3px_0_#15803D] transition hover:bg-primary-hover"
                   >
                     <span>Next Unit: {nextLesson.title}</span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -439,7 +441,7 @@ function LessonWorkspace({
                   <button
                     type="button"
                     onClick={handleStartQuiz}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#292B36] bg-[#1B1D25] py-2.5 text-[13px] font-semibold text-white transition hover:border-[#3A3D4C]"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-border-subtle bg-elevated py-2.5 text-[13px] font-semibold text-white transition hover:border-border-strong"
                   >
                     <span>Course Complete! Practice Quiz Again</span>
                   </button>
@@ -450,11 +452,11 @@ function LessonWorkspace({
             /* Interactive Multiple-Choice Question View */
             <div className="flex flex-1 flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between text-[11.5px] font-semibold text-[#8E92A0]">
-                  <span className="text-[#35B6C9] uppercase">
+                <div className="flex items-center justify-between text-[11.5px] font-semibold text-slate-400">
+                  <span className="text-secondary uppercase">
                     Question {questionIndex + 1} of {questions.length}
                   </span>
-                  <span>+{isCompleted ? 10 : lesson.xpReward} XP</span>
+                  <span className="text-amber">+{isCompleted ? 10 : lesson.xpReward} XP</span>
                 </div>
 
                 {/* Progress dots */}
@@ -464,16 +466,16 @@ function LessonWorkspace({
                       key={q.id || idx}
                       className={`h-1.5 flex-1 rounded-full transition ${
                         idx < questionIndex
-                          ? 'bg-[#57D8A9]'
+                          ? 'bg-primary'
                           : idx === questionIndex
-                            ? 'bg-[#8E51FF]'
-                            : 'bg-[#252732]'
+                            ? 'bg-secondary'
+                            : 'bg-elevated'
                       }`}
                     />
                   ))}
                 </div>
 
-                <h4 className="mt-4 text-[15.5px] leading-snug font-bold text-white">
+                <h4 className="mt-4 text-[15.5px] leading-snug font-bold text-slate-50">
                   {activeQuestion.question}
                 </h4>
 
@@ -483,16 +485,16 @@ function LessonWorkspace({
                     const isRightAnswer = idx === activeQuestion.correctIndex
 
                     let optionStyle =
-                      'border-[#272935] bg-[#101117] text-[#D4D6E2] hover:border-[#3E4152]'
+                      'border-border-subtle bg-surface text-slate-200 hover:border-border-strong hover:bg-elevated'
                     if (answerState === 'correct' && isRightAnswer) {
                       optionStyle =
-                        'border-[#57D8A9] bg-[#0F2724] text-[#57D8A9]'
+                        'border-primary bg-primary/15 text-emerald-300'
                     } else if (answerState === 'wrong' && isSelected) {
                       optionStyle =
                         'border-rose-500/70 bg-rose-500/10 text-rose-200'
                     } else if (isSelected) {
                       optionStyle =
-                        'border-[#8E51FF] bg-[#1E1734] text-white'
+                        'border-secondary bg-secondary/15 text-white'
                     }
 
                     return (
@@ -518,7 +520,7 @@ function LessonWorkspace({
                 )}
 
                 {answerState === 'correct' && (
-                  <p className="mt-3 rounded-xl border border-[#173B3A] bg-[#0F2525] px-3 py-2 text-[12px] text-[#57D8A9]">
+                  <p className="mt-3 rounded-xl border border-primary/35 bg-primary/12 px-3 py-2 text-[12px] text-emerald-300">
                     {activeQuestion.explanation || 'Spot on! Correct answer.'}
                   </p>
                 )}
@@ -529,7 +531,7 @@ function LessonWorkspace({
                   <button
                     type="button"
                     onClick={handleAdvanceQuestion}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] py-2.5 text-[13px] font-semibold text-[#061812] transition hover:bg-[#34D399]"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-[13px] font-bold text-[#052E16] shadow-[0_3px_0_#15803D] transition hover:bg-primary-hover"
                   >
                     <span>
                       {questionIndex + 1 < questions.length
@@ -545,7 +547,7 @@ function LessonWorkspace({
                     type="button"
                     disabled={selectedOption === null}
                     onClick={handleCheckAnswer}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#A473FF] py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#9560FA] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-[13px] font-bold text-[#052E16] shadow-[0_3px_0_#15803D] transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
                   >
                     <span>Check Answer</span>
                   </button>
@@ -557,25 +559,25 @@ function LessonWorkspace({
             <div className="flex flex-1 flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1E535D] bg-[#0F252E] text-[#4DC4D6]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-secondary/30 bg-secondary/10 text-secondary">
                     <LibraryIcon className="h-[18px] w-[18px]" />
                   </div>
 
                   {!quizUnlocked && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#2A2C38] bg-[#191B23] px-2.5 py-1 text-[11px] font-medium text-[#7E8290]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-elevated px-2.5 py-1 text-[11px] font-medium text-slate-400">
                       <LockIcon className="h-3 w-3" />
                       <span>Locked</span>
                     </span>
                   )}
                 </div>
 
-                <p className="mt-5 text-[10.5px] font-semibold tracking-[0.08em] text-[#35B6C9] uppercase">
+                <p className="mt-5 text-[10.5px] font-semibold tracking-[0.08em] text-secondary uppercase">
                   Knowledge Check
                 </p>
-                <h3 className="mt-1.5 text-[20px] font-bold tracking-[-0.01em] text-white">
+                <h3 className="mt-1.5 text-[20px] font-bold tracking-[-0.01em] text-slate-50">
                   {lesson.title}
                 </h3>
-                <p className="mt-1.5 text-[12.5px] text-[#7E8290]">
+                <p className="mt-1.5 text-[12.5px] text-slate-400">
                   {questions.length}{' '}
                   {questions.length === 1 ? 'question' : 'questions'} covering{' '}
                   {lesson.tags.join(', ')}. Earn +{lesson.xpReward} XP upon
@@ -586,7 +588,7 @@ function LessonWorkspace({
                   {lesson.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-[#272933] bg-[#1B1D24] px-2.5 py-1 text-[11.5px] text-[#9A9EB0]"
+                      className="rounded-md border border-border-subtle bg-surface px-2.5 py-1 text-[11.5px] text-secondary"
                     >
                       {tag}
                     </span>
@@ -598,7 +600,7 @@ function LessonWorkspace({
                 <button
                   type="button"
                   onClick={handleStartQuiz}
-                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#A473FF] py-2.5 text-[13px] font-semibold text-white shadow-[0_0_20px_rgba(164,115,255,0.25)] transition hover:bg-[#9560FA]"
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-[13px] font-bold text-[#052E16] shadow-[0_3px_0_#15803D] transition hover:bg-primary-hover"
                 >
                   <span>
                     {isCompleted
@@ -611,7 +613,7 @@ function LessonWorkspace({
                 <button
                   type="button"
                   disabled
-                  className="mt-6 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-[#252732] bg-[#181A22] py-2.5 text-[12.5px] font-semibold text-[#6F7382]"
+                  className="mt-6 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-border-subtle bg-elevated py-2.5 text-[12.5px] font-semibold text-slate-500"
                 >
                   <LockIcon className="h-3.5 w-3.5" />
                   <span>Watch Step 1 video to unlock quiz</span>

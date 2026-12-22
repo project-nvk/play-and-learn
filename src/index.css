@@ -1,15 +1,51 @@
 @import "tailwindcss";
 
+:root {
+  /* Core Surfaces */
+  --bg-app: #0B0F19;
+  --bg-surface: #131A2A;
+  --bg-elevated: #1B253B;
+  --bg-inset: #0E1422;
+
+  /* Borders */
+  --border-subtle: #1E293B;
+  --border-strong: #334155;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #22C55E;
+  --accent-primary-hover: #16A34A;
+  --accent-primary-deep: #15803D;
+  --accent-secondary: #38BDF8;
+  --accent-amber: #F59E0B;
+
+  /* Typography */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+}
+
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
+
+  --color-app: #0B0F19;
+  --color-surface: #131A2A;
+  --color-elevated: #1B253B;
+  --color-inset: #0E1422;
+  --color-border-subtle: #1E293B;
+  --color-border-strong: #334155;
+
+  --color-primary: #22C55E;
+  --color-primary-hover: #16A34A;
+  --color-secondary: #38BDF8;
+  --color-amber: #F59E0B;
 }
 
 @layer base {
   html,
   body {
-    background-color: #0a0b0f;
-    color: #ffffff;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
     font-family: var(--font-sans);
   }
 }

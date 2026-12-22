@@ -8,11 +8,11 @@ import {
 } from './Icons.jsx'
 
 const ACCENT_PRESETS = [
-  { label: 'Royal Purple', hex: '#8E51FF' },
-  { label: 'Cyber Cyan', hex: '#35B6C9' },
-  { label: 'Emerald Mint', hex: '#10B981' },
-  { label: 'Amber Gold', hex: '#F59E0B' },
-  { label: 'Electric Blue', hex: '#3B82F6' },
+  { label: 'Coding Green', hex: '#22C55E' },
+  { label: 'Electric Cyan', hex: '#38BDF8' },
+  { label: 'Warm Amber', hex: '#F59E0B' },
+  { label: 'Teal Mint', hex: '#14B8A6' },
+  { label: 'Sky Blue', hex: '#3B82F6' },
   { label: 'Coral Rose', hex: '#F43F5E' },
 ]
 
@@ -39,7 +39,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
   const [title, setTitle] = useState('')
   const [language, setLanguage] = useState('')
   const [difficulty, setDifficulty] = useState('Beginner')
-  const [accentColor, setAccentColor] = useState('#8E51FF')
+  const [accentColor, setAccentColor] = useState('#22C55E')
   const [description, setDescription] = useState('')
   const [lessons, setLessons] = useState([createEmptyLesson()])
   const [error, setError] = useState('')
@@ -269,13 +269,13 @@ function AddCourseView({ onCreateCourse, onCancel }) {
       {/* Left Form Builder */}
       <div className="space-y-6">
         {/* Course Metadata Card */}
-        <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D1E25] pb-4">
+        <section className="rounded-2xl border border-border-subtle bg-surface p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.09em] text-primary uppercase">
                 Custom Skill Path Builder
               </p>
-              <h2 className="mt-1 text-[21px] font-bold text-white">
+              <h2 className="mt-1 text-[21px] font-bold text-slate-50">
                 Course details
               </h2>
             </div>
@@ -283,7 +283,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
             <button
               type="button"
               onClick={loadSampleTemplate}
-              className="rounded-xl border border-[#322B4A] bg-[#1B172B] px-3.5 py-2 text-[12px] font-semibold text-[#DDD6FE] transition hover:border-[#8E51FF]/60 hover:text-white"
+              className="rounded-xl border border-border-subtle bg-elevated px-3.5 py-2 text-[12px] font-semibold text-secondary transition hover:border-secondary/60 hover:text-white"
             >
               Fill Sample (Rust)
             </button>
@@ -297,7 +297,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-[12px] font-semibold text-[#B4B8C5]">
+              <label className="mb-1.5 block text-[12px] font-semibold text-slate-300">
                 Course Title *
               </label>
               <input
@@ -305,12 +305,12 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., TypeScript Mastery"
-                className="h-11 w-full rounded-xl border border-[#262832] bg-[#15171D] px-3.5 text-[13.5px] text-white placeholder-[#666A78] outline-none focus:border-[#8E51FF]"
+                className="h-11 w-full rounded-xl border border-border-subtle bg-inset px-3.5 text-[13.5px] text-white placeholder-slate-500 outline-none focus:border-primary"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[12px] font-semibold text-[#B4B8C5]">
+              <label className="mb-1.5 block text-[12px] font-semibold text-slate-300">
                 Coding Language / Tag *
               </label>
               <input
@@ -318,18 +318,18 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
                 placeholder="e.g., TypeScript, Go, Rust, SQL"
-                className="h-11 w-full rounded-xl border border-[#262832] bg-[#15171D] px-3.5 text-[13.5px] text-white placeholder-[#666A78] outline-none focus:border-[#8E51FF]"
+                className="h-11 w-full rounded-xl border border-border-subtle bg-inset px-3.5 text-[13.5px] text-white placeholder-slate-500 outline-none focus:border-primary"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[12px] font-semibold text-[#B4B8C5]">
+              <label className="mb-1.5 block text-[12px] font-semibold text-slate-300">
                 Difficulty
               </label>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value)}
-                className="h-11 w-full rounded-xl border border-[#262832] bg-[#15171D] px-3.5 text-[13.5px] text-white outline-none focus:border-[#8E51FF]"
+                className="h-11 w-full rounded-xl border border-border-subtle bg-inset px-3.5 text-[13.5px] text-white outline-none focus:border-primary"
               >
                 <option value="Beginner">Beginner</option>
                 <option value="Intermediate">Intermediate</option>
@@ -338,10 +338,10 @@ function AddCourseView({ onCreateCourse, onCancel }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[12px] font-semibold text-[#B4B8C5]">
+              <label className="mb-1.5 block text-[12px] font-semibold text-slate-300">
                 Color Accent
               </label>
-              <div className="flex h-11 items-center gap-2.5 rounded-xl border border-[#262832] bg-[#15171D] px-3">
+              <div className="flex h-11 items-center gap-2.5 rounded-xl border border-border-subtle bg-inset px-3">
                 {ACCENT_PRESETS.map((preset) => {
                   const selected = accentColor === preset.hex
                   return (
@@ -352,7 +352,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                       onClick={() => setAccentColor(preset.hex)}
                       className={`flex h-6 w-6 items-center justify-center rounded-full transition ${
                         selected
-                          ? 'scale-110 ring-2 ring-white ring-offset-2 ring-offset-[#15171D]'
+                          ? 'scale-110 ring-2 ring-white ring-offset-2 ring-offset-inset'
                           : 'opacity-75 hover:opacity-100'
                       }`}
                       style={{ backgroundColor: preset.hex }}
@@ -367,7 +367,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-[12px] font-semibold text-[#B4B8C5]">
+              <label className="mb-1.5 block text-[12px] font-semibold text-slate-300">
                 Course Summary
               </label>
               <textarea
@@ -375,7 +375,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="What will learners build and understand in this skill path?"
-                className="w-full rounded-xl border border-[#262832] bg-[#15171D] p-3.5 text-[13.5px] text-white placeholder-[#666A78] outline-none focus:border-[#8E51FF]"
+                className="w-full rounded-xl border border-border-subtle bg-inset p-3.5 text-[13.5px] text-white placeholder-slate-500 outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -384,13 +384,13 @@ function AddCourseView({ onCreateCourse, onCancel }) {
         {/* Lessons & Quizzes Builder */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-[18px] font-bold text-white">
+            <h3 className="text-[18px] font-bold text-slate-50">
               Skill Path Units ({lessons.length})
             </h3>
             <button
               type="button"
               onClick={addLesson}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#8E51FF]/20 px-3.5 py-2 text-[12.5px] font-semibold text-[#DDD6FE] transition hover:bg-[#8E51FF] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-primary/35 bg-primary/15 px-3.5 py-2 text-[12.5px] font-semibold text-primary transition hover:bg-primary hover:text-[#052E16]"
             >
               <PlusIcon className="h-3.5 w-3.5" />
               <span>Add Lesson Unit</span>
@@ -400,11 +400,11 @@ function AddCourseView({ onCreateCourse, onCancel }) {
           {lessons.map((lesson, lIdx) => (
             <div
               key={lIdx}
-              className="rounded-2xl border border-[#24252A] bg-[#111218] p-6"
+              className="rounded-2xl border border-border-subtle bg-surface p-6"
             >
-              <div className="flex items-center justify-between border-b border-[#1D1E25] pb-3.5">
-                <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#C4B5FD] uppercase">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#8E51FF] text-[11px] text-white">
+              <div className="flex items-center justify-between border-b border-border-subtle pb-3.5">
+                <span className="inline-flex items-center gap-2 text-[13px] font-bold text-primary uppercase">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-[#052E16]">
                     {lIdx + 1}
                   </span>
                   <span>Unit {lIdx + 1}</span>
@@ -414,7 +414,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                   <button
                     type="button"
                     onClick={() => removeLesson(lIdx)}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-[#7E8290] transition hover:text-rose-400"
+                    className="inline-flex items-center gap-1 text-[12px] font-medium text-slate-400 transition hover:text-rose-400"
                   >
                     <TrashIcon className="h-3.5 w-3.5" />
                     <span>Remove Unit</span>
@@ -424,7 +424,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
 
               <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_130px_110px]">
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-[#B4B8C5]">
+                  <label className="mb-1 block text-[12px] font-semibold text-slate-300">
                     Lesson Title *
                   </label>
                   <input
@@ -434,12 +434,12 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                       updateLessonField(lIdx, 'title', e.target.value)
                     }
                     placeholder="e.g., Generics & Type Narrowing"
-                    className="h-10 w-full rounded-xl border border-[#262832] bg-[#15171D] px-3 text-[13px] text-white placeholder-[#666A78] outline-none focus:border-[#8E51FF]"
+                    className="h-10 w-full rounded-xl border border-border-subtle bg-inset px-3 text-[13px] text-white placeholder-slate-500 outline-none focus:border-primary"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-[#B4B8C5]">
+                  <label className="mb-1 block text-[12px] font-semibold text-slate-300">
                     XP Reward
                   </label>
                   <select
@@ -447,7 +447,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                     onChange={(e) =>
                       updateLessonField(lIdx, 'xpReward', Number(e.target.value))
                     }
-                    className="h-10 w-full rounded-xl border border-[#262832] bg-[#15171D] px-3 text-[13px] text-[#57D8A9] outline-none focus:border-[#8E51FF]"
+                    className="h-10 w-full rounded-xl border border-border-subtle bg-inset px-3 text-[13px] text-amber outline-none focus:border-primary"
                   >
                     <option value={20}>+20 XP</option>
                     <option value={30}>+30 XP</option>
@@ -458,7 +458,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-[#B4B8C5]">
+                  <label className="mb-1 block text-[12px] font-semibold text-slate-300">
                     Duration
                   </label>
                   <input
@@ -468,14 +468,14 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                       updateLessonField(lIdx, 'duration', e.target.value)
                     }
                     placeholder="4:00"
-                    className="h-10 w-full rounded-xl border border-[#262832] bg-[#15171D] px-3 text-[13px] text-white placeholder-[#666A78] outline-none focus:border-[#8E51FF]"
+                    className="h-10 w-full rounded-xl border border-border-subtle bg-inset px-3 text-[13px] text-white placeholder-slate-500 outline-none focus:border-primary"
                   />
                 </div>
               </div>
 
               <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-[#B4B8C5]">
+                  <label className="mb-1 block text-[12px] font-semibold text-slate-300">
                     Lesson Summary *
                   </label>
                   <input
@@ -485,12 +485,12 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                       updateLessonField(lIdx, 'summary', e.target.value)
                     }
                     placeholder="Key concepts explained in this unit..."
-                    className="h-10 w-full rounded-xl border border-[#262832] bg-[#15171D] px-3 text-[13px] text-white placeholder-[#666A78] outline-none focus:border-[#8E51FF]"
+                    className="h-10 w-full rounded-xl border border-border-subtle bg-inset px-3 text-[13px] text-white placeholder-slate-500 outline-none focus:border-primary"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-[#B4B8C5]">
+                  <label className="mb-1 block text-[12px] font-semibold text-slate-300">
                     Video URL (optional YouTube or MP4)
                   </label>
                   <input
@@ -500,21 +500,21 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                       updateLessonField(lIdx, 'videoUrl', e.target.value)
                     }
                     placeholder="https://www.youtube.com/watch?v=..."
-                    className="h-10 w-full rounded-xl border border-[#262832] bg-[#15171D] px-3 text-[13px] text-white placeholder-[#666A78] outline-none focus:border-[#8E51FF]"
+                    className="h-10 w-full rounded-xl border border-border-subtle bg-inset px-3 text-[13px] text-white placeholder-slate-500 outline-none focus:border-primary"
                   />
                 </div>
               </div>
 
               {/* Quiz Questions for this Lesson */}
-              <div className="mt-5 space-y-3 rounded-2xl border border-[#20222B] bg-[#0D0E14] p-4">
+              <div className="mt-5 space-y-3 rounded-2xl border border-border-subtle bg-inset p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-bold tracking-[0.06em] text-[#35B6C9] uppercase">
+                  <span className="text-[12px] font-bold tracking-[0.06em] text-secondary uppercase">
                     Quiz Questions ({lesson.questions.length})
                   </span>
                   <button
                     type="button"
                     onClick={() => addQuestion(lIdx)}
-                    className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#A473FF] hover:text-[#C4B5FD]"
+                    className="inline-flex items-center gap-1 text-[12px] font-semibold text-primary hover:text-emerald-300"
                   >
                     <PlusIcon className="h-3.5 w-3.5" />
                     <span>Add Question</span>
@@ -524,17 +524,17 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                 {lesson.questions.map((q, qIdx) => (
                   <div
                     key={qIdx}
-                    className="rounded-xl border border-[#22242F] bg-[#14151D] p-4"
+                    className="rounded-xl border border-border-subtle bg-surface p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <label className="text-[12px] font-semibold text-[#D4D6E2]">
+                      <label className="text-[12px] font-semibold text-slate-200">
                         Question {qIdx + 1} *
                       </label>
                       {lesson.questions.length > 1 && (
                         <button
                           type="button"
                           onClick={() => removeQuestion(lIdx, qIdx)}
-                          className="text-[11.5px] text-[#7E8290] hover:text-rose-400"
+                          className="text-[11.5px] text-slate-400 hover:text-rose-400"
                         >
                           Remove
                         </button>
@@ -548,10 +548,10 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                         updateQuestionPrompt(lIdx, qIdx, e.target.value)
                       }
                       placeholder="e.g., Which keyword defines an immutable binding?"
-                      className="mt-1.5 h-10 w-full rounded-lg border border-[#272936] bg-[#0E0F15] px-3 text-[13px] text-white placeholder-[#666A78] outline-none focus:border-[#8E51FF]"
+                      className="mt-1.5 h-10 w-full rounded-lg border border-border-subtle bg-inset px-3 text-[13px] text-white placeholder-slate-500 outline-none focus:border-primary"
                     />
 
-                    <p className="mt-3 text-[11px] text-[#7E8290]">
+                    <p className="mt-3 text-[11px] text-slate-400">
                       Enter options and click the radio badge on the correct answer:
                     </p>
 
@@ -563,8 +563,8 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                             key={optIdx}
                             className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 ${
                               isCorrect
-                                ? 'border-[#57D8A9]/60 bg-[#0F2525]/60'
-                                : 'border-[#262834] bg-[#0E0F15]'
+                                ? 'border-primary/60 bg-primary/15'
+                                : 'border-border-subtle bg-inset'
                             }`}
                           >
                             <button
@@ -575,8 +575,8 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                               title="Mark as correct answer"
                               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition ${
                                 isCorrect
-                                  ? 'border-[#57D8A9] bg-[#57D8A9] text-[#071A15]'
-                                  : 'border-[#3C3F4E] text-[#7E8290] hover:border-white'
+                                  ? 'border-primary bg-primary text-[#052E16]'
+                                  : 'border-border-strong text-slate-400 hover:border-white'
                               }`}
                             >
                               {isCorrect ? '✓' : String.fromCharCode(65 + optIdx)}
@@ -595,7 +595,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
                               placeholder={`Option ${String.fromCharCode(
                                 65 + optIdx,
                               )}`}
-                              className="h-7 w-full bg-transparent text-[12.5px] text-white placeholder-[#5D6170] outline-none"
+                              className="h-7 w-full bg-transparent text-[12.5px] text-white placeholder-slate-500 outline-none"
                             />
                           </div>
                         )
@@ -611,45 +611,45 @@ function AddCourseView({ onCreateCourse, onCancel }) {
 
       {/* Right Sticky Preview & Save Card */}
       <aside className="space-y-4 xl:sticky xl:top-[95px]">
-        <div className="rounded-2xl border border-[#24252A] bg-[#111218] p-6">
-          <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] text-[#9F7EF6] uppercase">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-6">
+          <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] text-secondary uppercase">
             <CodeIcon className="h-3.5 w-3.5" />
             <span>Live Course Preview</span>
           </div>
 
-          <div className="mt-4 rounded-2xl border border-[#262834] bg-[#15161D] p-5">
+          <div className="mt-4 rounded-2xl border border-border-subtle bg-inset p-5">
             <div className="flex items-center justify-between gap-2">
               <span
                 className="inline-flex h-11 min-w-[44px] items-center justify-center rounded-xl px-2.5 text-[14px] font-extrabold"
                 style={{
-                  backgroundColor: `${accentColor}24`,
-                  border: `1px solid ${accentColor}66`,
+                  backgroundColor: `${accentColor}20`,
+                  border: `1px solid ${accentColor}50`,
                   color: accentColor,
                 }}
               >
                 {previewBadge}
               </span>
 
-              <span className="rounded-full border border-[#272933] bg-[#101117] px-2.5 py-1 text-[11px] font-semibold text-[#9A9EB0]">
+              <span className="rounded-full border border-border-subtle bg-surface px-2.5 py-1 text-[11px] font-semibold text-slate-300">
                 {difficulty}
               </span>
             </div>
 
-            <h3 className="mt-3.5 text-[19px] font-bold text-white">
+            <h3 className="mt-3.5 text-[19px] font-bold text-slate-50">
               {title.trim() || 'Untitled Coding Track'}
             </h3>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-[#7E8290]">
+            <p className="mt-1 text-[12.5px] leading-relaxed text-slate-400">
               {description.trim() ||
                 `Custom ${
                   language.trim() || 'Coding'
                 } path with interactive lessons and knowledge checks.`}
             </p>
 
-            <div className="mt-4 flex items-center justify-between border-t border-[#20222B] pt-3.5 text-[12px]">
-              <span className="text-[#8E92A0]">
+            <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3.5 text-[12px]">
+              <span className="text-slate-400">
                 {lessons.length} {lessons.length === 1 ? 'unit' : 'units'}
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-[#FACC15]">
+              <span className="inline-flex items-center gap-1 font-semibold text-amber">
                 <StarIcon className="h-3.5 w-3.5" />
                 <span>+{totalXp} Total XP</span>
               </span>
@@ -659,7 +659,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
           <div className="mt-5 space-y-2.5">
             <button
               type="submit"
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#A473FF] text-[13.5px] font-semibold text-white shadow-[0_0_24px_rgba(164,115,255,0.28)] transition hover:bg-[#9560FA]"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-[13.5px] font-bold text-[#052E16] shadow-[0_4px_0_#15803D] transition hover:bg-primary-hover active:translate-y-0.5"
             >
               <PlusIcon className="h-4 w-4" />
               <span>Save &amp; Enroll Course</span>
@@ -668,7 +668,7 @@ function AddCourseView({ onCreateCourse, onCancel }) {
             <button
               type="button"
               onClick={onCancel}
-              className="h-10 w-full rounded-xl border border-[#262832] bg-[#161820] text-[13px] font-medium text-[#8E92A0] transition hover:text-white"
+              className="h-10 w-full rounded-xl border border-border-subtle bg-elevated text-[13px] font-medium text-slate-300 transition hover:text-white"
             >
               Cancel
             </button>
