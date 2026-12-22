@@ -9,9 +9,9 @@ import StudyProgress from './components/StudyProgress.jsx'
 import MyCoursesView from './components/MyCoursesView.jsx'
 import AddCourseView from './components/AddCourseView.jsx'
 import ProgressView from './components/ProgressView.jsx'
-import LibraryView from './components/LibraryView.jsx'
 import LessonModal from './components/LessonModal.jsx'
 import Basics from './pages/Basics.tsx'
+import Library from './pages/Library.tsx'
 import CoursePathView from './components/learning-path/CoursePathView.jsx'
 import CourseSelectionView from './components/learning-path/CourseSelectionView.jsx'
 import { learningPathCourses } from './data/pathCourses.js'
@@ -473,18 +473,7 @@ function App() {
           )}
 
           {activeNav === 'library' && (
-            <LibraryView
-              allCourses={allCourses}
-              enrolledCourseIds={user.enrolledCourseIds}
-              completedLessonIds={user.completedLessonIds}
-              searchQuery={searchQuery}
-              onEnroll={handleEnroll}
-              onUnenroll={handleUnenroll}
-              onOpenCoursePath={handleOpenCoursePath}
-              onOpenLesson={handleOpenLessonModal}
-              onDeleteCustomCourse={handleDeleteCustomCourse}
-              onNavigateAddCourse={() => setActiveNav('add-course')}
-            />
+            <Library globalSearchQuery={searchQuery} />
           )}
         </main>
       </div>
