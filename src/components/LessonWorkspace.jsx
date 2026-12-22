@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -10,6 +10,8 @@ import {
   StarIcon,
   TrophyIcon,
 } from './Icons.jsx'
+import DuolingoQuiz from './DuolingoQuiz.tsx'
+import { buildLessonDrillQuestions } from '../data/quizDrills.ts'
 
 function parseEmbedVideo(url) {
   if (!url) return null
@@ -82,6 +84,11 @@ function LessonWorkspace({
     setCompletionSummary(null)
   }, [lesson?.id])
 
+  const drillQuestions = useMemo(
+    () => (course && lesson ? buildLessonDrillQuestions(course, lesson) : []),
+    [course, lesson],
+  )
+
   if (!course || !lesson) return null
 
   const embedInfo = parseEmbedVideo(lesson.videoUrl)
@@ -150,11 +157,10 @@ function LessonWorkspace({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-bold ${
-                  quizUnlocked
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-bold ${quizUnlocked
                     ? 'bg-primary text-[#052E16]'
                     : 'bg-secondary text-[#082F49]'
-                }`}
+                  }`}
               >
                 {quizUnlocked ? <CheckIcon className="h-3.5 w-3.5" /> : '1'}
               </span>
@@ -317,11 +323,10 @@ function LessonWorkspace({
           <button
             type="button"
             onClick={handleMarkCompleteClick}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[12px] font-bold transition ${
-              quizUnlocked
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[12px] font-bold transition ${quizUnlocked
                 ? 'border border-primary/35 bg-primary/12 text-primary hover:bg-primary/20'
                 : 'bg-primary text-[#052E16] shadow-[0_3px_0_#15803D] hover:bg-primary-hover'
-            }`}
+              }`}
           >
             <CheckIcon className="h-3.5 w-3.5" />
             <span>
@@ -338,11 +343,10 @@ function LessonWorkspace({
       {/* Center vertical divider with arrow button */}
       <div className="relative hidden w-px items-center justify-center bg-border-subtle lg:flex">
         <span
-          className={`absolute flex h-8 w-8 items-center justify-center rounded-full border transition ${
-            quizUnlocked
+          className={`absolute flex h-8 w-8 items-center justify-center rounded-full border transition ${quizUnlocked
               ? 'border-primary/45 bg-surface text-primary'
               : 'border-border-subtle bg-surface text-slate-400'
-          }`}
+            }`}
         >
           <ArrowRightIcon className="h-3.5 w-3.5" />
         </span>
@@ -353,13 +357,12 @@ function LessonWorkspace({
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span
-              className={`flex h-7 w-7 items-center justify-center rounded-full border text-[12px] font-bold ${
-                isCompleted
+              className={`flex h-7 w-7 items-center justify-center rounded-full border text-[12px] font-bold ${isCompleted
                   ? 'border-primary bg-primary/15 text-primary'
                   : quizUnlocked
                     ? 'border-primary bg-primary text-[#052E16]'
                     : 'border-border-subtle bg-elevated text-slate-400'
-              }`}
+                }`}
             >
               {isCompleted ? <CheckIcon className="h-3.5 w-3.5" /> : '2'}
             </span>
@@ -371,9 +374,8 @@ function LessonWorkspace({
                 {isCompleted
                   ? 'Completed — retake anytime for +10 practice XP'
                   : quizUnlocked
-                    ? `Unlocked — pass ${questions.length} ${
-                        questions.length === 1 ? 'question' : 'questions'
-                      } for +${lesson.xpReward} XP`
+                    ? `Unlocked — pass ${questions.length} ${questions.length === 1 ? 'question' : 'questions'
+                    } for +${lesson.xpReward} XP`
                     : 'Unlocks immediately after watching the video'}
               </p>
             </div>
@@ -464,13 +466,12 @@ function LessonWorkspace({
                   {questions.map((q, idx) => (
                     <div
                       key={q.id || idx}
-                      className={`h-1.5 flex-1 rounded-full transition ${
-                        idx < questionIndex
+                      className={`h-1.5 flex-1 rounded-full transition ${idx < questionIndex
                           ? 'bg-primary'
                           : idx === questionIndex
                             ? 'bg-secondary'
                             : 'bg-elevated'
-                      }`}
+                        }`}
                     />
                   ))}
                 </div>
@@ -536,9 +537,8 @@ function LessonWorkspace({
                     <span>
                       {questionIndex + 1 < questions.length
                         ? 'Next Question'
-                        : `Complete Unit & Claim +${
-                            isCompleted ? 10 : lesson.xpReward
-                          } XP`}
+                        : `Complete Unit & Claim +${isCompleted ? 10 : lesson.xpReward
+                        } XP`}
                     </span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
                   </button>
@@ -623,6 +623,24 @@ function LessonWorkspace({
           )}
         </div>
       </div>
+      {/* Full-screen Duolingo-Style Interactive Quiz Overlay */}
+      {quizActive && drillQuestions.length > 0 && (
+        <DuolingoQuiz
+          title={`${course.language} · ${lesson.title}`}
+          subtitle={`Unit ${unitNumber} Interactive Quiz`}
+          accentColor={course.accentColor}
+          questions={drillQuestions}
+          backLabel="Back to Course"
+          onClose={() => setQuizActive(false)}
+          onSessionComplete={() => {
+            const result = onCompleteQuiz(course.id, lesson.id)
+            if (result) {
+              setCompletionSummary(result)
+            }
+            return result
+          }}
+        />
+      )}
     </div>
   )
 }
