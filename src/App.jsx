@@ -10,13 +10,15 @@ import MyCoursesView from './components/MyCoursesView.jsx'
 import AddCourseView from './components/AddCourseView.jsx'
 import ProgressView from './components/ProgressView.jsx'
 import LessonModal from './components/LessonModal.jsx'
+import DuolingoQuiz from './components/DuolingoQuiz.tsx'
 import Basics from './pages/Basics.tsx'
 import Library from './pages/Library.tsx'
 import CoursePathView from './components/learning-path/CoursePathView.jsx'
 import CourseSelectionView from './components/learning-path/CourseSelectionView.jsx'
 import { learningPathCourses } from './data/pathCourses.js'
 import { resolveBasicsLanguageId } from './data/languageBasics.ts'
-import { PlusIcon, RouteIcon } from './components/Icons.jsx'
+import { QUIZ_DRILL_TRACKS } from './data/quizDrills.ts'
+import { BoltIcon, CloseIcon, PlusIcon, RouteIcon } from './components/Icons.jsx'
 import {
   db,
   getCourseProgress,
@@ -62,6 +64,8 @@ function App() {
 
   // Modal lesson player when launching a unit from My Courses / Library / Analytics
   const [modalTarget, setModalTarget] = useState(null) // { courseId, lessonId } | null
+  const [showQuickPracticePicker, setShowQuickPracticePicker] = useState(false)
+  const [activeDrillTrack, setActiveDrillTrack] = useState(null)
   const [toastMessage, setToastMessage] = useState('')
 
   const showToast = (msg) => {
@@ -325,6 +329,15 @@ function App() {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
+                    onClick={() => setShowQuickPracticePicker(true)}
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#1E4A3E] bg-[#0F241F] px-4 py-2.5 text-[13.5px] font-semibold text-[#57D8A9] transition hover:border-[#57D8A9]/70 hover:bg-[#143029] hover:text-white"
+                  >
+                    <BoltIcon className="h-4 w-4" />
+                    <span>Quick Practice</span>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => setActiveNav('path')}
                     className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2.5 text-[13.5px] font-semibold text-slate-200 transition hover:border-border-strong hover:bg-elevated hover:text-white"
                   >
@@ -492,6 +505,87 @@ function App() {
           setModalTarget({ courseId, lessonId })
         }
       />
+
+      {/* Lightweight Quick Practice Track Picker Modal */}
+      {showQuickPracticePicker && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-[580px] rounded-3xl border border-[#2D2844] bg-[#111218] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:p-7">
+            <div className="flex items-start justify-between gap-4 border-b border-[#1D1E25] pb-4">
+              <div>
+                <p className="text-[11px] font-bold tracking-[0.09em] text-[#57D8A9] uppercase">
+                  Duolingo-Style Bite-Sized Drills
+                </p>
+                <h3 className="mt-1 text-[21px] font-bold text-white">
+                  Quick Practice
+                </h3>
+                <p className="mt-0.5 text-[13px] text-[#7E8290]">
+                  Pick a coding drill with fill-in-the-blank tokens, code arranging, and quick checks.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowQuickPracticePicker(false)}
+                aria-label="Close quick practice picker"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#252732] bg-[#171920] text-[#8E92A0] transition hover:text-white"
+              >
+                <CloseIcon className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-2.5">
+              {QUIZ_DRILL_TRACKS.map((track) => (
+                <button
+                  key={track.id}
+                  type="button"
+                  onClick={() => {
+                    setShowQuickPracticePicker(false)
+                    setActiveDrillTrack(track)
+                  }}
+                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#232532] bg-[#15161D] p-4 text-left transition hover:border-[#8E51FF]/60 hover:bg-[#1A172B]"
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span
+                      className="flex h-10 min-w-[42px] shrink-0 items-center justify-center rounded-xl px-2 font-mono text-[12px] font-extrabold"
+                      style={{
+                        backgroundColor: `${track.accentColor}22`,
+                        border: `1px solid ${track.accentColor}55`,
+                        color: track.accentColor,
+                      }}
+                    >
+                      {track.badge}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-[15px] font-bold text-white">
+                        {track.title}
+                      </p>
+                      <p className="truncate text-[12px] text-[#7E8290]">
+                        {track.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="shrink-0 rounded-full border border-[#2A2C39] bg-[#101118] px-2.5 py-1 text-[11px] font-semibold text-[#C4B5FD]">
+                    {track.questions.length} Qs
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Active Quick Practice Duolingo Quiz */}
+      {activeDrillTrack && (
+        <DuolingoQuiz
+          title={activeDrillTrack.title}
+          subtitle={activeDrillTrack.subtitle}
+          accentColor={activeDrillTrack.accentColor}
+          questions={activeDrillTrack.questions}
+          currentStreak={user.streakDays}
+          backLabel="Done Practicing"
+          onClose={() => setActiveDrillTrack(null)}
+        />
+      )}
     </div>
   )
 }
