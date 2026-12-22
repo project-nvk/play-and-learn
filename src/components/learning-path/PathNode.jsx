@@ -8,51 +8,51 @@ import {
 
 const NODE_STYLES = {
   completed: {
-    buttonBg: 'linear-gradient(155deg, #34D399 0%, #10B981 55%, #059669 100%)',
-    border: '#6EE7B7',
-    lip: '#065F46',
-    glow: '0 10px 28px rgba(16, 185, 129, 0.36)',
-    iconClass: 'text-[#052E20]',
-    ringClass: 'ring-[#34D399]/70',
-    labelBorder: 'border-[#1A5944]',
-    labelText: 'text-[#D1FAE5]',
-    dotColor: 'bg-[#34D399]',
+    buttonBg: 'linear-gradient(155deg, #4ADE80 0%, #22C55E 55%, #16A34A 100%)',
+    border: '#86EFAC',
+    lip: '#15803D',
+    glow: '0 10px 28px rgba(34, 197, 94, 0.35)',
+    iconClass: 'text-[#052E16]',
+    ringClass: 'ring-[#22C55E]/70',
+    labelBorder: 'border-[#166534]',
+    labelText: 'text-[#DCFCE7]',
+    dotColor: 'bg-[#22C55E]',
     Icon: CheckIcon,
   },
   current: {
-    buttonBg: 'linear-gradient(155deg, #B28CFF 0%, #8E51FF 52%, #6D3DF5 100%)',
-    border: '#DDD6FE',
-    lip: '#4A24A8',
-    glow: '0 12px 34px rgba(142, 81, 255, 0.55)',
-    iconClass: 'text-white ml-0.5',
-    ringClass: 'ring-[#C4B5FD]',
-    labelBorder: 'border-[#6D47E5]',
+    buttonBg: 'linear-gradient(155deg, #4ADE80 0%, #22C55E 52%, #16A34A 100%)',
+    border: '#BBF7D0',
+    lip: '#15803D',
+    glow: '0 12px 34px rgba(34, 197, 94, 0.45)',
+    iconClass: 'text-[#052E16] ml-0.5',
+    ringClass: 'ring-[#4ADE80]',
+    labelBorder: 'border-[#22C55E]',
     labelText: 'text-white',
-    dotColor: 'bg-[#A473FF]',
+    dotColor: 'bg-[#22C55E]',
     Icon: PlayIcon,
   },
   locked: {
-    buttonBg: 'linear-gradient(155deg, #2D303B 0%, #20222B 60%, #181A22 100%)',
-    border: '#3C4050',
-    lip: '#111218',
+    buttonBg: 'linear-gradient(155deg, #1E293B 0%, #131A2A 60%, #0E1422 100%)',
+    border: '#334155',
+    lip: '#0B0F19',
     glow: '0 8px 18px rgba(0, 0, 0, 0.35)',
-    iconClass: 'text-[#777C90]',
-    ringClass: 'ring-[#6F7382]',
-    labelBorder: 'border-[#252731]',
-    labelText: 'text-[#8C91A3]',
-    dotColor: 'bg-[#555A6E]',
+    iconClass: 'text-slate-500',
+    ringClass: 'ring-slate-500',
+    labelBorder: 'border-border-subtle',
+    labelText: 'text-slate-400',
+    dotColor: 'bg-slate-600',
     Icon: LockIcon,
   },
   quiz: {
-    buttonBg: 'linear-gradient(155deg, #C084FC 0%, #9333EA 58%, #6B21A8 100%)',
-    border: '#E9D5FF',
-    lip: '#4A1573',
-    glow: '0 10px 28px rgba(147, 51, 234, 0.44)',
-    iconClass: 'text-white',
-    ringClass: 'ring-[#D8B4FE]',
-    labelBorder: 'border-[#7E22CE]/60',
-    labelText: 'text-[#F3E8FF]',
-    dotColor: 'bg-[#C084FC]',
+    buttonBg: 'linear-gradient(155deg, #7DD3FC 0%, #38BDF8 58%, #0284C7 100%)',
+    border: '#BAE6FD',
+    lip: '#0369A1',
+    glow: '0 10px 28px rgba(56, 189, 248, 0.38)',
+    iconClass: 'text-[#082F49]',
+    ringClass: 'ring-[#38BDF8]',
+    labelBorder: 'border-[#0284C7]/60',
+    labelText: 'text-[#E0F2FE]',
+    dotColor: 'bg-[#38BDF8]',
     Icon: QuestionIcon,
   },
   challenge: {
@@ -64,7 +64,7 @@ const NODE_STYLES = {
     ringClass: 'ring-[#FCD34D]',
     labelBorder: 'border-[#9B6B16]',
     labelText: 'text-[#FEF3C7]',
-    dotColor: 'bg-[#FACC15]',
+    dotColor: 'bg-[#F59E0B]',
     Icon: TrophyIcon,
   },
 }
@@ -89,7 +89,7 @@ function PathNode({ lesson, xPercent, topPx, isSelected, onSelect }) {
       {/* Floating callout badge above the current lesson */}
       {isCurrent && (
         <span
-          className="animate-float-tooltip pointer-events-none absolute -top-9 left-1/2 z-20 whitespace-nowrap rounded-full border border-[#8E51FF]/60 bg-[#1B1334] px-3 py-1 text-[10px] font-bold tracking-[0.08em] text-[#DDD6FE] uppercase shadow-[0_8px_20px_rgba(142,81,255,0.35)]"
+          className="animate-float-tooltip pointer-events-none absolute -top-9 left-1/2 z-20 whitespace-nowrap rounded-full border border-primary/60 bg-surface px-3 py-1 text-[10px] font-bold tracking-[0.08em] text-primary uppercase shadow-[0_8px_20px_rgba(34,197,94,0.3)]"
         >
           Start Here
         </span>
@@ -101,7 +101,7 @@ function PathNode({ lesson, xPercent, topPx, isSelected, onSelect }) {
         {isCurrent && (
           <span
             aria-hidden="true"
-            className="animate-node-pulse pointer-events-none absolute inset-[-10px] rounded-full border-2 border-[#A473FF]"
+            className="animate-node-pulse pointer-events-none absolute inset-[-10px] rounded-full border-2 border-primary"
           />
         )}
 
@@ -109,7 +109,7 @@ function PathNode({ lesson, xPercent, topPx, isSelected, onSelect }) {
         {isSelected && (
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-[-7px] rounded-full ring-2 ring-offset-2 ring-offset-[#0E1016] ${style.ringClass}`}
+            className={`pointer-events-none absolute inset-[-7px] rounded-full ring-2 ring-offset-2 ring-offset-inset ${style.ringClass}`}
           />
         )}
 
@@ -118,7 +118,7 @@ function PathNode({ lesson, xPercent, topPx, isSelected, onSelect }) {
           onClick={() => onSelect(lesson)}
           aria-pressed={isSelected}
           aria-label={`${lesson.title} — ${lesson.status}`}
-          className={`pointer-events-auto relative z-10 flex ${nodeSizeClass} cursor-pointer items-center justify-center rounded-full border-2 transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A473FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1016]`}
+          className={`pointer-events-auto relative z-10 flex ${nodeSizeClass} cursor-pointer items-center justify-center rounded-full border-2 transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-inset`}
           style={{
             background: style.buttonBg,
             borderColor: style.border,
@@ -138,9 +138,9 @@ function PathNode({ lesson, xPercent, topPx, isSelected, onSelect }) {
       <button
         type="button"
         onClick={() => onSelect(lesson)}
-        className={`pointer-events-auto mt-3.5 max-w-[148px] truncate rounded-full border bg-[#111218]/95 px-3 py-1 text-[12px] font-semibold backdrop-blur-sm transition hover:border-[#4A4D61] hover:text-white ${
+        className={`pointer-events-auto mt-3.5 max-w-[148px] truncate rounded-full border bg-surface/95 px-3 py-1 text-[12px] font-semibold backdrop-blur-sm transition hover:border-border-strong hover:text-white ${
           isSelected
-            ? 'border-[#A473FF] text-white shadow-[0_0_16px_rgba(164,115,255,0.22)]'
+            ? 'border-primary text-white shadow-[0_0_16px_rgba(34,197,94,0.22)]'
             : `${style.labelBorder} ${style.labelText}`
         }`}
       >

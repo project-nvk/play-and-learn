@@ -92,65 +92,65 @@ function ProgressView({
     <div className="space-y-6">
       {/* Top 4 Real Gamification Summary Cards */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-2xl border border-[#24252A] bg-[#111218] p-5">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-[0.08em] text-[#6F7382] uppercase">
+            <span className="text-[11px] font-semibold tracking-[0.08em] text-slate-400 uppercase">
               Total XP &amp; Level
             </span>
-            <StarIcon className="h-4 w-4 text-[#FACC15]" />
+            <StarIcon className="h-4 w-4 text-amber" />
           </div>
-          <p className="mt-3 text-[26px] font-bold text-white">
+          <p className="mt-3 text-[26px] font-bold text-slate-50">
             {user.xp.toLocaleString()} XP
           </p>
-          <p className="mt-1 text-[12.5px] text-[#57D8A9]">
+          <p className="mt-1 text-[12.5px] text-primary">
             Level {levelInfo.level} · {levelInfo.xpToNextLevel} XP to Level{' '}
             {levelInfo.level + 1}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#24252A] bg-[#111218] p-5">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-[0.08em] text-[#6F7382] uppercase">
+            <span className="text-[11px] font-semibold tracking-[0.08em] text-slate-400 uppercase">
               Daily Streak
             </span>
-            <FlameIcon className="h-4 w-4 text-[#F59E0B]" />
+            <FlameIcon className="h-4 w-4 text-amber" />
           </div>
-          <p className="mt-3 text-[26px] font-bold text-white">
+          <p className="mt-3 text-[26px] font-bold text-slate-50">
             {user.streakDays} {user.streakDays === 1 ? 'Day' : 'Days'}
           </p>
-          <p className="mt-1 text-[12.5px] text-[#8E92A0]">
+          <p className="mt-1 text-[12.5px] text-slate-400">
             {user.lastActiveDate === todayKey
               ? 'Active today — streak protected ✓'
               : 'Complete a quiz today to extend streak'}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#24252A] bg-[#111218] p-5">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-[0.08em] text-[#6F7382] uppercase">
+            <span className="text-[11px] font-semibold tracking-[0.08em] text-slate-400 uppercase">
               Overall Mastery
             </span>
-            <TrophyIcon className="h-4 w-4 text-[#A473FF]" />
+            <TrophyIcon className="h-4 w-4 text-primary" />
           </div>
-          <p className="mt-3 text-[26px] font-bold text-white">
+          <p className="mt-3 text-[26px] font-bold text-slate-50">
             {overallCompletion}%
           </p>
-          <p className="mt-1 text-[12.5px] text-[#8E92A0]">
+          <p className="mt-1 text-[12.5px] text-slate-400">
             {completedTrackedUnits} of {totalTrackedUnits} units finished
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#24252A] bg-[#111218] p-5">
+        <div className="rounded-2xl border border-border-subtle bg-surface p-5">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-[0.08em] text-[#6F7382] uppercase">
+            <span className="text-[11px] font-semibold tracking-[0.08em] text-slate-400 uppercase">
               Today&apos;s Gain
             </span>
-            <ChartIcon className="h-4 w-4 text-[#35B6C9]" />
+            <ChartIcon className="h-4 w-4 text-secondary" />
           </div>
-          <p className="mt-3 text-[26px] font-bold text-white">
+          <p className="mt-3 text-[26px] font-bold text-slate-50">
             +{xpToday} XP
           </p>
-          <p className="mt-1 text-[12.5px] text-[#8E92A0]">
+          <p className="mt-1 text-[12.5px] text-slate-400">
             Last active: {user.lastActiveDate || 'Not started yet'}
           </p>
         </div>
@@ -159,20 +159,20 @@ function ProgressView({
       {/* 7-Day XP Bar Chart & Per-Language Completion Grid */}
       <div className="grid gap-6 xl:grid-cols-[1.15fr_1fr]">
         {/* 7-Day XP Activity Chart */}
-        <section className="flex flex-col justify-between rounded-2xl border border-[#24252A] bg-[#111218] p-6">
-          <div className="flex items-start justify-between gap-3 border-b border-[#1D1E25] pb-4">
+        <section className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-6">
+          <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-4">
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.09em] text-primary uppercase">
                 7-Day XP History
               </p>
-              <h2 className="mt-1 text-[20px] font-bold text-white">
+              <h2 className="mt-1 text-[20px] font-bold text-slate-50">
                 Daily learning velocity
               </h2>
-              <p className="mt-0.5 text-[12.5px] text-[#7E8290]">
+              <p className="mt-0.5 text-[12.5px] text-slate-400">
                 Real XP earned per day from completed coding quizzes.
               </p>
             </div>
-            <span className="rounded-full border border-[#322B4A] bg-[#1B172B] px-3 py-1 text-[12px] font-semibold text-[#DDD6FE]">
+            <span className="rounded-full border border-amber/30 bg-amber/10 px-3 py-1 text-[12px] font-semibold text-amber">
               {last7Days.reduce((s, d) => s + d.xp, 0)} XP / 7d
             </span>
           </div>
@@ -189,23 +189,23 @@ function ProgressView({
                 >
                   <span
                     className={`text-[11px] font-semibold ${
-                      day.xp > 0 ? 'text-[#DDD6FE]' : 'text-[#525665]'
+                      day.xp > 0 ? 'text-amber' : 'text-slate-500'
                     }`}
                   >
                     {day.xp > 0 ? `+${day.xp}` : '0'}
                   </span>
 
-                  <div className="flex h-[145px] w-full max-w-[42px] items-end rounded-xl bg-[#171922] p-1">
+                  <div className="flex h-[145px] w-full max-w-[42px] items-end rounded-xl bg-inset p-1">
                     <div
                       className="w-full rounded-lg transition-all duration-300"
                       style={{
                         height: `${heightPct}%`,
                         background:
                           day.xp === 0
-                            ? '#252836'
+                            ? '#1E293B'
                             : day.isToday
-                              ? 'linear-gradient(180deg, #57D8A9 0%, #10B981 100%)'
-                              : 'linear-gradient(180deg, #A473FF 0%, #6D52FF 100%)',
+                              ? 'linear-gradient(180deg, #22C55E 0%, #16A34A 100%)'
+                              : 'linear-gradient(180deg, #38BDF8 0%, #0284C7 100%)',
                       }}
                     />
                   </div>
@@ -213,8 +213,8 @@ function ProgressView({
                   <span
                     className={`text-[11.5px] font-medium ${
                       day.isToday
-                        ? 'font-bold text-[#57D8A9]'
-                        : 'text-[#7E8290]'
+                        ? 'font-bold text-primary'
+                        : 'text-slate-400'
                     }`}
                   >
                     {day.label}
@@ -226,22 +226,22 @@ function ProgressView({
         </section>
 
         {/* Per-Language Completion Percentages */}
-        <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-6">
-          <div className="border-b border-[#1D1E25] pb-4">
-            <p className="text-[11px] font-semibold tracking-[0.09em] text-[#35B6C9] uppercase">
+        <section className="rounded-2xl border border-border-subtle bg-surface p-6">
+          <div className="border-b border-border-subtle pb-4">
+            <p className="text-[11px] font-semibold tracking-[0.09em] text-secondary uppercase">
               Language Breakdown
             </p>
-            <h2 className="mt-1 text-[20px] font-bold text-white">
+            <h2 className="mt-1 text-[20px] font-bold text-slate-50">
               Per-language completion
             </h2>
-            <p className="mt-0.5 text-[12.5px] text-[#7E8290]">
+            <p className="mt-0.5 text-[12.5px] text-slate-400">
               Derived directly from your completed units across each track.
             </p>
           </div>
 
           <div className="mt-4 space-y-3.5">
             {trackedCourses.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[#24252A] px-4 py-6 text-center text-[13px] text-[#6F7382]">
+              <p className="rounded-xl border border-dashed border-border-subtle px-4 py-6 text-center text-[13px] text-slate-400">
                 No matching language tracks found.
               </p>
             ) : (
@@ -250,25 +250,25 @@ function ProgressView({
                 return (
                   <div
                     key={course.id}
-                    className="rounded-xl border border-[#23242C] bg-[#15161C] p-4"
+                    className="rounded-xl border border-border-subtle bg-inset p-4"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <span
                           className="flex h-10 min-w-[40px] shrink-0 items-center justify-center rounded-xl px-2 text-[12.5px] font-extrabold"
                           style={{
-                            backgroundColor: `${course.accentColor}22`,
-                            border: `1px solid ${course.accentColor}55`,
+                            backgroundColor: `${course.accentColor}20`,
+                            border: `1px solid ${course.accentColor}50`,
                             color: course.accentColor,
                           }}
                         >
                           {course.badge}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-[14px] font-bold text-white">
+                          <p className="truncate text-[14px] font-bold text-slate-50">
                             {course.language}
                           </p>
-                          <p className="truncate text-[11.5px] text-[#7E8290]">
+                          <p className="truncate text-[11.5px] text-slate-400">
                             {prog.completedCount} / {prog.totalCount} units ·{' '}
                             {prog.earnedXp} / {prog.totalXp} XP
                           </p>
@@ -276,10 +276,7 @@ function ProgressView({
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span
-                          className="text-[14px] font-bold"
-                          style={{ color: course.accentColor }}
-                        >
+                        <span className="text-[14px] font-bold text-primary">
                           {prog.percentage}%
                         </span>
                         {enrolledSet.has(course.id) && prog.nextLesson && (
@@ -290,7 +287,7 @@ function ProgressView({
                                 ? onOpenCoursePath(course.id)
                                 : onOpenLesson(course.id, prog.nextLesson.id)
                             }
-                            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#2B2D3B] bg-[#1B1D26] px-2.5 text-[11.5px] font-semibold text-[#D4D6E2] transition hover:border-[#8E51FF] hover:text-white"
+                            className="inline-flex h-8 items-center gap-1 rounded-lg border border-border-subtle bg-elevated px-2.5 text-[11.5px] font-semibold text-slate-200 transition hover:border-primary hover:text-white"
                           >
                             <span>
                               {prog.isCourseComplete ? 'Path' : 'Resume'}
@@ -301,12 +298,11 @@ function ProgressView({
                       </div>
                     </div>
 
-                    <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#1F2026]">
+                    <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-elevated">
                       <div
-                        className="h-full rounded-full transition-all duration-300"
+                        className="h-full rounded-full bg-primary transition-all duration-300"
                         style={{
                           width: `${prog.percentage}%`,
-                          backgroundColor: course.accentColor,
                         }}
                       />
                     </div>
@@ -319,48 +315,48 @@ function ProgressView({
       </div>
 
       {/* Chronological XP Activity Log */}
-      <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-6">
-        <div className="flex items-center justify-between border-b border-[#1D1E25] pb-4">
+      <section className="rounded-2xl border border-border-subtle bg-surface p-6">
+        <div className="flex items-center justify-between border-b border-border-subtle pb-4">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.09em] text-[#57D8A9] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.09em] text-primary uppercase">
               Activity Log
             </p>
-            <h2 className="mt-1 text-[19px] font-bold text-white">
+            <h2 className="mt-1 text-[19px] font-bold text-slate-50">
               Recent quiz completions &amp; XP awards
             </h2>
           </div>
-          <span className="text-[12px] text-[#7E8290]">
+          <span className="text-[12px] text-slate-400">
             {filteredHistory.length}{' '}
             {filteredHistory.length === 1 ? 'entry' : 'entries'}
           </span>
         </div>
 
         {filteredHistory.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-[#24252A] px-4 py-7 text-center text-[13px] text-[#6F7382]">
+          <p className="mt-4 rounded-xl border border-dashed border-border-subtle px-4 py-7 text-center text-[13px] text-slate-400">
             No quiz completions recorded yet — finish your first lesson quiz to see live XP history!
           </p>
         ) : (
-          <ul className="mt-4 divide-y divide-[#1C1E26]">
+          <ul className="mt-4 divide-y divide-border-subtle">
             {filteredHistory.slice(0, 15).map((item) => (
               <li
                 key={item.id}
                 className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#173B3A] bg-[#0F2525] text-[#57D8A9]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                     <CheckIcon className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-[13.5px] font-semibold text-white">
+                    <p className="text-[13.5px] font-semibold text-slate-50">
                       {item.lessonTitle}
                     </p>
-                    <p className="text-[11.5px] text-[#7E8290]">
+                    <p className="text-[11.5px] text-slate-400">
                       {item.courseLanguage} · {item.dateKey}
                     </p>
                   </div>
                 </div>
 
-                <span className="rounded-full border border-[#173B3A] bg-[#0F2525] px-3 py-1 text-[12px] font-bold text-[#57D8A9]">
+                <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[12px] font-bold text-primary">
                   +{item.xpEarned} XP
                 </span>
               </li>

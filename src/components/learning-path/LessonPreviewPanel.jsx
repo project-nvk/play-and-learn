@@ -18,25 +18,25 @@ const STATUS_ICON = {
 }
 
 const STATUS_ICON_STYLE = {
-  completed: 'border-[#1A5944] bg-[#0D2820] text-[#57E3B1]',
-  current: 'border-[#6D47E5] bg-[#211842] text-[#C4B5FD]',
-  locked: 'border-[#2D303D] bg-[#181A22] text-[#8E93A6]',
-  quiz: 'border-[#7E22CE]/60 bg-[#26123B] text-[#E2B8FF]',
-  challenge: 'border-[#9B6B16] bg-[#2A1F0C] text-[#FCD34D]',
+  completed: 'border-primary/40 bg-primary/15 text-primary',
+  current: 'border-primary bg-primary/20 text-primary',
+  locked: 'border-border-subtle bg-elevated text-slate-400',
+  quiz: 'border-secondary/40 bg-secondary/15 text-secondary',
+  challenge: 'border-amber/40 bg-amber/15 text-amber',
 }
 
 // Reusable lesson details panel shown when a user clicks any node.
 function LessonPreviewPanel({ lesson, chapter, onClose, compact = false }) {
   if (!lesson) {
     return (
-      <div className="rounded-2xl border border-dashed border-[#2A2C38] bg-[#111218] p-6 text-center">
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[#322B4A] bg-[#1B172B] text-[#A473FF]">
+      <div className="rounded-2xl border border-dashed border-border-subtle bg-surface p-6 text-center">
+        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 text-primary">
           <SparkleIcon className="h-5 w-5" />
         </div>
-        <h3 className="mt-4 text-[16px] font-semibold text-white">
+        <h3 className="mt-4 text-[16px] font-semibold text-slate-50">
           Select a lesson node
         </h3>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-[#7E8290]">
+        <p className="mt-1.5 text-[13px] leading-relaxed text-slate-400">
           Click any circle along the Python journey to inspect its title,
           completion status, and summary.
         </p>
@@ -50,7 +50,7 @@ function LessonPreviewPanel({ lesson, chapter, onClose, compact = false }) {
 
   return (
     <div
-      className={`animate-panel-reveal rounded-2xl border border-[#24252A] bg-[#111218] ${
+      className={`animate-panel-reveal rounded-2xl border border-border-subtle bg-surface ${
         compact ? 'p-5' : 'p-6'
       }`}
     >
@@ -62,10 +62,10 @@ function LessonPreviewPanel({ lesson, chapter, onClose, compact = false }) {
             <Icon className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.08em] text-[#9F7EF6] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.08em] text-secondary uppercase">
               Chapter {chapter?.number}: {chapter?.title}
             </p>
-            <h3 className="mt-0.5 text-[20px] font-bold tracking-[-0.015em] text-white">
+            <h3 className="mt-0.5 text-[20px] font-bold tracking-[-0.015em] text-slate-50">
               {lesson.title}
             </h3>
           </div>
@@ -76,7 +76,7 @@ function LessonPreviewPanel({ lesson, chapter, onClose, compact = false }) {
             type="button"
             onClick={onClose}
             aria-label="Close lesson details"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#262832] bg-[#18191F] text-[#8E92A0] transition hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-elevated text-slate-400 transition hover:text-white"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
@@ -91,27 +91,27 @@ function LessonPreviewPanel({ lesson, chapter, onClose, compact = false }) {
           {meta.label}
         </span>
 
-        <span className="rounded-full border border-[#24252A] bg-[#171820] px-3 py-1 text-[11.5px] font-medium text-[#A9AEC0]">
+        <span className="rounded-full border border-border-subtle bg-inset px-3 py-1 text-[11.5px] font-medium text-slate-300">
           {lesson.duration}
         </span>
 
-        <span className="rounded-full border border-[#173B3A] bg-[#0F2525] px-3 py-1 text-[11.5px] font-semibold text-[#57D8A9]">
+        <span className="rounded-full border border-amber/30 bg-amber/10 px-3 py-1 text-[11.5px] font-semibold text-amber">
           +{lesson.xp} XP
         </span>
       </div>
 
-      <p className="mt-4 text-[13.5px] leading-relaxed text-[#C4C7D4]">
+      <p className="mt-4 text-[13.5px] leading-relaxed text-slate-300">
         {lesson.summary}
       </p>
 
-      <div className="mt-5 rounded-xl border border-[#22242E] bg-[#0E0F15] p-3.5">
-        <p className="text-[11px] font-semibold tracking-[0.06em] text-[#6F7382] uppercase">
+      <div className="mt-5 rounded-xl border border-border-subtle bg-inset p-3.5">
+        <p className="text-[11px] font-semibold tracking-[0.06em] text-slate-400 uppercase">
           Completion State
         </p>
-        <p className="mt-1 text-[12.5px] text-[#A9AEC0]">{meta.description}</p>
+        <p className="mt-1 text-[12.5px] text-slate-300">{meta.description}</p>
       </div>
 
-      <p className="mt-4 text-[12px] leading-relaxed text-[#6F7382]">
+      <p className="mt-4 text-[12px] leading-relaxed text-slate-400">
         Visual preview mode: interactive lessons and quizzes will connect to
         these nodes in the next step.
       </p>

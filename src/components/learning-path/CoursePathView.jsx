@@ -59,12 +59,12 @@ function CoursePathView({ course, onBackToCourses }) {
   return (
     <div className="space-y-6">
       {/* Header summary card matching existing dashboard cards */}
-      <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-6 sm:p-7">
+      <section className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-7">
         {onBackToCourses && (
           <button
             type="button"
             onClick={onBackToCourses}
-            className="mb-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#262832] bg-[#171820] px-3 py-1.5 text-[12px] font-semibold text-[#C4C7D4] transition hover:border-[#3E4152] hover:bg-[#1E202B] hover:text-white"
+            className="mb-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border-subtle bg-elevated px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition hover:border-border-strong hover:text-white"
           >
             <span aria-hidden="true">←</span>
             <span>All Courses</span>
@@ -73,35 +73,34 @@ function CoursePathView({ course, onBackToCourses }) {
 
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-primary uppercase">
               <RouteIcon className="h-3.5 w-3.5" />
               <span>Interactive Learning Path</span>
             </div>
-            <h1 className="mt-2 text-[26px] leading-[1.18] font-bold tracking-[-0.02em] text-white sm:text-[32px]">
+            <h1 className="mt-2 text-[26px] leading-[1.18] font-bold tracking-[-0.02em] text-slate-50 sm:text-[32px]">
               {course.title}
             </h1>
-            <p className="mt-2 text-[13.5px] leading-relaxed text-[#7E8290]">
+            <p className="mt-2 text-[13.5px] leading-relaxed text-slate-400">
               {course.subtitle}
             </p>
           </div>
 
           <div className="flex flex-col items-start gap-2 sm:items-end">
-            <span className="rounded-full border border-[#322B4A] bg-[#1B172B] px-3 py-1 text-[11.5px] font-semibold text-[#C4B5FD]">
+            <span className="rounded-full border border-secondary/35 bg-secondary/10 px-3 py-1 text-[11.5px] font-semibold text-secondary">
               {course.difficulty}
             </span>
-            <p className="text-[12.5px] text-[#9A9EB0]">
+            <p className="text-[12.5px] text-slate-400">
               {completedSteps} of {totalSteps} steps completed ({progressPercent}%)
             </p>
           </div>
         </div>
 
         {/* Simple completion bar */}
-        <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#1F2026]">
+        <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-inset">
           <div
-            className="h-full rounded-full transition-all duration-300"
+            className="h-full rounded-full bg-primary transition-all duration-300"
             style={{
               width: `${progressPercent}%`,
-              background: 'linear-gradient(90deg, #10B981 0%, #57E3B1 100%)',
             }}
           />
         </div>
@@ -115,17 +114,17 @@ function CoursePathView({ course, onBackToCourses }) {
       <div className="grid gap-6 xl:grid-cols-[1.45fr_0.9fr] xl:items-start">
         <section
           aria-label={`${course.title} winding lesson path`}
-          className="relative overflow-hidden rounded-2xl border border-[#24252A] bg-[#0E1016] p-4 sm:p-7"
+          className="relative overflow-hidden rounded-2xl border border-border-subtle bg-inset p-4 sm:p-7"
           style={{
             backgroundImage:
-              'radial-gradient(rgba(164, 115, 255, 0.14) 1px, transparent 1px)',
+              'radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px)',
             backgroundSize: '28px 28px',
           }}
         >
-          {/* Ambient radial violet glow at top of the journey */}
+          {/* Ambient radial green/cyan glow at top of the journey */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-[#8E51FF]/12 blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
           />
 
           <div className="relative z-10 space-y-10">

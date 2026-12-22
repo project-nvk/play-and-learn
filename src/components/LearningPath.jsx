@@ -41,14 +41,14 @@ function LearningPath({
 
   if (enrolledCourses.length === 0) {
     return (
-      <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-7 text-center">
-        <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+      <section className="rounded-2xl border border-border-subtle bg-surface p-7 text-center">
+        <p className="text-[11px] font-semibold tracking-[0.09em] text-secondary uppercase">
           Coding Skill Paths
         </p>
-        <h2 className="mt-2 text-[22px] font-bold text-white">
+        <h2 className="mt-2 text-[22px] font-bold text-slate-50">
           Enroll in a coding language to start learning
         </h2>
-        <p className="mx-auto mt-1.5 max-w-[460px] text-[13.5px] text-[#7E8290]">
+        <p className="mx-auto mt-1.5 max-w-[460px] text-[13.5px] text-slate-400">
           Choose from C, C++, Python, or JavaScript in the Library—or build your
           own custom track.
         </p>
@@ -56,14 +56,14 @@ function LearningPath({
           <button
             type="button"
             onClick={onNavigateCourses}
-            className="rounded-xl bg-[#A473FF] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#9560FA]"
+            className="rounded-xl bg-primary px-5 py-2.5 text-[13px] font-bold text-[#052E16] shadow-[0_3px_0_#15803D] transition hover:bg-primary-hover"
           >
             Browse Coding Tracks
           </button>
           <button
             type="button"
             onClick={onNavigateAddCourse}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#2B2D3A] bg-[#171920] px-4 py-2.5 text-[13px] font-semibold text-[#D4D6E2] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-elevated px-4 py-2.5 text-[13px] font-semibold text-slate-200 hover:border-border-strong hover:text-white"
           >
             <PlusIcon className="h-3.5 w-3.5" />
             <span>Add Course</span>
@@ -77,15 +77,15 @@ function LearningPath({
     return (
       <section
         id="home-learning-path"
-        className="rounded-2xl border border-[#24252A] bg-[#111218] p-7 text-center"
+        className="rounded-2xl border border-border-subtle bg-surface p-7 text-center"
       >
-        <p className="text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.09em] text-secondary uppercase">
           Real-Time Course Search
         </p>
-        <h2 className="mt-2 text-[20px] font-bold text-white">
+        <h2 className="mt-2 text-[20px] font-bold text-slate-50">
           No enrolled courses or lessons match &ldquo;{searchQuery}&rdquo;
         </h2>
-        <p className="mt-1.5 text-[13px] text-[#7E8290]">
+        <p className="mt-1.5 text-[13px] text-slate-400">
           Try another keyword (like C++, Pointers, Python, Promises) or browse the Library.
         </p>
       </section>
@@ -144,19 +144,19 @@ function LearningPath({
   return (
     <section
       id="home-learning-path"
-      className="rounded-2xl border border-[#24252A] bg-[#111218] p-6 sm:p-7"
+      className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-7"
     >
       {/* Header row with coding language track pills */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1D1E25] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-5">
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+          <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-primary uppercase">
             <PlayIcon className="h-3.5 w-3.5" />
             <span>Interactive Skill Path</span>
           </div>
-          <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-white">
+          <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-slate-50">
             Your personalized coding path
           </h2>
-          <p className="mt-1 text-[13px] text-[#7E8290]">
+          <p className="mt-1 text-[13px] text-slate-400">
             Pick up at your next unlocked unit: watch the walkthrough, pass the quiz, and level up.
           </p>
         </div>
@@ -177,18 +177,18 @@ function LearningPath({
                       onSelectLesson(course.id, prog.nextLesson.id)
                     }
                   }}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-semibold transition ${
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-bold transition ${
                     isSelected
-                      ? 'bg-[#8E51FF] text-white shadow-[0_0_20px_rgba(142,81,255,0.3)]'
-                      : 'border border-[#262832] bg-[#18191F] text-[#8E92A0] hover:border-[#3A3D4C] hover:text-white'
+                      ? 'bg-primary text-[#052E16] shadow-[0_2px_12px_rgba(34,197,94,0.3)]'
+                      : 'border border-border-subtle bg-inset text-slate-400 hover:border-border-strong hover:bg-elevated hover:text-white'
                   }`}
                 >
                   <span>{course.language}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.2 text-[10.5px] ${
                       isSelected
-                        ? 'bg-white/20 text-white'
-                        : 'bg-white/[0.05] text-[#6F7382]'
+                        ? 'bg-black/15 text-[#052E16]'
+                        : 'bg-elevated text-slate-400'
                     }`}
                   >
                     {prog.percentage}%
@@ -201,16 +201,16 @@ function LearningPath({
       </div>
 
       {/* Duolingo-style horizontal unit progression strip */}
-      <div className="border-b border-[#1D1E25] py-4">
+      <div className="border-b border-border-subtle py-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[12px]">
-          <span className="font-semibold text-[#D4D6E2]">
+          <span className="font-semibold text-slate-200">
             {activeCourse.title} · {courseProgress.completedCount}/
             {courseProgress.totalCount} units complete
           </span>
           <button
             type="button"
             onClick={onNavigateCourses}
-            className="font-semibold text-[#A473FF] transition hover:text-[#C4B5FD]"
+            className="font-semibold text-secondary transition hover:text-sky-300"
           >
             Open full {activeCourse.language} path →
           </button>
@@ -236,12 +236,12 @@ function LearningPath({
                 onClick={() => onSelectLesson(activeCourse.id, lesson.id)}
                 className={`flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-[12px] font-semibold transition ${
                   isCurrent
-                    ? 'border-[#8E51FF] bg-[#21193A] text-white shadow-[0_0_16px_rgba(142,81,255,0.22)]'
+                    ? 'border-primary bg-primary/15 text-emerald-300 shadow-[0_0_16px_rgba(34,197,94,0.18)]'
                     : isDone
-                      ? 'border-[#1B3F37] bg-[#101F1D] text-[#57D8A9] hover:border-[#57D8A9]/50'
+                      ? 'border-primary/35 bg-primary/10 text-primary hover:border-primary/60'
                       : isLocked
-                        ? 'cursor-not-allowed border-[#1D1F28] bg-[#13141B] text-[#666A78] opacity-65'
-                        : 'border-[#2A2C38] bg-[#171920] text-[#D4D6E2] hover:border-[#8E51FF]/50'
+                        ? 'cursor-not-allowed border-border-subtle bg-inset text-slate-500 opacity-60'
+                        : 'border-border-subtle bg-elevated text-slate-200 hover:border-secondary/60'
                 }`}
               >
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/[0.07] text-[10.5px]">

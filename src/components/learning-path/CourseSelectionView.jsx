@@ -16,16 +16,16 @@ const COURSE_ICONS = {
 function CourseSelectionView({ courses, onSelectCourse }) {
   return (
     <div className="space-y-6">
-      {/* Header banner matching the Play and Learn dark theme */}
-      <section className="rounded-2xl border border-[#24252A] bg-[#111218] p-6 sm:p-7">
-        <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-[#9F7EF6] uppercase">
+      {/* Header banner matching the Play and Learn slate-green theme */}
+      <section className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-7">
+        <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.09em] text-primary uppercase">
           <RouteIcon className="h-3.5 w-3.5" />
           <span>Learning Paths</span>
         </div>
-        <h1 className="mt-2 text-[26px] leading-[1.18] font-bold tracking-[-0.02em] text-white sm:text-[32px]">
+        <h1 className="mt-2 text-[26px] leading-[1.18] font-bold tracking-[-0.02em] text-slate-50 sm:text-[32px]">
           Choose a course to explore
         </h1>
-        <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-[#7E8290]">
+        <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-slate-400">
           Select any track below to launch its winding chapter-by-chapter
           learning path. Each course includes sample lessons, checkpoints, and
           a chapter challenge.
