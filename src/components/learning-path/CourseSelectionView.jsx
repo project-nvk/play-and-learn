@@ -5,6 +5,10 @@ import {
   RouteIcon,
   SparkleIcon,
 } from '../Icons.jsx'
+import {
+  getCoursePathStats,
+  loadPathCompletedIds,
+} from '../../data/pathProgress.js'
 
 const COURSE_ICONS = {
   code: CodeIcon,
@@ -39,19 +43,9 @@ function CourseSelectionView({ courses, onSelectCourse }) {
       >
         {courses.map((course) => {
           const Icon = COURSE_ICONS[course.iconType] || RouteIcon
-          const totalSteps = course.chapters.reduce(
-            (sum, chapter) => sum + chapter.lessons.length,
-            0,
-          )
-          const completedSteps = course.chapters.reduce(
-            (sum, chapter) =>
-              sum +
-              chapter.lessons.filter((lesson) => lesson.status === 'completed')
-                .length,
-            0,
-          )
-          const progressPercent =
-            totalSteps > 0 ? Math.round((completedSteps / totalSteps) * 100) : 0
+          const completedIds = loadPathCompletedIds(course)
+          const { totalSteps, completedSteps, progressPercent } =
+            getCoursePathStats(course, completedIds)
 
           return (
             <article

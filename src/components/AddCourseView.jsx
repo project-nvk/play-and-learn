@@ -35,13 +35,56 @@ function createEmptyLesson() {
   }
 }
 
-function AddCourseView({ onCreateCourse, onCancel }) {
-  const [title, setTitle] = useState('')
-  const [language, setLanguage] = useState('')
-  const [difficulty, setDifficulty] = useState('Beginner')
-  const [accentColor, setAccentColor] = useState('#22C55E')
-  const [description, setDescription] = useState('')
-  const [lessons, setLessons] = useState([createEmptyLesson()])
+function normalizeLessonForEditor(lesson) {
+  return {
+    id: lesson.id,
+    title: lesson.title || '',
+    summary: lesson.summary || '',
+    videoUrl: lesson.videoUrl || '',
+    codeSample: lesson.codeSample || '',
+    xpReward: Number(lesson.xpReward) || 35,
+    duration: lesson.duration || '4:00',
+    questions:
+      Array.isArray(lesson.questions) && lesson.questions.length > 0
+        ? lesson.questions.map((q) => {
+            const padded = [...(q.options || [])]
+            while (padded.length < 4) padded.push('')
+            return {
+              id: q.id,
+              question: q.question || '',
+              options: padded,
+              correctIndex:
+                typeof q.correctIndex === 'number' ? q.correctIndex : 0,
+              explanation: q.explanation,
+            }
+          })
+        : [createEmptyQuestion()],
+  }
+}
+
+function AddCourseView({
+  editingCourse = null,
+  onCreateCourse,
+  onUpdateCourse,
+  onCancel,
+}) {
+  const isEditing = Boolean(editingCourse)
+  const [title, setTitle] = useState(() => editingCourse?.title || '')
+  const [language, setLanguage] = useState(() => editingCourse?.language || '')
+  const [difficulty, setDifficulty] = useState(
+    () => editingCourse?.difficulty || 'Beginner',
+  )
+  const [accentColor, setAccentColor] = useState(
+    () => editingCourse?.accentColor || '#22C55E',
+  )
+  const [description, setDescription] = useState(
+    () => editingCourse?.description || '',
+  )
+  const [lessons, setLessons] = useState(() =>
+    editingCourse?.lessons?.length
+      ? editingCourse.lessons.map(normalizeLessonForEditor)
+      : [createEmptyLesson()],
+  )
   const [error, setError] = useState('')
 
   const updateLessonField = (lessonIdx, field, value) => {
@@ -234,6 +277,8 @@ function AddCourseView({ onCreateCourse, onCancel }) {
           pairs.findIndex((p) => p.isCorrect),
         )
         return {
+          ...(q.id ? { id: q.id } : {}),
+          ...(q.explanation ? { explanation: q.explanation } : {}),
           question: q.question.trim(),
           options: pairs.map((p) => p.text),
           correctIndex: newCorrectIdx,
@@ -241,14 +286,20 @@ function AddCourseView({ onCreateCourse, onCancel }) {
       }),
     }))
 
-    onCreateCourse({
+    const payload = {
       title,
       language,
       difficulty,
       accentColor,
       description,
       lessons: normalizedLessons,
-    })
+    }
+
+    if (isEditing && onUpdateCourse) {
+      onUpdateCourse(editingCourse.id, payload)
+    } else {
+      onCreateCourse(payload)
+    }
   }
 
   const totalXp = lessons.reduce(
@@ -273,20 +324,22 @@ function AddCourseView({ onCreateCourse, onCancel }) {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.09em] text-primary uppercase">
-                Custom Skill Path Builder
+                {isEditing ? 'Edit Custom Track' : 'Custom Skill Path Builder'}
               </p>
               <h2 className="mt-1 text-[21px] font-bold text-slate-50">
-                Course details
+                {isEditing ? `Editing ${editingCourse.title}` : 'Course details'}
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={loadSampleTemplate}
-              className="rounded-xl border border-border-subtle bg-elevated px-3.5 py-2 text-[12px] font-semibold text-secondary transition hover:border-secondary/60 hover:text-white"
-            >
-              Fill Sample (Rust)
-            </button>
+            {!isEditing && (
+              <button
+                type="button"
+                onClick={loadSampleTemplate}
+                className="rounded-xl border border-border-subtle bg-elevated px-3.5 py-2 text-[12px] font-semibold text-secondary transition hover:border-secondary/60 hover:text-white"
+              >
+                Fill Sample (Rust)
+              </button>
+            )}
           </div>
 
           {error && (
@@ -662,7 +715,9 @@ function AddCourseView({ onCreateCourse, onCancel }) {
               className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-[13.5px] font-bold text-[#052E16] shadow-[0_4px_0_#15803D] transition hover:bg-primary-hover active:translate-y-0.5"
             >
               <PlusIcon className="h-4 w-4" />
-              <span>Save &amp; Enroll Course</span>
+              <span>
+                {isEditing ? 'Save Changes' : 'Save & Enroll Course'}
+              </span>
             </button>
 
             <button

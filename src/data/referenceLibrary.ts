@@ -1,4 +1,4 @@
-export type ReferenceLanguageId = 'c' | 'cpp' | 'python' | 'javascript'
+export type ReferenceLanguageId = 'c' | 'cpp' | 'python' | 'javascript' | 'rust'
 
 export interface ReferenceParameter {
   name: string
@@ -1166,6 +1166,104 @@ export const REFERENCE_LIBRARY: ReferenceLanguageCollection[] = [
         sampleCode: `const user = { name: "Sam", stats: { level: 7 } };\nconst { name, stats: { level } } = user;\nconsole.log(\`\${name}: Level \${level}\`);`,
         expectedOutput: 'Sam: Level 7',
         tip: 'Objects are compared by reference ({ a: 1 } === { a: 1 } is false), and const obj locks the reference, not its inner fields.',
+      },
+    ],
+  },
+
+  // ==================== Rust Reference ====================
+  {
+    id: 'rust',
+    name: 'Rust',
+    badge: 'RS',
+    accentColor: '#F97316',
+    tagline:
+      'Systems programming reference for output macros, ownership, vectors, and pattern matching.',
+    quickSuggestions: ['println!', 'let mut', 'Vec', 'match'],
+    entries: [
+      {
+        id: 'rs-println',
+        title: 'println!()',
+        category: 'Console & Output',
+        badge: 'Macro',
+        keywords: ['println!', 'println', 'print!', 'output', 'format', 'Display', '{:?}'],
+        summary:
+          'Formats and writes text with a trailing newline to standard output (checked at compile time).',
+        syntax: 'println!("value: {}", value);',
+        parameters: [
+          {
+            name: 'value',
+            role: 'Argument',
+            description: 'Expression formatted with Display (or {:?} for Debug).',
+          },
+        ],
+        sampleCode: `fn main() {\n    let value = 42;\n    println!("value: {}", value);\n}`,
+        expectedOutput: 'value: 42',
+        tip: 'The ! marks println! as a macro—forgetting ! causes a compile error.',
+      },
+      {
+        id: 'rs-let-mut',
+        title: 'let / mut',
+        category: 'Variables & Mutability',
+        badge: 'Rust Core',
+        keywords: ['let', 'mut', 'let mut', 'immutable', 'shadowing', 'binding'],
+        summary:
+          'Declares a variable binding. Bindings are immutable by default unless marked with mut.',
+        syntax: 'let mut count = 0;',
+        parameters: [
+          {
+            name: 'mut',
+            role: 'Keyword',
+            description: 'Allows mutating the binding after initialization.',
+          },
+        ],
+        sampleCode: `fn main() {\n    let mut count = 0;\n    count += 1;\n    println!("count: {}", count);\n}`,
+        expectedOutput: 'count: 1',
+        tip: 'Use shadowing (`let x = x + 1;`) when you want to transform a value or even change its type while keeping the binding immutable.',
+      },
+      {
+        id: 'rs-vec',
+        title: 'Vec<T>',
+        category: 'Collections',
+        badge: 'std::vec',
+        keywords: ['Vec', 'vec!', 'vector', 'push', 'collections', 'slice'],
+        summary:
+          'Heap-allocated, growable contiguous array that frees its memory automatically when dropped.',
+        syntax: 'let mut nums = vec![1, 2, 3];',
+        parameters: [
+          {
+            name: 'vec![]',
+            role: 'Macro',
+            description: 'Allocates a growable vector initialized with the given elements.',
+          },
+        ],
+        sampleCode: `fn main() {\n    let mut nums = vec![1, 2, 3];\n    nums.push(4);\n    println!("{:?} (len={})", nums, nums.len());\n}`,
+        expectedOutput: '[1, 2, 3, 4] (len=4)',
+        tip: 'Pass `&[T]` slices instead of `Vec<T>` to functions that only need to read elements.',
+      },
+      {
+        id: 'rs-match',
+        title: 'match',
+        category: 'Control Flow',
+        badge: 'Pattern Matching',
+        keywords: ['match', 'pattern', 'exhaustive', 'arm', 'switch'],
+        summary:
+          'Exhaustive pattern-matching expression that guarantees every possible case is handled at compile time.',
+        syntax: 'match value {\n    1 => "one",\n    _ => "other",\n}',
+        parameters: [
+          {
+            name: 'pattern => expr',
+            role: 'Match arm',
+            description: 'Matches a value or destructures an enum/tuple and returns the arm expression.',
+          },
+          {
+            name: '_',
+            role: 'Wildcard',
+            description: 'Catch-all arm matching any remaining values.',
+          },
+        ],
+        sampleCode: `fn main() {\n    let code = 200;\n    let status = match code {\n        200 => "OK",\n        404 => "Not Found",\n        _ => "Other",\n    };\n    println!("{}", status);\n}`,
+        expectedOutput: 'OK',
+        tip: 'Unlike switch in C/C++/JS, match arms never fall through and must cover every possible value.',
       },
     ],
   },

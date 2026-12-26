@@ -66,6 +66,7 @@ function App() {
   const [modalTarget, setModalTarget] = useState(null) // { courseId, lessonId } | null
   const [showQuickPracticePicker, setShowQuickPracticePicker] = useState(false)
   const [activeDrillTrack, setActiveDrillTrack] = useState(null)
+  const [editingCourse, setEditingCourse] = useState(null)
   const [toastMessage, setToastMessage] = useState('')
 
   const showToast = (msg) => {
@@ -176,10 +177,31 @@ function App() {
     const result = db.addCustomCourse(user.id, courseInput)
     if (result) {
       setUser(result.user)
+      setEditingCourse(null)
       setSelectedCourseId(result.course.id)
       setSelectedHomeLessonId(result.course.lessons[0]?.id || null)
       setActiveNav('courses')
       showToast(`Created & enrolled in "${result.course.title}"!`)
+    }
+  }
+
+  const handleEditCourse = (course) => {
+    setEditingCourse(course)
+    setActiveNav('add-course')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleUpdateCourse = (courseId, courseInput) => {
+    if (!user) return
+    const result = db.updateCustomCourse(user.id, courseId, courseInput)
+    if (result) {
+      setUser(result.user)
+      setEditingCourse(null)
+      setSelectedCourseId(result.course.id)
+      setActiveNav('courses')
+      showToast(
+        `Updated "${result.course.title}" (${result.course.lessons.length} units)!`,
+      )
     }
   }
 
@@ -237,7 +259,17 @@ function App() {
   }
 
   const handleOpenCoursePath = (courseId) => {
-    setSelectedCourseId(courseId)
+    const exactMatch = allCourses.find((c) => c.id === courseId)
+    if (exactMatch) {
+      setSelectedCourseId(exactMatch.id)
+    } else if (courseId === 'rust-lang') {
+      const rustCourse = allCourses.find(
+        (c) => c.language.trim().toLowerCase() === 'rust',
+      )
+      setSelectedCourseId(rustCourse ? rustCourse.id : courseId)
+    } else {
+      setSelectedCourseId(courseId)
+    }
     setActiveNav('courses')
   }
 
@@ -347,7 +379,10 @@ function App() {
 
                   <button
                     type="button"
-                    onClick={() => setActiveNav('add-course')}
+                    onClick={() => {
+                      setEditingCourse(null)
+                      setActiveNav('add-course')
+                    }}
                     className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-[13.5px] font-bold text-[#052E16] shadow-[0_4px_0_#15803D,0_8px_24px_rgba(34,197,94,0.22)] transition hover:bg-primary-hover active:translate-y-0.5"
                   >
                     <PlusIcon className="h-4 w-4" />
@@ -434,7 +469,11 @@ function App() {
               onEnroll={handleEnroll}
               onUnenroll={handleUnenroll}
               onDeleteCustomCourse={handleDeleteCustomCourse}
-              onNavigateAddCourse={() => setActiveNav('add-course')}
+              onEditCourse={handleEditCourse}
+              onNavigateAddCourse={() => {
+                setEditingCourse(null)
+                setActiveNav('add-course')
+              }}
               onOpenBasics={handleOpenBasics}
             />
           )}
@@ -469,8 +508,14 @@ function App() {
                 />
               )}
               <AddCourseView
+                key={editingCourse?.id || 'new-course'}
+                editingCourse={editingCourse}
                 onCreateCourse={handleCreateCourse}
-                onCancel={() => setActiveNav('courses')}
+                onUpdateCourse={handleUpdateCourse}
+                onCancel={() => {
+                  setEditingCourse(null)
+                  setActiveNav('courses')
+                }}
               />
             </>
           )}

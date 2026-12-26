@@ -4,28 +4,33 @@
 export const NODE_STATUS_META = {
   completed: {
     label: 'Completed',
-    description: 'You have finished this step.',
-    badgeClass: 'border-[#1A5944] bg-[#0D2820] text-[#57E3B1]',
+    description: 'You have finished this step. Revisit anytime to review.',
+    badgeClass: 'border-primary/40 bg-primary/15 text-primary',
   },
   current: {
     label: 'Current',
-    description: 'Your next recommended lesson.',
-    badgeClass: 'border-[#6D47E5] bg-[#211842] text-[#D8CAFF]',
+    description: 'Your next recommended lesson — click Start Lesson to begin.',
+    badgeClass: 'border-primary bg-primary/20 text-emerald-300',
+  },
+  unlocked: {
+    label: 'Unlocked',
+    description: 'Available via debug unlock toggle.',
+    badgeClass: 'border-secondary/40 bg-secondary/15 text-secondary',
   },
   locked: {
     label: 'Locked',
     description: 'Complete earlier lessons to unlock this step.',
-    badgeClass: 'border-[#2D303D] bg-[#181A22] text-[#8E93A6]',
+    badgeClass: 'border-border-subtle bg-elevated text-slate-400',
   },
   quiz: {
     label: 'Quiz',
     description: 'Test what you learned in this chapter.',
-    badgeClass: 'border-[#7E22CE]/60 bg-[#26123B] text-[#E2B8FF]',
+    badgeClass: 'border-secondary/40 bg-secondary/15 text-secondary',
   },
   challenge: {
     label: 'Chapter Challenge',
     description: 'Tackle the capstone challenge to earn your chapter trophy.',
-    badgeClass: 'border-[#9B6B16] bg-[#2A1F0C] text-[#FCD34D]',
+    badgeClass: 'border-amber/40 bg-amber/15 text-amber',
   },
 }
 
@@ -41,12 +46,12 @@ export const pythonCoursePath = {
       title: 'Python Basics',
       description: 'Learn how Python thinks, stores values, and communicates with users.',
       accent: {
-        gradient: 'linear-gradient(135deg, #2B1F54 0%, #1C1634 55%, #141222 100%)',
-        border: '#493782',
-        badgeBg: '#8E51FF',
-        badgeText: '#FFFFFF',
-        labelColor: '#C4B5FD',
-        lineColor: '#34D399',
+        gradient: 'linear-gradient(135deg, #122B24 0%, #131A2A 55%, #0E1422 100%)',
+        border: '#1E4639',
+        badgeBg: '#22C55E',
+        badgeText: '#052E16',
+        labelColor: '#4ADE80',
+        lineColor: '#22C55E',
       },
       lessons: [
         {

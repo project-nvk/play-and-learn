@@ -33,6 +33,7 @@ function MyCoursesView({
   onEnroll,
   onUnenroll,
   onDeleteCustomCourse,
+  onEditCourse,
   onNavigateAddCourse,
   onOpenBasics,
 }) {
@@ -204,20 +205,35 @@ function MyCoursesView({
                         />
                       </div>
 
-                      {onOpenBasics && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            onOpenBasics(course.language)
-                          }}
-                          className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-secondary transition hover:text-sky-300"
-                        >
-                          <BookOpenIcon className="h-3.5 w-3.5" />
-                          <span>Start with Basics</span>
-                          <ArrowRightIcon className="h-3 w-3" />
-                        </button>
-                      )}
+                      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        {onOpenBasics && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              onOpenBasics(course.language)
+                            }}
+                            className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-secondary transition hover:text-sky-300"
+                          >
+                            <BookOpenIcon className="h-3.5 w-3.5" />
+                            <span>Start with Basics</span>
+                            <ArrowRightIcon className="h-3 w-3" />
+                          </button>
+                        )}
+
+                        {course.isCustom && onEditCourse && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              onEditCourse(course)
+                            }}
+                            className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-primary transition hover:text-emerald-300"
+                          >
+                            <span>Edit Units</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 )
@@ -247,9 +263,20 @@ function MyCoursesView({
 
                 <div className="flex items-center gap-2">
                   {activeCourse.isCustom && (
-                    <span className="rounded-full border border-secondary/35 bg-secondary/10 px-2.5 py-1 text-[10.5px] font-semibold text-secondary">
-                      Custom Track
-                    </span>
+                    <>
+                      <span className="rounded-full border border-secondary/35 bg-secondary/10 px-2.5 py-1 text-[10.5px] font-semibold text-secondary">
+                        Custom Track
+                      </span>
+                      {onEditCourse && (
+                        <button
+                          type="button"
+                          onClick={() => onEditCourse(activeCourse)}
+                          className="cursor-pointer rounded-full border border-primary/40 bg-primary/15 px-2.5 py-1 text-[10.5px] font-semibold text-primary transition hover:bg-primary/25"
+                        >
+                          Edit Units
+                        </button>
+                      )}
+                    </>
                   )}
                   <span className="rounded-full border border-border-subtle bg-inset px-2.5 py-1 text-[11px] font-semibold text-slate-300">
                     {activeCourse.difficulty}

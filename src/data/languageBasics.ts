@@ -1,4 +1,9 @@
-export type SupportedBasicsLanguageId = 'c' | 'cpp' | 'python' | 'javascript'
+export type SupportedBasicsLanguageId =
+  | 'c'
+  | 'cpp'
+  | 'python'
+  | 'javascript'
+  | 'rust'
 
 export type BasicsFilterTabId =
   | 'all'
@@ -2053,6 +2058,390 @@ export const LANGUAGE_BASICS: LanguageBasicsGuide[] = [
       },
     ],
   },
+  {
+    id: 'rust',
+    courseId: 'rust-lang',
+    name: 'Rust',
+    badge: 'RS',
+    fileName: 'hello_rust.rs',
+    accentColor: '#F97316',
+    tagline:
+      'Immutable-by-default let bindings, mut, shadowing, println!, arrays [T; N], Vec<T>, slices &[T], borrowing (&T / &mut T), smart pointers, and struct + impl.',
+    filterTabs: [
+      { id: 'all', label: 'All' },
+      { id: 'syntax', label: 'Syntax' },
+      { id: 'arrays-strings', label: 'Arrays & Vectors' },
+      { id: 'pointers', label: 'Refs & Smart Pointers' },
+      { id: 'structs-unions', label: 'struct vs class' },
+    ],
+    quickSearchSuggestions: [
+      'let',
+      'mut',
+      'shadowing',
+      'println!',
+      'Vec',
+      '&[T]',
+      '&mut',
+      'Box',
+      'Rc',
+      'impl',
+    ],
+    starterProgramOutput:
+      'Hello, Rust!\nScore: 42 (after shadowing: 43)',
+    anatomyLines: [
+      {
+        lineNumber: 1,
+        code: 'fn main() {',
+        summaryTitle: 'Program Entry Point',
+        whatItDoes: 'Defines the main function where every Rust executable begins running.',
+        whyNeeded: 'The Rust compiler requires a main() function as the starting point of a binary crate.',
+        tokens: [
+          {
+            token: 'fn',
+            whatItDoes: 'Declares a new function.',
+            whyNeeded: 'Short keyword used for every function signature in Rust.',
+          },
+          {
+            token: 'main()',
+            whatItDoes: 'Entry function with no parameters.',
+            whyNeeded: 'The OS launches this function first when you run the binary.',
+          },
+        ],
+      },
+      {
+        lineNumber: 2,
+        code: '    let mut score = 40;',
+        summaryTitle: 'Mutable Binding',
+        whatItDoes: 'Creates a mutable integer binding initialized to 40.',
+        whyNeeded: 'Bindings are immutable by default; adding mut opts in to changing the value later.',
+        tokens: [
+          {
+            token: 'let',
+            whatItDoes: 'Introduces a new variable binding.',
+            whyNeeded: 'Rust binds names to values with explicit mutability rules.',
+          },
+          {
+            token: 'mut',
+            whatItDoes: 'Allows score to be reassigned.',
+            whyNeeded: 'Without mut, score += 2 would fail to compile.',
+          },
+        ],
+      },
+      {
+        lineNumber: 3,
+        code: '    score += 2;',
+        summaryTitle: 'Mutating the Binding',
+        whatItDoes: 'Adds 2 to score in place, updating it from 40 to 42.',
+        whyNeeded: 'Demonstrates safe in-place updates on a mut binding.',
+      },
+      {
+        lineNumber: 4,
+        code: '    let next = score + 1; // shadowing example below',
+        summaryTitle: 'Immutable Binding & Expression',
+        whatItDoes: 'Binds next to the result of score + 1 without allowing future mutation.',
+        whyNeeded: 'Keeps derived values immutable and predictable.',
+      },
+      {
+        lineNumber: 5,
+        code: '    println!("Hello, Rust!");',
+        summaryTitle: 'Formatted Console Output Macro',
+        whatItDoes: 'Prints text followed by a newline to stdout.',
+        whyNeeded: 'The ! marks println! as a macro, enabling compile-time format string checks.',
+        tokens: [
+          {
+            token: 'println!',
+            whatItDoes: 'Standard output macro.',
+            whyNeeded: 'Checks format placeholders like {} at compile time.',
+          },
+        ],
+      },
+      {
+        lineNumber: 6,
+        code: '    println!("Score: {} (after shadowing: {})", score, next);',
+        summaryTitle: 'Placeholder Formatting',
+        whatItDoes: 'Substitutes {} placeholders with score and next values.',
+        whyNeeded: 'Safe, fast formatting without printf format-specifier mismatches.',
+      },
+      {
+        lineNumber: 7,
+        code: '}',
+        summaryTitle: 'End of main()',
+        whatItDoes: 'Closes the main block and drops all local bindings in reverse order.',
+        whyNeeded: 'Rust automatically frees resources at scope exit (RAII / Drop).',
+      },
+    ],
+    concepts: [
+      {
+        id: 'rs-imports',
+        category: 'Headers / Imports',
+        keywords: ['use', 'std', 'io', 'prelude', 'crate'],
+        explanation:
+          'Rust automatically brings the standard prelude (String, Vec, Option, Result, println!) into scope. Use `use` to import anything else like `std::io`.',
+        codeSnippet: 'use std::io;\nuse std::collections::HashMap;\n\nfn main() {\n    let mut map = HashMap::new();\n    map.insert("lang", "Rust");\n}',
+        sampleOutput: '(Compiles cleanly with std::collections::HashMap in scope)',
+        commonMistake:
+          'Trying to use `io::stdin()` without `use std::io;` or qualifying it as `std::io::stdin()`.',
+      },
+      {
+        id: 'rs-output',
+        category: 'Output (Printing to Screen)',
+        keywords: ['println!', 'print!', 'debug', '{:?}', 'format'],
+        explanation:
+          'Use `println!` for a line with a newline and `print!` without one. `{}` formats Display types and `{:?}` prints debug representations.',
+        codeSnippet: 'let lang = "Rust";\nlet nums = [1, 2, 3];\nprintln!("Hello, {}!", lang);\nprintln!("Debug array: {:?}", nums);',
+        sampleOutput: 'Hello, Rust!\nDebug array: [1, 2, 3]',
+        commonMistake:
+          'Forgetting the `!` exclamation mark: writing `println(...)` instead of the macro `println!(...)`.',
+      },
+      {
+        id: 'rs-input',
+        category: 'Input (Reading from User)',
+        keywords: ['stdin', 'read_line', 'trim', 'parse', 'Result'],
+        explanation:
+          'Read user input into a mutable `String` buffer via `std::io::stdin().read_line(&mut buf)`, then `.trim()` and `.parse()` if you need a number.',
+        codeSnippet: 'use std::io;\n\nlet mut line = String::new();\nio::stdin().read_line(&mut line).expect("Failed to read");\nlet age: i32 = line.trim().parse().expect("Enter a number");\nprintln!("Age: {}", age);',
+        sampleOutput: '25\nAge: 25',
+        commonMistake:
+          'Forgetting `.trim()` before `.parse()`—the trailing newline `\\n` causes integer parsing to fail.',
+      },
+      {
+        id: 'rs-variables',
+        category: 'Variables & Data Types',
+        keywords: ['let', 'mut', 'shadowing', 'i32', 'f64', 'bool', 'str'],
+        explanation:
+          'Bindings created with `let` are **immutable by default**. Add `mut` to reassign in place, or **shadow** with a new `let` (which can even change the type!).',
+        codeSnippet: 'let x = 5;            // immutable i32\nlet x = x + 1;        // shadowing (new binding = 6)\nlet x = "six";        // shadowing can change type!\nlet mut count = 0;    // mutable binding\ncount += 1;',
+        sampleOutput: 'x = "six", count = 1',
+        commonMistake:
+          'Trying to reassign an immutable `let` binding (`x = 6;`) without `mut` or a new `let` keyword.',
+      },
+      {
+        id: 'rs-conditions',
+        category: 'Conditions (if / else)',
+        keywords: ['if', 'else', 'match', 'bool', 'expression'],
+        explanation:
+          'In Rust, `if` conditions must evaluate to a strict `bool` (no truthy integers!) and `if / else` is an expression that can return a value.',
+        codeSnippet: 'let score = 88;\nlet grade = if score >= 90 {\n    "A"\n} else if score >= 80 {\n    "B"\n} else {\n    "C"\n};\nprintln!("Grade: {}", grade);',
+        sampleOutput: 'Grade: B',
+        commonMistake:
+          'Writing `if score { ... }` with an integer—Rust forbids implicit int-to-bool conversion.',
+      },
+      {
+        id: 'rs-loops',
+        category: 'Loops (for / while)',
+        keywords: ['loop', 'while', 'for', 'range', 'iter'],
+        explanation:
+          'Rust provides `for x in 0..5`, `while cond`, and infinite `loop { ... }` (which can even return a value with `break val;`).',
+        codeSnippet: 'for i in 1..=3 {\n    println!("Step {}", i);\n}\nlet mut n = 2;\nwhile n > 0 {\n    n -= 1;\n}',
+        sampleOutput: 'Step 1\nStep 2\nStep 3',
+        commonMistake:
+          'Confusing `0..3` (exclusive: 0, 1, 2) with `0..=3` (inclusive: 0, 1, 2, 3).',
+      },
+      {
+        id: 'rs-functions',
+        category: 'Functions',
+        keywords: ['fn', 'return', 'expression', 'signature'],
+        explanation:
+          'Parameter and return types are always explicit in `fn` signatures. The final expression without a semicolon is returned automatically.',
+        codeSnippet: 'fn add(a: i32, b: i32) -> i32 {\n    a + b // no semicolon = return value\n}\n\nfn main() {\n    println!("{}", add(3, 4));\n}',
+        sampleOutput: '7',
+        commonMistake:
+          'Adding a trailing semicolon (`a + b;`) on the last line—that turns it into a statement returning `()` instead of `i32`.',
+      },
+    ],
+    intermediateSectionTitle:
+      'Arrays & Vectors, Borrowing & Smart Pointers, and struct vs class',
+    intermediateSectionSubtitle:
+      'Understand how Rust achieves zero-cost memory safety without a garbage collector.',
+    intermediateConcepts: [
+      {
+        id: 'rs-arrays-vectors',
+        filterGroup: 'arrays-strings',
+        badge: 'Memory Layout',
+        title: 'Fixed Arrays [T; N], Vectors Vec<T>, and Slices &[T]',
+        keywords: ['array', '[T; N]', 'Vec', 'vector', 'slice', '&[T]'],
+        explanation:
+          'Use `[T; N]` for fixed-size stack arrays known at compile time, `Vec<T>` for growable heap lists, and `&[T]` slices to borrow a contiguous view without copying.',
+        codeSnippet:
+          'let fixed: [i32; 3] = [10, 20, 30];\nlet mut nums: Vec<i32> = vec![10, 20];\nnums.push(30);\nlet view: &[i32] = &nums[1..3];\nprintln!("{:?} | slice: {:?}", fixed, view);',
+        sampleOutput: '[10, 20, 30] | slice: [20, 30]',
+        memoryVisual: {
+          title: 'Vec<i32> (Stack Header -> Heap Buffer)',
+          caption:
+            'A Vec stores (ptr, len, cap) on the stack and owns its contiguous elements on the heap.',
+          kind: 'contiguous-cells',
+          cells: [
+            { label: 'nums[0]', value: '10', address: 'heap+0', highlight: 'accent' },
+            { label: 'nums[1]', value: '20', address: 'heap+4', highlight: 'emerald' },
+            { label: 'nums[2]', value: '30', address: 'heap+8', highlight: 'emerald' },
+            { label: 'spare', value: '—', address: 'cap slot', highlight: 'amber' },
+          ],
+        },
+        comparisonTable: {
+          headers: ['Type', 'Storage & Size', 'When to Use'],
+          rows: [
+            ['[T; N]', 'Stack, fixed length N at compile time', 'Small constant-size buffers'],
+            ['Vec<T>', 'Heap buffer, dynamically growable', 'General lists owned by a variable'],
+            ['&[T]', 'Borrowed fat pointer (ptr + len)', 'Read-only function parameters without copying'],
+          ],
+        },
+        commonMistake:
+          'Taking `Vec<i32>` by value in a helper function when you only need to read elements—prefer `&[i32]`.',
+      },
+      {
+        id: 'rs-borrowing-smart-pointers',
+        filterGroup: 'pointers',
+        badge: 'Ownership & Safety',
+        title: 'Borrowing (&T / &mut T) and Smart Pointers (Box, Rc, Arc)',
+        keywords: ['borrow', '&T', '&mut T', 'reference', 'Box', 'Rc', 'Arc', 'smart pointer'],
+        explanation:
+          'Rust enforces **one ownership rule** at compile time: either **any number of immutable borrows (`&T`)** OR **exactly one mutable borrow (`&mut T`)** at a time. When you need heap allocation or shared ownership, use `Box<T>`, `Rc<T>`, or thread-safe `Arc<T>`.',
+        codeSnippet:
+          'use std::rc::Rc;\n\nlet mut val = 10;\nlet r1 = &val;           // immutable borrow ok\nlet r2 = &val;           // multiple &T ok\nprintln!("{} {}", r1, r2);\nlet m = &mut val;        // exclusive mutable borrow\n*m += 5;\n\nlet boxed = Box::new(99);\nlet shared = Rc::new(String::from("data"));\nlet shared_clone = Rc::clone(&shared);',
+        sampleOutput: '10 10 (val is now 15; shared strong_count = 2)',
+        memoryVisual: {
+          title: 'Borrow Checker & Smart Pointer Ownership',
+          caption:
+            'Only one owner frees heap memory automatically when the last handle leaves scope.',
+          kind: 'pointer-chain',
+          chain: [
+            { name: 'val', address: 'stack', holds: '15', arrowLabel: '&mut', tone: 'emerald' },
+            { name: 'boxed', address: 'stack -> heap', holds: 'Box<i32>', arrowLabel: 'owns', tone: 'cyan' },
+            { name: 'shared', address: 'Rc', holds: 'count: 2', tone: 'amber' },
+          ],
+        },
+        subCards: [
+          {
+            id: 'rs-box',
+            badge: 'Single Owner',
+            title: 'Box<T>',
+            keywords: ['Box', 'heap', 'recursive'],
+            explanation: 'Stores a value on the heap with a single owner. Ideal for large structs or recursive types like linked lists.',
+            codeSnippet: 'let b = Box::new(42);\nprintln!("{}", b);',
+            visualNote: 'Stack holds 1 pointer -> heap holds value; freed on drop.',
+            commonMistake: 'Using Box when a normal stack value already fits cleanly.',
+          },
+          {
+            id: 'rs-rc-arc',
+            badge: 'Shared Ownership',
+            title: 'Rc<T> & Arc<T>',
+            keywords: ['Rc', 'Arc', 'thread', 'clone'],
+            explanation: '`Rc<T>` counts references on a single thread. `Arc<T>` uses atomic reference counting so data can be shared safely across threads.',
+            codeSnippet: 'use std::sync::Arc;\nlet data = Arc::new(vec![1, 2, 3]);\nlet copy = Arc::clone(&data);',
+            visualNote: 'Arc::clone increments a thread-safe counter instead of deep-copying data.',
+            commonMistake: 'Trying to send `Rc<T>` across threads—the compiler rejects it and guides you to `Arc<T>`.',
+          },
+        ],
+        commonMistake:
+          'Holding an active `&T` immutable reference while simultaneously creating a `&mut T` mutable reference to the same value.',
+      },
+      {
+        id: 'rs-struct-vs-class',
+        filterGroup: 'structs-unions',
+        badge: 'Data & Behavior',
+        title: 'struct + impl vs. class (No class Keyword in Rust)',
+        keywords: ['struct', 'impl', 'enum', 'trait', 'class', 'OOP', 'self'],
+        explanation:
+          'Rust has **no `class` keyword** and no classical inheritance. Instead, you define data with `struct` (or sum types with `enum`), attach methods in `impl` blocks, and share behavior with `trait`s.',
+        codeSnippet:
+          'struct Player {\n    name: String,\n    xp: u32,\n}\n\nimpl Player {\n    fn new(name: &str) -> Self {\n        Self { name: name.to_string(), xp: 0 }\n    }\n    fn add_xp(&mut self, amount: u32) {\n        self.xp += amount;\n    }\n}',
+        sampleOutput: 'Player { name: "Ada", xp: 25 }',
+        memoryVisual: {
+          title: 'Composition Over Inheritance',
+          caption: 'Rust separates data layout (`struct`) from behavior (`impl` & `trait`).',
+          kind: 'split-blocks',
+          leftBlock: {
+            heading: 'struct Player',
+            badge: 'Data Only',
+            slots: ['name: String', 'xp: u32'],
+            footnote: 'Zero hidden vtable or base-class overhead.',
+            tone: 'emerald',
+          },
+          rightBlock: {
+            heading: 'impl & trait',
+            badge: 'Behavior',
+            slots: ['fn new() -> Self', 'fn add_xp(&mut self)', 'trait Display / Clone'],
+            footnote: 'Add methods or implement traits separately.',
+            tone: 'purple',
+          },
+        },
+        comparisonTable: {
+          headers: ['Concept', 'OOP class (C++/Java)', 'Rust Equivalent'],
+          rows: [
+            ['Object state', 'class fields', 'struct fields'],
+            ['Methods', 'inside class { ... }', 'impl Type { ... } block'],
+            ['Polymorphism', 'inheritance / virtual', 'trait + enum + match'],
+          ],
+        },
+        commonMistake:
+          'Forgetting `&mut self` on a method that modifies a field—writing `&self` makes the method read-only.',
+      },
+    ],
+    flashcards: [
+      {
+        id: 'rs-fc-1',
+        question: 'Which statement about `let` bindings in Rust is true?',
+        options: [
+          'They are mutable by default',
+          'They are immutable by default unless declared with `let mut`',
+          'They cannot be shadowed',
+        ],
+        correctIndex: 1,
+        answerSummary:
+          'Rust defaults to immutability; use `mut` to mutate in place or re-declare with `let` to shadow.',
+      },
+      {
+        id: 'rs-fc-2',
+        question: 'Which borrowing rule does the Rust compiler enforce?',
+        options: [
+          'Unlimited mutable references simultaneously',
+          'Either any number of `&T` immutable borrows OR one `&mut T` mutable borrow',
+          'References require manual free()',
+        ],
+        correctIndex: 1,
+        answerSummary:
+          'This single rule prevents data races and dangling references at compile time.',
+      },
+      {
+        id: 'rs-fc-3',
+        question: 'How does Rust model object-oriented behavior without a `class` keyword?',
+        options: [
+          'Using `struct` for data, `impl` for methods, and `trait` / `enum` for polymorphism',
+          'Using `defclass` macros',
+          'Rust does not support methods on custom types',
+        ],
+        correctIndex: 0,
+        answerSummary:
+          'Rust favors composition: `struct` holds fields, `impl` attaches methods, and `trait` defines shared interfaces.',
+      },
+    ],
+    advancedQuickCheck: {
+      title: 'Rust Ownership & Memory Quick Check',
+      subtitle: 'Verify your intuition on slices, smart pointers, and `impl`.',
+      questions: [
+        {
+          id: 'rs-adv-1',
+          question: 'Which smart pointer should you pick for shared read-only ownership across multiple threads?',
+          options: ['Box<T>', 'Rc<T>', 'Arc<T>'],
+          correctIndex: 2,
+          answerSummary:
+            '`Arc<T>` uses atomic reference counting and is safe to send/share across threads.',
+        },
+        {
+          id: 'rs-adv-2',
+          question: 'What happens if you put a semicolon on the last line of `fn add(a: i32, b: i32) -> i32 { a + b; }`?',
+          options: [
+            'It returns a + b normally',
+            'Compile error: expected `i32`, found `()`',
+            'It runs slightly faster',
+          ],
+          correctIndex: 1,
+          answerSummary:
+            'A trailing semicolon turns the expression into a statement evaluating to unit `()`.',
+        },
+      ],
+    },
+  },
 ]
 
 export function resolveBasicsLanguageId(
@@ -2070,6 +2459,13 @@ export function resolveBasicsLanguageId(
     norm === 'typescript'
   ) {
     return 'javascript'
+  }
+  if (
+    norm === 'rust' ||
+    norm === 'rs' ||
+    norm === 'rust-lang'
+  ) {
+    return 'rust'
   }
   return 'c'
 }

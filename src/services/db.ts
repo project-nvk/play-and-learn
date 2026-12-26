@@ -10,6 +10,146 @@ export type { Course, Lesson, QuizQuestion }
 
 export const XP_PER_LEVEL = 150
 
+// Additional units safely appended to an existing 1-unit Rust custom track
+// without duplicating the course or wiping Unit 1 / saved user progress.
+export const RUST_UNITS_2_TO_5: Array<{
+  slug: string
+  title: string
+  summary: string
+  codeSample: string
+  duration: string
+  xpReward: number
+  questions: Array<{
+    question: string
+    options: string[]
+    correctIndex: number
+    explanation: string
+  }>
+}> = [
+  {
+    slug: 'data-types-shadowing',
+    title: 'Data Types & Shadowing',
+    summary:
+      'Explore scalar types (i32, f64, bool, char), compound tuples/arrays, and how shadowing differs from mut.',
+    codeSample: `let x = 5;            // i32\nlet x = x + 1;        // shadowed (6)\nlet x = "six";        // shadowing can change type\nlet pi: f64 = 3.1415;\nlet active: bool = true;`,
+    duration: '4:30',
+    xpReward: 30,
+    questions: [
+      {
+        question: 'How does shadowing (`let x = ...;`) differ from `let mut x`?',
+        options: [
+          'Shadowing creates a new binding and can even change the value type',
+          'Shadowing only works inside loops',
+          '`mut` can change a variable type at runtime',
+          'They are identical in Rust',
+        ],
+        correctIndex: 0,
+        explanation:
+          'Re-declaring with `let` creates a fresh binding, so it can transform both value and type.',
+      },
+      {
+        question: 'Which of these is a scalar floating-point type in Rust?',
+        options: ['float', 'f64', 'double', 'num'],
+        correctIndex: 1,
+        explanation: 'Rust uses explicit bit-width float types: `f32` and `f64`.',
+      },
+    ],
+  },
+  {
+    slug: 'functions-expressions',
+    title: 'Functions & Expressions',
+    summary:
+      'Write typed `fn` signatures and return values cleanly using Rust’s expression-based syntax without trailing semicolons.',
+    codeSample: `fn add(a: i32, b: i32) -> i32 {\n    a + b // expression: returned automatically\n}\n\nfn main() {\n    println!("{}", add(3, 4));\n}`,
+    duration: '5:00',
+    xpReward: 35,
+    questions: [
+      {
+        question:
+          'What happens if you add a semicolon to the final line `a + b;` inside `fn add(a: i32, b: i32) -> i32`?',
+        options: [
+          'It returns `a + b` normally',
+          'Compile error: the body evaluates to unit `()` instead of `i32`',
+          'It converts the result to a string',
+          'It skips the function call',
+        ],
+        correctIndex: 1,
+        explanation:
+          'A trailing semicolon turns an expression into a statement evaluating to `()`.',
+      },
+      {
+        question: 'Which syntax declares a function returning a 32-bit signed integer?',
+        options: [
+          'int calc(x: i32)',
+          'fn calc(x: i32) -> i32',
+          'def calc(x: i32): i32',
+          'function calc(x: i32): i32',
+        ],
+        correctIndex: 1,
+        explanation: 'Rust functions use `fn name(params) -> ReturnType`.',
+      },
+    ],
+  },
+  {
+    slug: 'ownership-borrowing',
+    title: 'Ownership & Borrowing',
+    summary:
+      'Learn single-owner move semantics and the borrow checker rule for immutable (`&T`) and mutable (`&mut T`) references.',
+    codeSample: `let s = String::from("hello");\nlet r1 = &s;          // immutable borrow\nlet r2 = &s;          // multiple &T allowed\nprintln!("{} {}", r1, r2);\n// let s2 = s;        // moves ownership of s`,
+    duration: '5:30',
+    xpReward: 40,
+    questions: [
+      {
+        question: 'Which borrowing rule does the Rust compiler enforce?',
+        options: [
+          'Unlimited mutable references at the same time',
+          'Either any number of immutable `&T` borrows OR one mutable `&mut T` borrow',
+          'References require manual `free()`',
+          'Values can have up to two owners',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Preventing simultaneous aliasing and mutation eliminates data races at compile time.',
+      },
+      {
+        question: 'How many owners can a heap-allocated `String` have at once?',
+        options: ['Zero', 'Exactly one', 'Unlimited', 'Two'],
+        correctIndex: 1,
+        explanation: 'Every value in Rust has a single owner and is dropped when that owner goes out of scope.',
+      },
+    ],
+  },
+  {
+    slug: 'control-flow-match',
+    title: 'Control Flow & match',
+    summary:
+      'Branch safely with `if / else` expressions, iterate with `for` / `while` / `loop`, and handle every case using exhaustive `match`.',
+    codeSample: `let code = 200;\nlet label = match code {\n    200 => "OK",\n    404 => "Not Found",\n    _ => "Other",\n};\nprintln!("{}", label);`,
+    duration: '5:15',
+    xpReward: 40,
+    questions: [
+      {
+        question: 'What does Rust require of every `match` expression?',
+        options: [
+          'At least one `break` keyword',
+          'It must be exhaustive (cover all possible values, often using `_`)',
+          'Every arm must print output',
+          'It can only match integers',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Exhaustive pattern matching guarantees at compile time that no case is silently ignored.',
+      },
+      {
+        question: 'Which range in Rust includes both 1 AND 5?',
+        options: ['1..5', '1..=5', '1..4', 'range(1, 5)'],
+        correctIndex: 1,
+        explanation: '`..=` creates an inclusive range; `1..5` excludes 5.',
+      },
+    ],
+  },
+]
+
 const STORAGE_KEYS = {
   USERS: 'pal_db_users_v1',
   CREDENTIALS: 'pal_db_credentials_v1',
@@ -271,12 +411,55 @@ class DatabaseService {
       streakDays = 0
     }
 
+    let customCourses = Array.isArray(user.customCourses) ? user.customCourses : []
+    let didAppendRustUnits = false
+
+    // Safe, idempotent merge: if an existing Rust custom track only has Unit 1
+    // (or is missing any of Units 2-5), append missing units without wiping Unit 1 or progress.
+    customCourses = customCourses.map((course) => {
+      if (course.language.trim().toLowerCase() !== 'rust') return course
+      const existingTitles = new Set(
+        course.lessons.map((l) => l.title.trim().toLowerCase()),
+      )
+      const missingUnits = RUST_UNITS_2_TO_5.filter(
+        (u) => !existingTitles.has(u.title.trim().toLowerCase()),
+      )
+      if (missingUnits.length === 0) return course
+
+      didAppendRustUnits = true
+      const appendedLessons: Lesson[] = missingUnits.map((u, offset) => {
+        const unitNum = course.lessons.length + offset + 1
+        const lessonId = `${course.id}_${u.slug}`
+        return {
+          id: lessonId,
+          title: u.title,
+          summary: u.summary,
+          codeSample: u.codeSample,
+          duration: u.duration,
+          xpReward: u.xpReward,
+          tags: [course.language, `Unit ${unitNum}`, course.difficulty],
+          questions: u.questions.map((q, qIdx) => ({
+            id: `${lessonId}_q${qIdx + 1}`,
+            question: q.question,
+            options: [...q.options],
+            correctIndex: q.correctIndex,
+            explanation: q.explanation,
+          })),
+        }
+      })
+
+      return {
+        ...course,
+        lessons: [...course.lessons, ...appendedLessons],
+      }
+    })
+
     const normalized: UserProfile = {
       ...user,
       enrolledCourseIds: Array.isArray(user.enrolledCourseIds)
         ? user.enrolledCourseIds
         : [...DEFAULT_ENROLLED_COURSE_IDS],
-      customCourses: Array.isArray(user.customCourses) ? user.customCourses : [],
+      customCourses,
       watchedLessonIds: Array.isArray(user.watchedLessonIds)
         ? user.watchedLessonIds
         : [],
@@ -290,6 +473,7 @@ class DatabaseService {
     }
 
     if (
+      didAppendRustUnits ||
       normalized.streakDays !== user.streakDays ||
       normalized.level !== user.level
     ) {
@@ -622,6 +806,95 @@ class DatabaseService {
 
     this.adapter.saveUser(updated)
     return { user: updated, course: newCourse }
+  }
+
+  updateCustomCourse(
+    userId: string,
+    courseId: string,
+    input: {
+      title: string
+      language: string
+      difficulty: 'Beginner' | 'Intermediate' | 'Advanced'
+      accentColor: string
+      description: string
+      lessons: Array<{
+        id?: string
+        title: string
+        summary: string
+        videoUrl?: string
+        codeSample?: string
+        duration?: string
+        xpReward?: number
+        questions: Array<{
+          id?: string
+          question: string
+          options: string[]
+          correctIndex: number
+          explanation?: string
+        }>
+      }>
+    },
+  ): { user: UserProfile; course: Course } | null {
+    const users = this.adapter.getUsers()
+    const user = users[userId]
+    if (!user) return null
+
+    const existing = (user.customCourses || []).find((c) => c.id === courseId)
+    if (!existing) return null
+
+    const cleanLanguage = input.language.trim() || existing.language
+    const badge =
+      cleanLanguage.length <= 3
+        ? cleanLanguage.toUpperCase()
+        : cleanLanguage.slice(0, 2).toUpperCase()
+
+    const stamp = Date.now()
+    const lessons: Lesson[] = input.lessons.map((lesson, idx) => {
+      // Preserve existing lesson IDs so completed/watched progress is never wiped
+      const lessonId = lesson.id || `${courseId}_lesson_${stamp}_${idx + 1}`
+      return {
+        id: lessonId,
+        title: lesson.title.trim(),
+        summary: lesson.summary.trim(),
+        videoUrl: lesson.videoUrl?.trim() || undefined,
+        codeSample: lesson.codeSample?.trim() || undefined,
+        duration: lesson.duration?.trim() || '4:00',
+        xpReward: Number(lesson.xpReward) || 35,
+        tags: [cleanLanguage, `Unit ${idx + 1}`, input.difficulty],
+        questions: lesson.questions.map((q, qIdx) => ({
+          id: q.id || `${lessonId}_q${qIdx + 1}`,
+          question: q.question.trim(),
+          options: q.options.map((o) => o.trim()),
+          correctIndex: q.correctIndex,
+          explanation: q.explanation,
+        })),
+      }
+    })
+
+    const updatedCourse: Course = {
+      ...existing,
+      title: input.title.trim(),
+      language: cleanLanguage,
+      badge,
+      difficulty: input.difficulty,
+      accentColor: input.accentColor || existing.accentColor,
+      description:
+        input.description.trim() ||
+        `Custom ${cleanLanguage} skill path with ${lessons.length} interactive unit${
+          lessons.length === 1 ? '' : 's'
+        }.`,
+      lessons,
+    }
+
+    const updatedUser: UserProfile = {
+      ...user,
+      customCourses: (user.customCourses || []).map((c) =>
+        c.id === courseId ? updatedCourse : c,
+      ),
+    }
+
+    this.adapter.saveUser(updatedUser)
+    return { user: updatedUser, course: updatedCourse }
   }
 
   deleteCustomCourse(userId: string, courseId: string): UserProfile | null {

@@ -2,7 +2,7 @@
 // Uses viewBox width 0..100 mapped directly to percentage positions and
 // vectorEffect="non-scaling-stroke" for uniform line weight across all screens.
 
-function PathConnector({ points, trackHeight, accentLineColor = '#34D399' }) {
+function PathConnector({ points, trackHeight, accentLineColor = '#22C55E' }) {
   if (points.length < 2) return null
 
   return (
@@ -20,11 +20,11 @@ function PathConnector({ points, trackHeight, accentLineColor = '#34D399' }) {
 
         return (
           <g key={`${from.id}-${to.id}`}>
-            {/* Soft dark backing stroke for crisp separation over background dots */}
+            {/* Soft dark backing stroke matching bg-inset for crisp separation over dots */}
             <path
               d={d}
               fill="none"
-              stroke="#0B0C11"
+              stroke="#0E1422"
               strokeWidth="12"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
@@ -54,7 +54,7 @@ function PathConnector({ points, trackHeight, accentLineColor = '#34D399' }) {
               <path
                 d={d}
                 fill="none"
-                stroke="#2E3142"
+                stroke="#334155"
                 strokeWidth="4"
                 strokeDasharray="7 8"
                 strokeLinecap="round"

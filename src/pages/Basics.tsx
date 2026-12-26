@@ -591,7 +591,7 @@ function Basics({ initialLanguageId = 'c', onOpenCoursePath }: BasicsProps) {
 
         {/* Language Tabs + Quick Keyword Filter */}
         <div className="mt-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          {/* Language Tabs: C, C++, Python, JavaScript */}
+          {/* Language Tabs: C, C++, Python, JavaScript, Rust */}
           <div className="flex flex-wrap items-center gap-2.5">
             {LANGUAGE_BASICS.map((lang) => {
               const isSelected = lang.id === activeGuide.id
