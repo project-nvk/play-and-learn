@@ -14,8 +14,10 @@ import DuolingoQuiz from './components/DuolingoQuiz.tsx'
 import Basics from './pages/Basics.tsx'
 import Library from './pages/Library.tsx'
 import CoursePathView from './components/learning-path/CoursePathView.jsx'
+import ChapterPathView from './components/learning-path/ChapterPathView.jsx'
 import CourseSelectionView from './components/learning-path/CourseSelectionView.jsx'
 import { learningPathCourses } from './data/pathCourses.js'
+import { chapterRoadmapCourses } from './data/chapterPaths.js'
 import { resolveBasicsLanguageId } from './data/languageBasics.ts'
 import { QUIZ_DRILL_TRACKS } from './data/quizDrills.ts'
 import { BoltIcon, CloseIcon, PlusIcon, RouteIcon } from './components/Icons.jsx'
@@ -61,6 +63,7 @@ function App() {
   const [selectedHomeLessonId, setSelectedHomeLessonId] = useState(null)
   const [basicsLanguageId, setBasicsLanguageId] = useState('c')
   const [selectedPathCourseId, setSelectedPathCourseId] = useState(null)
+  const [selectedChapterCourseId, setSelectedChapterCourseId] = useState(null)
 
   // Modal lesson player when launching a unit from My Courses / Library / Analytics
   const [modalTarget, setModalTarget] = useState(null) // { courseId, lessonId } | null
@@ -299,6 +302,9 @@ function App() {
   const activePathCourse = selectedPathCourseId
     ? learningPathCourses.find((c) => c.id === selectedPathCourseId) || null
     : null
+  const activeChapterCourse = selectedChapterCourseId
+    ? chapterRoadmapCourses.find((c) => c.id === selectedChapterCourseId) || null
+    : null
   const modalLesson =
     modalCourse && modalTarget
       ? modalCourse.lessons.find((l) => l.id === modalTarget.lessonId) || null
@@ -401,9 +407,21 @@ function App() {
                 course={activePathCourse}
                 onBackToCourses={() => setSelectedPathCourseId(null)}
               />
+            ) : activeChapterCourse ? (
+              <ChapterPathView
+                key={activeChapterCourse.id}
+                course={activeChapterCourse}
+                onBackToCourses={() => setSelectedChapterCourseId(null)}
+                onOpenSamplePath={(samplePathId) => {
+                  setSelectedChapterCourseId(null)
+                  setSelectedPathCourseId(samplePathId)
+                }}
+              />
             ) : (
               <CourseSelectionView
+                chapterCourses={chapterRoadmapCourses}
                 courses={learningPathCourses}
+                onSelectChapterCourse={setSelectedChapterCourseId}
                 onSelectCourse={setSelectedPathCourseId}
               />
             )
