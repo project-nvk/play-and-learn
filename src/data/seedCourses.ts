@@ -321,6 +321,7 @@ export const SEED_COURSES: Course[] = [
       {
         id: 'py-1',
         title: 'Variables, f-Strings & Slicing',
+        videoUrl: 'https://www.youtube.com/watch?v=kqtD5dpn9C8',
         summary:
           'Explore Python dynamic typing, expressive f-string formatting, and zero-indexed sequence slicing.',
         codeSample: `name = "Ada"\nlang = "Python"\nprint(f"{name} codes in {lang[:2]}!") # Ada codes in Py!`,
@@ -347,6 +348,7 @@ export const SEED_COURSES: Course[] = [
       {
         id: 'py-2',
         title: 'Lists, Dicts & Comprehensions',
+        videoUrl: 'https://www.youtube.com/watch?v=_uQrJ0TkZlc',
         summary:
           'Transform and filter data concisely with list/dict comprehensions, tuple unpacking, and hashable dictionary keys.',
         codeSample: `squares = [n * n for n in range(6) if n % 2 == 0]\n# [0, 4, 16]`,
@@ -373,6 +375,7 @@ export const SEED_COURSES: Course[] = [
       {
         id: 'py-3',
         title: 'Functions, *args & Decorators',
+        videoUrl: 'https://www.youtube.com/watch?v=9Os0o3wzS_I',
         summary:
           'Treat functions as first-class objects, accept flexible keyword arguments, and wrap behavior cleanly with @decorators.',
         codeSample: `def greet(user: str, *tags: str) -> str:\n    return f"Hi {user} ({', '.join(tags)})"`,
@@ -397,6 +400,7 @@ export const SEED_COURSES: Course[] = [
       {
         id: 'py-4',
         title: 'Context Managers & Exceptions',
+        videoUrl: 'https://www.youtube.com/watch?v=rfscVS0vtbw',
         summary:
           'Handle errors gracefully with try/except/finally and guarantee file/resource cleanup using the with statement.',
         codeSample: `with open("notes.txt", "r", encoding="utf-8") as f:\n    lines = [line.strip() for line in f]`,
@@ -421,6 +425,7 @@ export const SEED_COURSES: Course[] = [
       {
         id: 'py-5',
         title: 'Classes, Dataclasses & Generators',
+        videoUrl: 'https://www.youtube.com/watch?v=rfscVS0vtbw',
         summary:
           'Stream large datasets lazily with yield generators and model clean domain objects with @dataclass.',
         codeSample: `from dataclasses import dataclass\n\n@dataclass\nclass Badge:\n    title: str\n    xp: int = 50`,

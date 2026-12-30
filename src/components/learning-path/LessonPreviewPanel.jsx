@@ -9,6 +9,7 @@ import {
   TrophyIcon,
 } from '../Icons.jsx'
 import { NODE_STATUS_META } from '../../data/pythonPath.js'
+import RecommendedVideos from './RecommendedVideos.jsx'
 
 const STATUS_ICON = {
   completed: CheckIcon,
@@ -30,6 +31,8 @@ const STATUS_ICON_STYLE = {
 
 // Reusable lesson details panel shown when a user clicks any node.
 function LessonPreviewPanel({
+  courseId,
+  courseTitle,
   lesson,
   chapter,
   onClose,
@@ -182,6 +185,15 @@ function LessonPreviewPanel({
           </>
         )}
       </div>
+
+      {chapter && courseId && (
+        <RecommendedVideos
+          courseId={courseId}
+          courseTitle={courseTitle}
+          chapterId={chapter.id}
+          chapterTitle={chapter.title}
+        />
+      )}
     </div>
   )
 }

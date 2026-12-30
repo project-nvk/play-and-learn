@@ -8,6 +8,7 @@ import {
   SparkleIcon,
 } from '../Icons.jsx'
 import PathConnector from './PathConnector.jsx'
+import RecommendedVideos from './RecommendedVideos.jsx'
 import {
   DIFFICULTY_LEVELS,
   getCourseChapterStats,
@@ -26,6 +27,8 @@ function getChapterXPercent(indexInLevel, levelIndex) {
 }
 
 function ChapterDetailPanel({
+  courseId,
+  courseTitle,
   chapter,
   levelMeta,
   onClose,
@@ -148,6 +151,13 @@ function ChapterDetailPanel({
       <p className="mt-4 font-mono text-[11px] text-slate-500">
         Chapter ID: {chapter.id}
       </p>
+
+      <RecommendedVideos
+        courseId={courseId}
+        courseTitle={courseTitle}
+        chapterId={chapter.id}
+        chapterTitle={chapter.title}
+      />
     </div>
   )
 }
@@ -486,8 +496,10 @@ function ChapterPathView({ course, onBackToCourses, onOpenSamplePath }) {
         </section>
 
         {/* Desktop sticky details panel */}
-        <aside className="hidden xl:sticky xl:top-[99px] xl:block">
+        <aside className="hidden xl:sticky xl:top-[99px] xl:block xl:max-h-[calc(100vh-120px)] xl:overflow-y-auto xl:pr-1">
           <ChapterDetailPanel
+            courseId={course.id}
+            courseTitle={course.title}
             chapter={selectedChapter}
             levelMeta={selectedLevelMeta}
           />
@@ -508,8 +520,10 @@ function ChapterPathView({ course, onBackToCourses, onOpenSamplePath }) {
             onClick={() => setIsMobilePanelOpen(false)}
             className="absolute inset-0 cursor-default"
           />
-          <div className="relative z-10 w-full max-w-md">
+          <div className="relative z-10 max-h-[88vh] w-full max-w-md overflow-y-auto rounded-2xl">
             <ChapterDetailPanel
+              courseId={course.id}
+              courseTitle={course.title}
               chapter={selectedChapter}
               levelMeta={selectedLevelMeta}
               onClose={() => setIsMobilePanelOpen(false)}

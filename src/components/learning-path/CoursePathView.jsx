@@ -401,8 +401,10 @@ function CoursePathView({ course, onBackToCourses }) {
         </section>
 
         {/* Desktop sticky details panel */}
-        <aside className="hidden xl:sticky xl:top-[99px] xl:block">
+        <aside className="hidden xl:sticky xl:top-[99px] xl:block xl:max-h-[calc(100vh-120px)] xl:overflow-y-auto xl:pr-1">
           <LessonPreviewPanel
+            courseId={resolvedCourse.id}
+            courseTitle={resolvedCourse.title}
             lesson={selectedEntry?.lesson}
             chapter={selectedEntry?.chapter}
             onStartLesson={handleStartLesson}
@@ -425,8 +427,10 @@ function CoursePathView({ course, onBackToCourses }) {
             onClick={() => setIsMobilePanelOpen(false)}
             className="absolute inset-0 cursor-default"
           />
-          <div className="relative z-10 w-full max-w-md">
+          <div className="relative z-10 max-h-[88vh] w-full max-w-md overflow-y-auto rounded-2xl">
             <LessonPreviewPanel
+              courseId={resolvedCourse.id}
+              courseTitle={resolvedCourse.title}
               lesson={selectedEntry.lesson}
               chapter={selectedEntry.chapter}
               onClose={() => setIsMobilePanelOpen(false)}
