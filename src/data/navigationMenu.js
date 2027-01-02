@@ -159,9 +159,15 @@ export const NAVIGATION_ITEMS = [
         id: 'progress-leaderboard',
         label: 'Weekly Leaderboard',
         iconKey: 'trophy',
-        comingSoon: true,
+        action: { type: 'nav', navId: 'leaderboard' },
       },
     ],
+  },
+  {
+    id: 'leaderboard',
+    label: 'Leaderboard',
+    iconKey: 'trophy',
+    subItems: [],
   },
   {
     id: 'library',

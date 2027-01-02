@@ -9,6 +9,7 @@ import StudyProgress from './components/StudyProgress.jsx'
 import MyCoursesView from './components/MyCoursesView.jsx'
 import AddCourseView from './components/AddCourseView.jsx'
 import ProgressView from './components/ProgressView.jsx'
+import WeeklyLeaderboardView from './components/WeeklyLeaderboardView.jsx'
 import LessonModal from './components/LessonModal.jsx'
 import DuolingoQuiz from './components/DuolingoQuiz.tsx'
 import Basics from './pages/Basics.tsx'
@@ -34,6 +35,7 @@ const navLabels = {
   basics: 'Basics',
   'add-course': 'Add Course',
   progress: 'Progress',
+  leaderboard: 'Weekly Leaderboard',
   library: 'Library',
 }
 
@@ -586,6 +588,10 @@ function App() {
               onOpenCoursePath={handleOpenCoursePath}
               onOpenLesson={handleOpenLessonModal}
             />
+          )}
+
+          {activeNav === 'leaderboard' && (
+            <WeeklyLeaderboardView user={user} />
           )}
 
           {activeNav === 'library' && (

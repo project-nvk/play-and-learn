@@ -372,7 +372,7 @@ function LessonWorkspace({
               </p>
               <p className="text-[12px] text-slate-400">
                 {isCompleted
-                  ? 'Completed — retake anytime for +10 practice XP'
+                  ? 'Completed — practice anytime (no duplicate XP)'
                   : quizUnlocked
                     ? `Unlocked — pass ${questions.length} ${questions.length === 1 ? 'question' : 'questions'
                     } for +${lesson.xpReward} XP`
@@ -458,7 +458,9 @@ function LessonWorkspace({
                   <span className="text-secondary uppercase">
                     Question {questionIndex + 1} of {questions.length}
                   </span>
-                  <span className="text-amber">+{isCompleted ? 10 : lesson.xpReward} XP</span>
+                  <span className="text-amber">
+                    {isCompleted ? 'Practice (0 XP)' : `+${lesson.xpReward} XP`}
+                  </span>
                 </div>
 
                 {/* Progress dots */}
@@ -537,8 +539,9 @@ function LessonWorkspace({
                     <span>
                       {questionIndex + 1 < questions.length
                         ? 'Next Question'
-                        : `Complete Unit & Claim +${isCompleted ? 10 : lesson.xpReward
-                        } XP`}
+                        : isCompleted
+                          ? 'Finish Practice Review (0 XP)'
+                          : `Complete Unit & Claim +${lesson.xpReward} XP`}
                     </span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
                   </button>
@@ -604,7 +607,7 @@ function LessonWorkspace({
                 >
                   <span>
                     {isCompleted
-                      ? 'Practice Quiz (+10 XP)'
+                      ? 'Practice Quiz (No Extra XP)'
                       : `Start Quiz (+${lesson.xpReward} XP)`}
                   </span>
                   <ArrowRightIcon className="h-3.5 w-3.5" />

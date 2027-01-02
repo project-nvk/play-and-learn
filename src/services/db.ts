@@ -944,8 +944,8 @@ class DatabaseService {
     const lesson = course.lessons[lessonIndex]
 
     const alreadyCompleted = user.completedLessonIds.includes(lessonId)
-    // First completion awards full lesson XP; practice replays award a +10 XP practice bonus
-    const xpAwarded = alreadyCompleted ? 10 : lesson.xpReward
+    // Prevent duplicate XP rewards when repeating an already completed lesson
+    const xpAwarded = alreadyCompleted ? 0 : lesson.xpReward
 
     const previousLevel = user.level
     const newTotalXp = user.xp + xpAwarded
@@ -989,6 +989,11 @@ class DatabaseService {
 
     const nextLesson = course.lessons[lessonIndex + 1] || null
 
+    const updatedHistory =
+      xpAwarded > 0
+        ? [historyEntry, ...(user.xpHistory || [])].slice(0, 100)
+        : user.xpHistory || []
+
     const updatedUser: UserProfile = {
       ...user,
       watchedLessonIds: updatedWatched,
@@ -997,7 +1002,7 @@ class DatabaseService {
       level: newLevel,
       streakDays: newStreak,
       lastActiveDate: todayKey,
-      xpHistory: [historyEntry, ...(user.xpHistory || [])].slice(0, 100),
+      xpHistory: updatedHistory,
     }
 
     this.adapter.saveUser(updatedUser)

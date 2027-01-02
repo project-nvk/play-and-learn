@@ -66,6 +66,7 @@ function isSubItemActive(subItem, activeNav, subContext) {
     if (subItem.id === 'courses-enrolled') return activeNav === 'courses'
     if (subItem.id === 'courses-add') return activeNav === 'add-course'
     if (subItem.id === 'progress-xp') return activeNav === 'progress'
+    if (subItem.id === 'progress-leaderboard') return activeNav === 'leaderboard'
     if (subItem.id === 'library-reference') return activeNav === 'library'
   }
   return false
