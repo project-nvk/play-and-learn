@@ -282,6 +282,39 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const handleSelectNav = (navId) => {
+    if (navId === 'path') {
+      setSelectedChapterCourseId(null)
+      setSelectedPathCourseId(null)
+    }
+    setActiveNav(navId)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleSelectSubItem = (action) => {
+    if (!action) return
+    if (action.type === 'nav') {
+      handleSelectNav(action.navId)
+    } else if (action.type === 'chapter-course') {
+      setSelectedPathCourseId(null)
+      setSelectedChapterCourseId(action.courseId)
+      setActiveNav('path')
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else if (action.type === 'basics-lang') {
+      setBasicsLanguageId(action.languageId)
+      setActiveNav('basics')
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else if (action.type === 'quick-practice') {
+      setShowQuickPracticePicker(true)
+    } else if (action.type === 'scroll-daily-tasks') {
+      setActiveNav('overview')
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById('daily-tasks')
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    }
+  }
+
   if (!user) {
     return (
       <AuthScreen
@@ -314,13 +347,19 @@ function App() {
     <div className="flex min-h-screen bg-app text-slate-50">
       <Sidebar
         activeNav={activeNav}
-        onSelectNav={setActiveNav}
+        onSelectNav={handleSelectNav}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
         user={user}
         enrolledCount={enrolledCourses.length}
         onUpdateName={handleUpdateName}
         onLogout={handleLogout}
+        activeSubContext={{
+          selectedChapterCourseId,
+          selectedPathCourseId,
+          basicsLanguageId,
+        }}
+        onSelectSubItem={handleSelectSubItem}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -508,6 +547,7 @@ function App() {
                 />
               )}
               <Basics
+                key={basicsLanguageId}
                 initialLanguageId={basicsLanguageId}
                 onOpenCoursePath={handleOpenCoursePath}
               />
