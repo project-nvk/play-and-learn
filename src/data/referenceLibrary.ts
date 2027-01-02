@@ -1,4 +1,4 @@
-export type ReferenceLanguageId = 'c' | 'cpp' | 'python' | 'javascript' | 'rust'
+export type ReferenceLanguageId = 'c' | 'cpp' | 'python' | 'javascript' | 'rust' | 'sql'
 
 export interface ReferenceParameter {
   name: string
@@ -1264,6 +1264,139 @@ export const REFERENCE_LIBRARY: ReferenceLanguageCollection[] = [
         sampleCode: `fn main() {\n    let code = 200;\n    let status = match code {\n        200 => "OK",\n        404 => "Not Found",\n        _ => "Other",\n    };\n    println!("{}", status);\n}`,
         expectedOutput: 'OK',
         tip: 'Unlike switch in C/C++/JS, match arms never fall through and must cover every possible value.',
+      },
+    ],
+  },
+
+  // ==================== SQL Reference ====================
+  {
+    id: 'sql',
+    name: 'SQL',
+    badge: 'SQL',
+    accentColor: '#38BDF8',
+    tagline:
+      'Relational database query reference for SELECT, WHERE, INSERT, UPDATE, JOIN, and GROUP BY. Sample outputs are shown statically (no live SQL execution engine is bundled).',
+    quickSuggestions: ['SELECT', 'INSERT INTO', 'INNER JOIN', 'GROUP BY'],
+    entries: [
+      {
+        id: 'sql-select-where',
+        title: 'SELECT ... WHERE',
+        category: 'Querying Data',
+        badge: 'DQL',
+        keywords: ['SELECT', 'FROM', 'WHERE', 'ORDER BY', 'LIMIT', 'filter', 'sort'],
+        summary:
+          'Retrieves chosen columns from a table, filters rows with WHERE, and orders results predictably.',
+        syntax: 'SELECT col1, col2 FROM table_name WHERE condition ORDER BY col1 DESC LIMIT 10;',
+        parameters: [
+          {
+            name: 'col1, col2',
+            role: 'Column list',
+            description: 'Columns to return in the result table.',
+          },
+          {
+            name: 'condition',
+            role: 'Predicate',
+            description: 'Boolean filter (e.g., xp >= 300 AND active = TRUE).',
+          },
+        ],
+        sampleCode: `SELECT name, xp\nFROM students\nWHERE xp >= 300\nORDER BY xp DESC\nLIMIT 5;`,
+        expectedOutput: 'name  | xp\nAda   | 420\nGrace | 380',
+        tip: 'Always include ORDER BY when row sequence matters — tables have no guaranteed default order.',
+      },
+      {
+        id: 'sql-insert',
+        title: 'INSERT INTO',
+        category: 'Modifying Data',
+        badge: 'DML',
+        keywords: ['INSERT', 'INTO', 'VALUES', 'create', 'add row'],
+        summary:
+          'Adds one or more new rows into a relational table using explicitly named columns.',
+        syntax: "INSERT INTO table_name (col1, col2) VALUES (val1, val2);",
+        parameters: [
+          {
+            name: '(col1, col2)',
+            role: 'Column names',
+            description: 'Explicit list of columns receiving values.',
+          },
+          {
+            name: 'VALUES (...)',
+            role: 'Row values',
+            description: 'Values matching the column order and types.',
+          },
+        ],
+        sampleCode: `INSERT INTO students (id, name, xp)\nVALUES (3, 'Linus', 250);`,
+        expectedOutput: '1 row inserted',
+        tip: 'Listing column names explicitly protects your query if new optional columns are added later.',
+      },
+      {
+        id: 'sql-update-delete',
+        title: 'UPDATE / DELETE',
+        category: 'Modifying Data',
+        badge: 'DML',
+        keywords: ['UPDATE', 'SET', 'DELETE', 'WHERE', 'modify', 'remove'],
+        summary:
+          'Updates existing rows or deletes matching rows. Always test your WHERE condition with SELECT first.',
+        syntax: 'UPDATE table_name SET col = new_val WHERE id = 3;',
+        parameters: [
+          {
+            name: 'SET col = new_val',
+            role: 'Assignment',
+            description: 'Column(s) and new value expressions to apply.',
+          },
+          {
+            name: 'WHERE condition',
+            role: 'Safety filter',
+            description: 'Restricts which rows are changed or removed.',
+          },
+        ],
+        sampleCode: `UPDATE students\nSET xp = xp + 50\nWHERE id = 3;\n\nDELETE FROM students\nWHERE id = 99;`,
+        expectedOutput: '1 row updated; 0 rows deleted',
+        tip: 'Omitting WHERE updates or deletes every row in the entire table!',
+      },
+      {
+        id: 'sql-inner-join',
+        title: 'INNER JOIN / LEFT JOIN',
+        category: 'Joins & Keys',
+        badge: 'Relational',
+        keywords: ['JOIN', 'INNER JOIN', 'LEFT JOIN', 'ON', 'FOREIGN KEY', 'combine'],
+        summary:
+          'Combines related rows across two tables by matching a foreign key to a primary key.',
+        syntax: 'SELECT a.col, b.col FROM table_a a INNER JOIN table_b b ON a.id = b.a_id;',
+        parameters: [
+          {
+            name: 'ON a.id = b.a_id',
+            role: 'Join condition',
+            description: 'Defines how rows from both tables match up.',
+          },
+        ],
+        sampleCode: `SELECT s.name, e.course_name, e.score\nFROM students s\nLEFT JOIN enrollments e\n  ON s.id = e.student_id;`,
+        expectedOutput: 'name  | course_name | score\nAda   | Python      | 95\nGrace | NULL        | NULL',
+        tip: 'Use LEFT JOIN when you want to keep unmatched rows from the left table (with NULLs on the right).',
+      },
+      {
+        id: 'sql-group-by',
+        title: 'GROUP BY / HAVING',
+        category: 'Aggregation',
+        badge: 'Analytics',
+        keywords: ['GROUP BY', 'HAVING', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX'],
+        summary:
+          'Groups rows sharing column values and computes summary metrics, filtering groups with HAVING.',
+        syntax: 'SELECT group_col, COUNT(*) FROM table_name GROUP BY group_col HAVING COUNT(*) >= 2;',
+        parameters: [
+          {
+            name: 'GROUP BY group_col',
+            role: 'Bucket key',
+            description: 'Column(s) defining each summary group.',
+          },
+          {
+            name: 'HAVING condition',
+            role: 'Group filter',
+            description: 'Filters groups after aggregate functions are computed.',
+          },
+        ],
+        sampleCode: `SELECT track, COUNT(*) AS learners\nFROM enrollments\nGROUP BY track\nHAVING COUNT(*) >= 2\nORDER BY learners DESC;`,
+        expectedOutput: 'track  | learners\nPython | 14\nSQL    | 9',
+        tip: 'Use WHERE to filter rows before grouping and HAVING to filter aggregated group totals.',
       },
     ],
   },

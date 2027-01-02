@@ -4,6 +4,7 @@ export type SupportedBasicsLanguageId =
   | 'python'
   | 'javascript'
   | 'rust'
+  | 'sql'
 
 export type BasicsFilterTabId =
   | 'all'
@@ -2442,6 +2443,356 @@ export const LANGUAGE_BASICS: LanguageBasicsGuide[] = [
       ],
     },
   },
+  {
+    id: 'sql',
+    courseId: '',
+    name: 'SQL',
+    badge: 'SQL',
+    fileName: 'queries.sql',
+    accentColor: '#38BDF8',
+    tagline:
+      'Query, filter, join, and summarize relational tables with SELECT, WHERE, GROUP BY, JOIN, INSERT, UPDATE, and DELETE.',
+    filterTabs: [
+      { id: 'all', label: 'All' },
+      { id: 'syntax', label: 'Syntax' },
+      { id: 'arrays-strings', label: 'Tables & Rows' },
+      { id: 'pointers', label: 'Keys & Joins' },
+      { id: 'structs-unions', label: 'Schema & Design' },
+    ],
+    quickSearchSuggestions: [
+      'SELECT',
+      'WHERE',
+      'JOIN',
+      'GROUP BY',
+      'INSERT',
+      'UPDATE',
+      'DELETE',
+      'PRIMARY KEY',
+      'FOREIGN KEY',
+      'ORDER BY',
+    ],
+    starterProgramOutput:
+      'name     | xp\n---------|-----\nAda      | 420\nGrace    | 380',
+    anatomyLines: [
+      {
+        lineNumber: 1,
+        code: 'SELECT name, xp',
+        summaryTitle: 'Choose Output Columns',
+        whatItDoes: 'Specifies which columns to return in the result table.',
+        whyNeeded: 'Picking only the columns you need keeps queries readable and fast compared to SELECT *.',
+        tokens: [
+          {
+            token: 'SELECT',
+            whatItDoes: 'Starts a read query.',
+            whyNeeded: 'Tells the database engine to retrieve matching data.',
+          },
+          {
+            token: 'name, xp',
+            whatItDoes: 'Column list separated by commas.',
+            whyNeeded: 'Defines the shape of each output row.',
+          },
+        ],
+      },
+      {
+        lineNumber: 2,
+        code: 'FROM students',
+        summaryTitle: 'Target Table',
+        whatItDoes: 'Names the relational table holding the records.',
+        whyNeeded: 'SQL must know which table stores the columns requested in SELECT.',
+        tokens: [
+          {
+            token: 'FROM',
+            whatItDoes: 'Identifies the source table.',
+            whyNeeded: 'Required whenever querying stored rows.',
+          },
+        ],
+      },
+      {
+        lineNumber: 3,
+        code: 'WHERE xp >= 300',
+        summaryTitle: 'Row Filter Condition',
+        whatItDoes: 'Keeps only students whose xp value is 300 or higher.',
+        whyNeeded: 'Filters rows before sorting or returning results.',
+        tokens: [
+          {
+            token: 'WHERE',
+            whatItDoes: 'Applies a boolean condition to every row.',
+            whyNeeded: 'Without WHERE, the query returns every row in the table.',
+          },
+        ],
+      },
+      {
+        lineNumber: 4,
+        code: 'ORDER BY xp DESC',
+        summaryTitle: 'Sort Order',
+        whatItDoes: 'Sorts matching rows from highest xp to lowest xp.',
+        whyNeeded: 'Relational tables have no guaranteed row order unless you add ORDER BY.',
+        tokens: [
+          {
+            token: 'DESC',
+            whatItDoes: 'Descending order (highest first).',
+            whyNeeded: 'Use ASC (default) for lowest-to-highest sorting.',
+          },
+        ],
+      },
+      {
+        lineNumber: 5,
+        code: 'LIMIT 5;',
+        summaryTitle: 'Row Cap & Statement Terminator',
+        whatItDoes: 'Returns at most 5 rows and ends the SQL statement with a semicolon.',
+        whyNeeded: 'Prevents huge result sets and cleanly separates multiple SQL statements.',
+      },
+    ],
+    concepts: [
+      {
+        id: 'sql-schema-setup',
+        category: 'Headers / Imports',
+        keywords: ['CREATE TABLE', 'USE', 'schema', 'table', 'database', 'DDL'],
+        explanation:
+          'SQL works inside a database schema rather than importing code files. Use `CREATE TABLE` to define columns, types, and keys before storing rows.',
+        codeSnippet:
+          'CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(80) NOT NULL,\n  xp INT DEFAULT 0\n);',
+        sampleOutput: 'Table "students" created (columns: id, name, xp)',
+        commonMistake:
+          'Forgetting `PRIMARY KEY` on an ID column, allowing duplicate or NULL row identifiers.',
+      },
+      {
+        id: 'sql-output-select',
+        category: 'Output (Printing to Screen)',
+        keywords: ['SELECT', 'FROM', 'DISTINCT', 'AS', 'alias', 'query'],
+        explanation:
+          'Instead of `print()`, SQL retrieves tabular results with `SELECT ... FROM`. Use `AS` for readable column aliases and `DISTINCT` to remove duplicate values.',
+        codeSnippet:
+          'SELECT DISTINCT name AS student_name, xp\nFROM students\nORDER BY xp DESC;',
+        sampleOutput: 'student_name | xp\nAda          | 420\nGrace        | 380',
+        commonMistake:
+          'Using `SELECT *` in production queries when only two columns are needed.',
+      },
+      {
+        id: 'sql-input-insert',
+        category: 'Input (Reading from User)',
+        keywords: ['INSERT', 'VALUES', 'UPDATE', 'DELETE', 'DML', 'CRUD'],
+        explanation:
+          'Add new rows with `INSERT INTO`, modify existing rows with `UPDATE ... SET`, and remove rows with `DELETE FROM`. Always double-check your `WHERE` clause before updates or deletes!',
+        codeSnippet:
+          "INSERT INTO students (id, name, xp)\nVALUES (3, 'Linus', 250);\n\nUPDATE students\nSET xp = xp + 50\nWHERE id = 3;",
+        sampleOutput: '1 row inserted, 1 row updated (Linus xp: 300)',
+        commonMistake:
+          'Running `UPDATE` or `DELETE` without a `WHERE` clause — it modifies or deletes every single row in the table.',
+      },
+      {
+        id: 'sql-types',
+        category: 'Variables & Data Types',
+        keywords: ['INT', 'VARCHAR', 'TEXT', 'BOOLEAN', 'DATE', 'DECIMAL', 'NULL', 'NOT NULL'],
+        explanation:
+          'Every column declares a fixed data type (`INT`, `DECIMAL`, `VARCHAR`, `TEXT`, `BOOLEAN`, `DATE`). `NULL` represents a missing or unknown value — not zero or an empty string.',
+        codeSnippet:
+          'CREATE TABLE courses (\n  id INT PRIMARY KEY,\n  title VARCHAR(120) NOT NULL,\n  rating DECIMAL(3, 1),\n  is_active BOOLEAN DEFAULT TRUE\n);',
+        sampleOutput: 'Schema validated: 4 typed columns',
+        commonMistake:
+          'Checking `rating = NULL` instead of `rating IS NULL` — comparisons with `=` against NULL never match.',
+      },
+      {
+        id: 'sql-conditions',
+        category: 'Conditions (if / else)',
+        keywords: ['WHERE', 'AND', 'OR', 'IN', 'BETWEEN', 'LIKE', 'CASE', 'WHEN'],
+        explanation:
+          'Filter rows using `WHERE` with `AND`, `OR`, `IN`, `BETWEEN`, and `LIKE`. Use `CASE WHEN ... THEN ... ELSE ... END` for conditional labels inside `SELECT`.',
+        codeSnippet:
+          "SELECT name,\n  CASE\n    WHEN xp >= 400 THEN 'Gold'\n    WHEN xp >= 200 THEN 'Silver'\n    ELSE 'Starter'\n  END AS tier\nFROM students\nWHERE name LIKE 'A%';",
+        sampleOutput: 'name | tier\nAda  | Gold',
+        commonMistake:
+          'Mixing `AND` and `OR` without parentheses — `AND` evaluates before `OR`, which can return unexpected rows.',
+      },
+      {
+        id: 'sql-set-based',
+        category: 'Loops (for / while)',
+        keywords: ['set-based', 'GROUP BY', 'HAVING', 'ORDER BY', 'LIMIT', 'batch'],
+        explanation:
+          'SQL is **declarative and set-based**: instead of writing a `for` loop to inspect rows one by one, you describe the result set you want and let the query engine group and filter rows efficiently.',
+        codeSnippet:
+          'SELECT track, COUNT(*) AS learners\nFROM enrollments\nGROUP BY track\nHAVING COUNT(*) >= 2\nORDER BY learners DESC;',
+        sampleOutput: 'track  | learners\nPython | 14\nSQL    | 9',
+        commonMistake:
+          'Filtering aggregated values (like `COUNT(*)`) in `WHERE` instead of `HAVING` — `WHERE` runs before grouping.',
+      },
+      {
+        id: 'sql-functions',
+        category: 'Functions',
+        keywords: ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'UPPER', 'LOWER', 'COALESCE'],
+        explanation:
+          'SQL provides built-in aggregate functions (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) that summarize groups of rows, plus scalar functions like `LOWER()` and `COALESCE()` for handling NULLs.',
+        codeSnippet:
+          'SELECT\n  COUNT(*) AS total_students,\n  AVG(xp) AS avg_xp,\n  MAX(xp) AS top_xp,\n  COALESCE(SUM(xp), 0) AS total_xp\nFROM students;',
+        sampleOutput: 'total_students | avg_xp | top_xp | total_xp\n3              | 366.7  | 420    | 1100',
+        commonMistake:
+          'Selecting a non-grouped column alongside `COUNT(*)` or `AVG()` without listing it in `GROUP BY`.',
+      },
+    ],
+    intermediateSectionTitle:
+      'Relational Tables, Primary/Foreign Keys & JOINs, and Normalization',
+    intermediateSectionSubtitle:
+      'See how relational databases link tables cleanly without duplicating data. (Sample outputs are shown statically — this guide has no live SQL execution engine.)',
+    intermediateConcepts: [
+      {
+        id: 'sql-tables-rows',
+        filterGroup: 'arrays-strings',
+        badge: 'Relational Model',
+        title: 'Tables, Rows, Columns, and Constraints',
+        keywords: ['table', 'row', 'column', 'UNIQUE', 'NOT NULL', 'DEFAULT', 'CHECK'],
+        explanation:
+          'A relational table stores entities as **rows (records)** and attributes as **columns (fields)**. Constraints like `NOT NULL`, `UNIQUE`, `DEFAULT`, and `CHECK` guard data quality right inside the database.',
+        codeSnippet:
+          'CREATE TABLE enrollments (\n  id INT PRIMARY KEY,\n  student_id INT NOT NULL,\n  course_name VARCHAR(80) NOT NULL,\n  score INT CHECK (score BETWEEN 0 AND 100)\n);',
+        sampleOutput: 'Constraint active: score must stay between 0 and 100',
+        memoryVisual: {
+          title: 'students Table Layout',
+          caption:
+            'Each row shares identical typed columns, and the PRIMARY KEY uniquely identifies every record.',
+          kind: 'contiguous-cells',
+          cells: [
+            { label: 'PK: id', value: '1', address: 'NOT NULL', highlight: 'amber' },
+            { label: 'name', value: '"Ada"', address: 'VARCHAR', highlight: 'accent' },
+            { label: 'xp', value: '420', address: 'INT', highlight: 'emerald' },
+            { label: 'active', value: 'TRUE', address: 'BOOL', highlight: 'emerald' },
+          ],
+        },
+        comparisonTable: {
+          headers: ['Constraint', 'Rule Enforced', 'Example'],
+          rows: [
+            ['PRIMARY KEY', 'Unique + NOT NULL row identity', 'id INT PRIMARY KEY'],
+            ['UNIQUE', 'No duplicate values in column', 'email VARCHAR(120) UNIQUE'],
+            ['CHECK', 'Custom boolean validation', 'CHECK (xp >= 0)'],
+          ],
+        },
+        commonMistake:
+          'Relying only on frontend form checks instead of enforcing integrity rules with database constraints.',
+      },
+      {
+        id: 'sql-keys-joins',
+        filterGroup: 'pointers',
+        badge: 'Relationships',
+        title: 'Primary Keys, Foreign Keys, and INNER / LEFT JOIN',
+        keywords: ['JOIN', 'INNER JOIN', 'LEFT JOIN', 'FOREIGN KEY', 'PRIMARY KEY', 'ON'],
+        explanation:
+          'A **foreign key** links a row in one table to the **primary key** of another — just like a safe pointer between tables. `INNER JOIN` returns matching rows from both tables; `LEFT JOIN` keeps every row from the left table even when no match exists.',
+        codeSnippet:
+          'SELECT s.name, e.course_name, e.score\nFROM students s\nLEFT JOIN enrollments e\n  ON s.id = e.student_id\nORDER BY s.name;',
+        sampleOutput:
+          'name  | course_name | score\nAda   | Python      | 95\nGrace | NULL        | NULL',
+        memoryVisual: {
+          title: 'Foreign Key Reference Chain',
+          caption:
+            'enrollments.student_id points directly to students.id so names never need to be duplicated.',
+          kind: 'pointer-chain',
+          chain: [
+            { name: 'students', address: 'PK', holds: 'id = 1', arrowLabel: '1 : N', tone: 'emerald' },
+            { name: 'enrollments', address: 'FK', holds: 'student_id = 1', arrowLabel: 'ON id', tone: 'cyan' },
+            { name: 'result row', address: 'JOIN', holds: 'Ada · Python', tone: 'amber' },
+          ],
+        },
+        comparisonTable: {
+          headers: ['Join Type', 'Matched Rows', 'Unmatched Rows'],
+          rows: [
+            ['INNER JOIN', 'Included', 'Excluded from both tables'],
+            ['LEFT JOIN', 'Included', 'Left kept with NULLs on right'],
+            ['RIGHT JOIN', 'Included', 'Right kept with NULLs on left'],
+          ],
+        },
+        commonMistake:
+          'Forgetting the `ON s.id = e.student_id` condition — producing a Cartesian product that multiplies every row by every other row.',
+      },
+      {
+        id: 'sql-schema-design',
+        filterGroup: 'structs-unions',
+        badge: 'Database Design',
+        title: 'Flat Table vs Normalized Relational Schema',
+        keywords: ['normalization', 'schema', 'duplication', 'index', 'design'],
+        explanation:
+          'Keeping everything in one giant spreadsheet table causes repeated data and update bugs. **Normalization** splits concepts into clean linked tables so updating a student name happens in one single row.',
+        codeSnippet:
+          '-- Instead of repeating student_email on every enrollment:\nCREATE TABLE students (id INT PRIMARY KEY, email VARCHAR(120) UNIQUE);\nCREATE TABLE enrollments (\n  id INT PRIMARY KEY,\n  student_id INT REFERENCES students(id),\n  course_id INT\n);',
+        sampleOutput: 'Normalized schema: single source of truth for student email',
+        memoryVisual: {
+          title: 'Normalization Split',
+          caption: 'Separate entities avoid redundant copies and contradictory edits.',
+          kind: 'split-blocks',
+          leftBlock: {
+            heading: 'One Flat Table',
+            badge: 'Risky',
+            slots: ['name repeated 20x', 'email update misses rows', 'NULL-heavy columns'],
+            footnote: 'Leads to update and delete anomalies.',
+            tone: 'cyan',
+          },
+          rightBlock: {
+            heading: 'Normalized Tables',
+            badge: 'Recommended',
+            slots: ['students (1 row each)', 'courses (1 row each)', 'enrollments (links IDs)'],
+            footnote: 'Clean updates and strict referential integrity.',
+            tone: 'emerald',
+          },
+        },
+        commonMistake:
+          'Deleting a student record without checking foreign key references (`ON DELETE CASCADE` or `RESTRICT`).',
+      },
+    ],
+    flashcards: [
+      {
+        id: 'sql-fc-1',
+        question: 'Which SQL clause filters groups AFTER `GROUP BY` has run?',
+        options: ['WHERE', 'HAVING', 'ORDER BY'],
+        correctIndex: 1,
+        answerSummary:
+          '`WHERE` filters individual rows before grouping; `HAVING` filters grouped aggregates such as `COUNT(*) >= 2`.',
+      },
+      {
+        id: 'sql-fc-2',
+        question: 'How do you check whether a column `rating` has a missing (NULL) value in SQL?',
+        options: ['WHERE rating = NULL', 'WHERE rating == NULL', 'WHERE rating IS NULL'],
+        correctIndex: 2,
+        answerSummary:
+          'NULL represents an unknown value, so always use `IS NULL` or `IS NOT NULL`.',
+      },
+      {
+        id: 'sql-fc-3',
+        question: 'What does `LEFT JOIN` do when a row in the left table has no matching row in the right table?',
+        options: [
+          'Drops the row completely',
+          'Keeps the left row and fills the right table columns with NULL',
+          'Raises a syntax error',
+        ],
+        correctIndex: 1,
+        answerSummary:
+          '`LEFT JOIN` preserves every row from the left table, using `NULL` placeholders where no match exists.',
+      },
+    ],
+    advancedQuickCheck: {
+      title: 'SQL Queries & Joins Quick Check',
+      subtitle: 'Verify your understanding of safe updates, joins, and aggregation.',
+      questions: [
+        {
+          id: 'sql-adv-1',
+          question: 'What happens if you run `UPDATE students SET xp = 0;` without a `WHERE` clause?',
+          options: [
+            'Nothing changes',
+            'Only the first row is updated',
+            'Every row in the students table has its xp set to 0',
+          ],
+          correctIndex: 2,
+          answerSummary:
+            'Without a `WHERE` clause, `UPDATE` and `DELETE` affect every single row in the target table.',
+        },
+        {
+          id: 'sql-adv-2',
+          question: 'Which clause guarantees rows appear from highest score to lowest score?',
+          options: ['GROUP BY score', 'ORDER BY score DESC', 'LIMIT score DESC'],
+          correctIndex: 1,
+          answerSummary:
+            '`ORDER BY score DESC` sorts results in descending order (highest first).',
+        },
+      ],
+    },
+  },
 ]
 
 export function resolveBasicsLanguageId(
@@ -2466,6 +2817,15 @@ export function resolveBasicsLanguageId(
     norm === 'rust-lang'
   ) {
     return 'rust'
+  }
+  if (
+    norm === 'sql' ||
+    norm === 'sqlite' ||
+    norm === 'postgresql' ||
+    norm === 'mysql' ||
+    norm === 'sql-lang'
+  ) {
+    return 'sql'
   }
   return 'c'
 }

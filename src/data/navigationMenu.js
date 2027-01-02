@@ -130,6 +130,12 @@ export const NAVIGATION_ITEMS = [
         iconKey: 'code',
         action: { type: 'basics-lang', languageId: 'rust' },
       },
+      {
+        id: 'basics-sql',
+        label: 'SQL Basics',
+        iconKey: 'code',
+        action: { type: 'basics-lang', languageId: 'sql' },
+      },
     ],
   },
   {
